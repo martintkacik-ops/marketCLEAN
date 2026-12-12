@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Pull Yahoo Finance data for everything in the page .html and write data.js  (v5 = v4 + "sp500": last price and day % for every S&P 500 stock, used by the full S&P 500 heat map).
+"""Pull Yahoo Finance data for everything in the page .html and write data.js  (v8 = v7 + breadth["HL"]: the tickers of the S&P 500 stocks at a new 52-week high / low, used by the Momentum tab pop-up lists; v7 = v6 + the US-style top-10 holdings of every ETF in data/holdings.json also get prices / ATR% / 52wH / RS; v6 = v5 with the 4 Home breadth bars counted on the S&P 500 only; v5 = v4 + "sp500": last price and day % for every S&P 500 stock, used by the full S&P 500 heat map).
 
 Updates: table returns (Day..Year), top-bar pairs, futures, bonds, Home index charts (15m bars),
 heat map and the Breadth page (S&P 500 + Nasdaq-100 universe). No account or key needed.
-Run:  python fetch_yf_v3.py [page.html]   (default: the most recently modified .html in the folder)
+Run:  python fetch_yf_v8.py [page.html]   (default: the most recently modified .html in the folder)
 To make another label updatable, add  "Label": "YAHOO_SYMBOL"  to QMAP in index.html.
 """
 import json, os, re, sys, time
@@ -60,6 +60,30 @@ def extra_tickers():
         return []
     words = re.split(r"[\s,]+", re.sub(r"#.*", "", f.read_text()))
     return sorted({w.upper().lstrip("$") for w in words if re.fullmatch(r"\$?[A-Za-z0-9.\-^=]{1,10}", w)})
+
+
+def holdings_symbols():
+    """US-style tickers from data/holdings.json (the top-10 holdings of every ETF in the dashboard).
+    Only plain letter tickers are kept (AAPL, TSM, or a US share class like BRK.B / MOG.A).
+    Anything with digits or an exchange suffix (0700.HK, 2330.TW, 005930.KQ, 1010.SR ...) is skipped completely."""
+    f = HERE / "data" / "holdings.json"
+    if not f.exists():
+        return []
+    try:
+        txt = re.sub(r"-?\bInfinity\b", "null", re.sub(r"\bNaN\b", "null", f.read_text(encoding="utf-8")))
+        j = json.loads(txt)
+    except Exception as e:
+        print(f"  could not read data/holdings.json ({e}) - no holdings tickers added")
+        return []
+    H = j.get("holdings") if isinstance(j, dict) and isinstance(j.get("holdings"), dict) else j
+    out = set()
+    for lst in (H.values() if isinstance(H, dict) else []):
+        for h in (lst if isinstance(lst, list) else []):
+            sym = (h.get("symbol") or h.get("ticker") or h.get("s")) if isinstance(h, dict) else (h[0] if h else None)
+            sym = str(sym or "").strip().upper()
+            if re.fullmatch(r"[A-Z]{1,5}([.\-][AB])?", sym):
+                out.add(sym.replace(".", "-"))
+    return sorted(out)
 
 
 def page_symbols(html):
@@ -225,22 +249,30 @@ def breadth(C, O, H, L, V, sp, nd):
     sp_s, nd_s = structure(C, O, sp), structure(C, O, nd)
     I = [[k, sp_s[k][0], sp_s[k][1], nd_s[k][0], nd_s[k][1]] for k in sp_s]
 
-    r = ret.iloc[-1]
+    # v6: the four Home bars (Adv/Dec, New High/Low, Above SMA50, Above SMA200) use the S&P 500 stocks only
+    cb = c[[x for x in sp if x in c.columns]]
+    if cb.shape[1] < 100:          # safety: if the S&P list could not be read, keep the old combined universe
+        cb = c
+    r = cb.pct_change().iloc[-1]
+    s50b, s200b = cb.rolling(50).mean(), cb.rolling(200).mean()
     tot = int(r.notna().sum())
     adv, dec = int((r > 0).sum()), int((r < 0).sum())
-    nh = int((c.iloc[-1] >= c.rolling(252, min_periods=200).max().iloc[-1]).sum())
-    nl = int((c.iloc[-1] <= c.rolling(252, min_periods=200).min().iloc[-1]).sum())
+    # v8: keep the TICKERS of the new highs / lows too (same test as before, so the counts do not change)
+    hi_now = cb.iloc[-1] >= cb.rolling(252, min_periods=200).max().iloc[-1]
+    lo_now = cb.iloc[-1] <= cb.rolling(252, min_periods=200).min().iloc[-1]
+    HL = {"hi": sorted(hi_now[hi_now].index.tolist()), "lo": sorted(lo_now[lo_now].index.tolist())}
+    nh, nl = len(HL["hi"]), len(HL["lo"])
 
     def split(a, b):
         t = a + b
         return (num(a / t * 100, 1) if t else 0, a, num(b / t * 100, 1) if t else 0, b)
 
-    a50 = int((c.iloc[-1] > s50.iloc[-1]).sum()); b50 = int(((c.iloc[-1] <= s50.iloc[-1])).sum())
-    a2 = int((c.iloc[-1] > s200.iloc[-1]).sum()); b2 = int(((c.iloc[-1] <= s200.iloc[-1])).sum())
+    a50 = int((cb.iloc[-1] > s50b.iloc[-1]).sum()); b50 = int(((cb.iloc[-1] <= s50b.iloc[-1])).sum())
+    a2 = int((cb.iloc[-1] > s200b.iloc[-1]).sum()); b2 = int(((cb.iloc[-1] <= s200b.iloc[-1])).sum())
     BB = [["Advancing", "Declining", num(adv / tot * 100, 1), adv, num(dec / tot * 100, 1), dec, ""],
           ["New High", "New Low", *split(nh, nl), ""],
           ["Above", "Below", *split(a50, b50), "SMA50"], ["Above", "Below", *split(a2, b2), "SMA200"]]
-    return {"S": S, "U": U, "I": I, "BB": BB}
+    return {"S": S, "U": U, "I": I, "BB": BB, "HL": HL}
 
 
 def internals(C, nd):
@@ -334,9 +366,13 @@ def main(html_name=None):
     html = page.read_text(encoding="utf-8")
     tables, qmap, heat = page_symbols(html)
     extra = extra_tickers()
-    tables = sorted(set(tables) | set(extra))
+    base = set(tables) | set(extra)          # the "did Yahoo answer?" safety check below only looks at these
+    hold = holdings_symbols()
+    tables = sorted(base | set(hold))
     if extra:
         print(f"  + {len(extra)} extra tickers from extra_tickers.txt")
+    if hold:
+        print(f"  + {len(hold)} US-style top-10 holdings tickers from data/holdings.json ({len(set(hold) - base)} not already in the page)")
     print("Reading S&P 500 / Nasdaq-100 lists...")
     sp, nd = universe("sp500"), universe("ndx")
     print(f"  S&P 500: {len(sp)}  Nasdaq-100: {len(nd)}")
@@ -359,8 +395,9 @@ def main(html_name=None):
         else:
             prices[s] = returns(cl)
             last[s] = num(cl[-1], 4)
-    if len(prices) < 0.6 * len(tables) or "SPY" not in prices:
-        raise SystemExit(f"Only {len(prices)} of {len(tables)} tickers came back - keeping the old data.js")
+    got = sum(1 for s_ in base if s_ in prices)
+    if got < 0.6 * len(base) or "SPY" not in prices:
+        raise SystemExit(f"Only {got} of {len(base)} tickers came back - keeping the old data.js")
     q = quotes(C, qmap)
     hm = {s: num((C[s].dropna().iloc[-1] / C[s].dropna().iloc[-2] - 1) * 100)
           for s in heat if s in C.columns and C[s].dropna().size > 1}
