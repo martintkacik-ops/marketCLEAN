@@ -1229,7 +1229,7 @@ main#pg-trade .topline>div:first-child{position:relative;left:3px}
 <main id="pg-breadth" hidden><div class="topline"><div><h1>Breadth</h1><div class="sub">Market breadth overview</div></div><div class="hb" id="hb2"></div></div>
 <nav class="tabs" id="btabs"><button class="tab btab active" data-b="momentum">Momentum</button><button class="tab btab" data-b="internals">Internals</button><button class="tab btab" data-b="mas">% &gt; MAs</button></nav>
 <div id="bs-momentum">
-<div class="mmrow"><section class="tablewrap"><div class="tablehead"><strong>Momentum Counts · Primary</strong><span class="note">Stockbee MM · loading…</span></div><table id="b1"></table></section><section class="tablewrap"><div class="tablehead"><strong>Momentum Counts · Secondary</strong></div><table id="b1b"></table></section></div>
+<div class="mmrow"><section class="tablewrap"><div class="tablehead"><strong>Momentum Counts · Primary</strong></div><table id="b1"></table></section><section class="tablewrap"><div class="tablehead"><strong>Momentum Counts · Secondary</strong><span class="note">Stockbee MM · loading…</span></div><table id="b1b"></table></section></div>
 <section class="tablewrap" id="bs-ad"><div class="tablehead"><strong>Advance / Decline &amp; New 52-Week Highs / Lows</strong><span class="note" id="b4note">sample data</span></div><table id="b4"></table></section>
 <div class="brow"><section class="tablewrap bma"><div class="tablehead"><strong>MA Breadth %</strong><span class="note" id="b2note">sample data</span></div><table id="b2"></table></section>
 <section class="tablewrap"><div class="tablehead"><strong>Index Structure</strong><span class="note" id="b3note">sample data</span></div><div class="pad"><div class="lg"><span><i class="c1"></i>S&amp;P 500 (RSP) Down</span><span><i class="c2"></i>NASDAQ (QQQE) Down</span><span><i class="c3"></i>NASDAQ (QQQE) Up</span><span><i class="c4"></i>S&amp;P 500 (RSP) Up</span></div><div id="b3"></div></div></section></div></div><div id="bs-internals" hidden><div class="ig"><section><h2>Today's Breadth Power</h2><div class="gw"><div id="gauge"></div><div class="gv"><b id="gval"></b><span id="glab"></span></div></div><div id="gcomp"></div></section>
@@ -3095,7 +3095,7 @@ load();setInterval(load,30*60*1000);
 #pg-breadth #b1,#pg-breadth #b1b{--px:8px}
 #pg-breadth #b2{--px:12px}
 #pg-breadth #b1,#pg-breadth #b1b{border-collapse:collapse;width:100%;min-width:0;table-layout:auto}
-#pg-breadth :is(#b1,#b1b,#b2) th{font-size:11px;font-weight:600;text-transform:none;letter-spacing:0;line-height:normal;padding:7px var(--px) 8px;border:0;border-bottom:1px solid var(--border);background:var(--th);text-align:right;white-space:nowrap}
+#pg-breadth :is(#b1,#b1b,#b2) th{font-size:11px;font-weight:600;text-transform:none;letter-spacing:0;line-height:normal;height:27px;padding:0 var(--px);vertical-align:middle;border:0;border-bottom:1px solid var(--border);background:var(--th);text-align:right;white-space:nowrap}
 :root:not([data-theme="light"]) #pg-breadth :is(#b1,#b1b,#b2) th{color:var(--ec-text2)}
 #pg-breadth :is(#b1,#b1b,#b2) td{font-size:12px;font-weight:400;line-height:1.25;padding:4px var(--px);height:27px;border:0;border-bottom:1px solid var(--line);color:var(--text);background:none;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #pg-breadth :is(#b1,#b1b,#b2) th:first-child,#pg-breadth :is(#b1,#b1b,#b2) td:first-child{text-align:left;padding-left:15px}
@@ -3124,5 +3124,23 @@ load();setInterval(load,30*60*1000);
 main#pg-watch .tablewrap th{font-size:11px;font-weight:600;text-transform:none;letter-spacing:0;padding-top:7px;padding-bottom:7px}
 :root:not([data-theme="light"]) main#pg-watch .tablewrap th{color:var(--ec-text2)}
 :root:not([data-theme="light"]) main#pg-watch .tablewrap th:hover{color:var(--text)}
+
+/* ===== v26: Adv/Decl table gets the same cell treatment; Market Pulse = Watchlist title bar + spacing ===== */
+#pg-breadth #b4 th{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none}
+#pg-breadth #b4 tr.bgrp th{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none}
+#pg-breadth #b4 tr:not(.bgrp) th{height:27px;padding-top:0;padding-bottom:0;vertical-align:middle}
+#pg-breadth #b4 td.g,#pg-breadth #b4 td.r{background:none;font-weight:600}
+#pg-breadth #b4 tr.rss td.g,#pg-breadth #b4 tr.rss td.r{background-color:rgba(255,255,255,.025)}
+:root[data-theme="light"] #pg-breadth #b4 tr.rss td.g,:root[data-theme="light"] #pg-breadth #b4 tr.rss td.r{background-color:rgba(0,0,0,.025)}
+#pg-breadth #b4 tbody tr:hover td.g,#pg-breadth #b4 tbody tr:hover td.r,#pg-breadth #b4 tbody tr.rss:hover td.g,#pg-breadth #b4 tbody tr.rss:hover td.r{background:var(--hover)}
+@media(max-width:700px){#pg-breadth #b4 th,#pg-breadth #b4 tr.bgrp th{font-size:10px}}
+@media(min-width:701px){
+main#pg-market .tablehead.wl2,main#pg-watch .tablehead.wl2{box-sizing:border-box;height:47px;align-items:center}
+main#pg-market .topline,main#pg-watch .topline{flex-wrap:nowrap}
+main#pg-market .topline>div:first-child,main#pg-watch .topline>div:first-child{flex:0 0 auto}
+main#pg-market .topline .controls,main#pg-watch .topline .controls{flex:0 1 auto;min-width:0}
+main#pg-market .topline .controls,main#pg-watch .topline .controls{flex-wrap:nowrap}
+main#pg-market .topline .controls select,main#pg-watch .topline .controls select,main#pg-market .topline .controls input,main#pg-watch .topline .controls input{min-width:0}
+}
 </style>
 </body></html>
