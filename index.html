@@ -1683,12 +1683,13 @@ function derive(Q,Lb){var HL=(Lb.HL&&Lb.HL.hi&&Lb.HL.lo)?{hi:new Set(Lb.HL.hi),l
  var idx=[['SPX','S&P 500',A,D,hi,lo,tot,'*','']],dc=(Lb.I||[]).filter(function(r){return r[0]==='Day Chg'})[0];if(dc)idx.push(['NDX','Nasdaq 100',dc[4],dc[3],null,null,dc[3]+dc[4]]);
  return{sec:sec,idx:idx,hl:!!HL,note:HL?'S&P 500 \u00b7 live':'S&P 500 \u00b7 highs/lows list pending',
   ind:function(s){var o=ig[s]||{};return Object.keys(o).map(function(n){return row(n,o[n],s,n)})},
-  list:function(w,s,n){var out=[];HL[w].forEach(function(k){var q=Q[k];if(!q)return;if(s!=='*'&&secOf(k)!==s)return;if(n&&indOf(k)!==n)return;out.push({s:k,n:nmOf(k),p:q[0],d:q[1]})});return out}}}
+  list:function(w,s,n){var out=[],ks;if(w==='adv'||w==='dec')ks=Object.keys(Q);else if(HL)ks=Array.from(HL[w]);else return out;ks.forEach(function(k){var q=Q[k];if(!q||typeof q[1]!=='number')return;if(w==='adv'&&!(q[1]>0))return;if(w==='dec'&&!(q[1]<0))return;if(s!=='*'&&secOf(k)!==s)return;if(n&&indOf(k)!==n)return;out.push({s:k,n:nmOf(k),p:q[0],d:q[1]})});return out}}}
 var DER=(!live&&(window.MARKET_DATA||{}).sp500&&L.BB)?derive(window.MARKET_DATA.sp500,L):null;
 function hx(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-function showHL(ds){var ov=document.getElementById('vw-hold-overlay'),body=document.getElementById('vw-hold-body');if(!DER||!DER.hl||!ov||!body)return;
- var w=ds.w,sc=ds.sc,nd=ds['in'],L2=DER.list(w,sc,nd),dir=1,lab=(sc==='*'?'S&P 500':sc+(nd?' \u00b7 '+nd:''));
- document.getElementById('vw-hold-title').textContent=lab+' \u2014 New 52-week '+(w==='hi'?'highs':'lows')+' ('+L2.length+')';
+function showHL(ds){var ov=document.getElementById('vw-hold-overlay'),body=document.getElementById('vw-hold-body');if(!DER||!ov||!body)return;
+ var w=ds.w;if((w==='hi'||w==='lo')&&!DER.hl)return;
+ var sc=ds.sc,nd=ds['in'],L2=DER.list(w,sc,nd),dir=(w==='dec'?-1:1),lab=(sc==='*'?'S&P 500':sc+(nd?' \u00b7 '+nd:''));
+ document.getElementById('vw-hold-title').textContent=lab+' \u2014 '+(w==='adv'?'Advancing stocks':w==='dec'?'Declining stocks':'New 52-week '+(w==='hi'?'highs':'lows'))+' ('+L2.length+')';
  function draw(){var l=L2.slice().sort(function(a,b){return dir*(b.d-a.d)});
   var h='<table class="vw-holdtbl"><thead><tr><th>#</th><th>Symbol</th><th>Name</th><th>Price</th><th class="b4hs" style="cursor:pointer" title="Click to sort">Day % '+(dir>0?'\u25BC':'\u25B2')+'</th></tr></thead><tbody>';
   l.forEach(function(o,i){h+='<tr><td>'+(i+1)+'</td><td>'+hx(o.s)+'</td><td>'+hx(o.n)+'</td><td>'+o.p.toFixed(2)+'</td><td class="'+(o.d>0?'pos':o.d<0?'neg':'')+'">'+(o.d>0?'+':'')+o.d.toFixed(2)+'%</td></tr>'});
@@ -1704,10 +1705,11 @@ function industries(sec,row){
 function f(v){return String(parseFloat(v.toFixed(2)))+'%'}
 function nv(v,fm){return v==null?'\u2014':(fm?fm(v):v)}
 function hlc(m,w){var v=m[w];if(v==null)return'\u2014';if(DER&&DER.hl&&m.sc!=null&&v>0)return'<button type="button" class="hlb" data-w="'+w+'" data-sc="'+hx(m.sc)+'" data-in="'+hx(m.ind||'')+'" title="Show list">'+v+'</button>';return v}
+function adc(m,w){var v=m[w==='dec'?'decl':'adv'];if(DER&&m.sc!=null&&v>0)return'<button type="button" class="hlb" data-w="'+w+'" data-sc="'+hx(m.sc)+'" data-in="'+hx(m.ind||'')+'" title="Show list">'+v+'</button>';return v}
 function cells(m,btn,key){
  var up=m.adv>m.decl,dn=m.decl>m.adv,hu=m.hi>m.lo,hd=m.lo>m.hi;
  function b(v){return btn?'<button type="button" class="rsy" data-s="'+esc(key)+'" aria-expanded="'+!!OPEN[key]+'">'+v+'</button>':v}
- return '<td class="gs '+(up?'g':'')+'">'+b(m.adv)+'</td><td class="'+(dn?'r':'')+'">'+b(m.decl)+'</td><td class="'+(m.net>0?'g':m.net<0?'r':'')+'">'+m.net+'</td><td class="'+(m.nr>0?'g':m.nr<0?'r':'')+'">'+f(m.nr)+'</td>'
+ return '<td class="gs '+(up?'g':'')+'">'+adc(m,'adv')+'</td><td class="'+(dn?'r':'')+'">'+adc(m,'dec')+'</td><td class="'+(m.net>0?'g':m.net<0?'r':'')+'">'+m.net+'</td><td class="'+(m.nr>0?'g':m.nr<0?'r':'')+'">'+f(m.nr)+'</td>'
  +'<td class="gs '+(hu?'g':'')+'">'+hlc(m,'hi')+'</td><td class="'+(hd?'r':'')+'">'+hlc(m,'lo')+'</td><td class="'+(m.hn>0?'g':m.hn<0?'r':'')+'">'+nv(m.hn)+'</td><td class="'+(m.hr>0?'g':m.hr<0?'r':'')+'">'+nv(m.hr,f)+'</td>'}
 function render(){
  var H=[['n','Name','l'],['adv','Adv'],['decl','Decl'],['net','Net'],['nr','Net Ratio'],['hi','Highs'],['lo','Lows'],['hn','Net'],['hr','Net Ratio']];
