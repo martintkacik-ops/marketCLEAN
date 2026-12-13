@@ -1,4 +1,5 @@
 # Refresh dashboard data and commit it so GitHub Pages (deploy from main) serves it.
+# v11: Yahoo download script is now fetch_yf_v11.py (also reads the ticker list block in index.html)
 # v10: Yahoo download script is now fetch_yf_v8.py (adds breadth.HL = tickers at 52-week highs/lows)
 # v9: new step 'Official close' (scripts/fetch_close_v1.py) on EVERY run: after the close it writes data/official_close.json
 #     (the regular session's final price + day %, from Yahoo's quote endpoint) and patches day % in data/snapshot.json
@@ -51,7 +52,7 @@ jobs:
       # Writes data.js. If Yahoo returns nothing the script stops and the old data.js is kept.
       - name: Download Yahoo data (writes data.js)
         continue-on-error: true
-        run: python fetch_yf_v10.py index.html
+        run: python fetch_yf_v11.py index.html
 
       # Only on the daily run (20:20 UTC) or when you press "Run workflow"
       - name: Generate Market Pulse data (data/)
