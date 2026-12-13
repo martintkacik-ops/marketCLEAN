@@ -7930,55 +7930,55 @@
       "symbol": "2222.SR",
       "name": "Saudi Arabian Oil Co",
       "weight": 13.22,
-      "day": -1.19
+      "day": -0.74
     },
     {
       "symbol": "1180.SR",
       "name": "Saudi National Bank",
       "weight": 8.96,
-      "day": -0.27
+      "day": -0.49
     },
     {
       "symbol": "1211.SR",
       "name": "Saudi Arabian Mining Co",
       "weight": 4.55,
-      "day": -0.17
+      "day": 0.09
     },
     {
       "symbol": "7010.SR",
       "name": "Saudi Telecom Co",
       "weight": 4.53,
-      "day": -0.53
+      "day": -0.39
     },
     {
       "symbol": "2010.SR",
       "name": "Saudi Basic Industries Corp",
       "weight": 3.52,
-      "day": -1.01
+      "day": -1.21
     },
     {
       "symbol": "1010.SR",
       "name": "Riyad Bank",
       "weight": 3.49,
-      "day": -0.1
+      "day": 0.19
     },
     {
       "symbol": "2082.SR",
       "name": "ACWA Power Co",
       "weight": 3.17,
-      "day": -0.46
+      "day": 0.0
     },
     {
       "symbol": "1060.SR",
       "name": "Saudi British Bank",
       "weight": 2.84,
-      "day": 0.74
+      "day": 0.12
     },
     {
       "symbol": "1150.SR",
       "name": "Alinma Bank",
       "weight": 2.75,
-      "day": -0.61
+      "day": -0.7
     }
   ],
   "INDA": [
