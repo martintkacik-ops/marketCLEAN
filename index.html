@@ -2203,9 +2203,10 @@ loadMap();
         function buildErnSample(){
             var src=document.querySelectorAll('#ern > div'),yr=new Date().getFullYear(),M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11},W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],h='';
             src.forEach(function(d){
-                var lab=d.querySelector('b').textContent.split('/'),dm=lab[0].split(' '),pm=lab[1]==='a',dt=new Date(yr,M[dm[0]],+dm[1]);
+                var lab=d.querySelector('b').textContent.split('/'),dm=lab[0].split(' '),dt=new Date(yr,M[dm[0]],+dm[1]);
                 h+='<div class="ce-head ce-day"><b>'+W[dt.getDay()]+', '+dm[0]+' '+dm[1]+'</b><span>Estimate EPS</span><span>Actual EPS</span></div>';
-                d.querySelectorAll('span').forEach(function(t){
+                d.querySelectorAll('span:not(.more)').forEach(function(t){
+                    var pm=(t.dataset.s||lab[1])==='a';
                     h+='<div class="ce-row"><i class="ce-ic '+(pm?'pm':'am')+'">'+(pm?'&#9790;':'&#9728;')+'</i><span class="ce-ses">'+(pm?'After close':'Before open')+'</span><span class="ce-pill">'+t.textContent+'</span><span class="ce-v">&mdash;</span><span class="ce-v">&mdash;</span></div>';
                 });
             });
@@ -3076,6 +3077,17 @@ import('./live-overlay-v2.js').then(function(m){
 }).catch(function(e){console.warn('live overlay unavailable, using data.js only:',e);setBadge('fallback')});
 })();
 </script>
+<style>
+/* Home Earnings Release: one row per date, no wrapping; sun = before open, moon = after close */
+.ern div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center}
+.ern div::-webkit-scrollbar{display:none}
+.ern b{flex:0 0 auto}
+.ern span{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;line-height:12px}
+.ern span+span{border-left:1px solid color-mix(in srgb,var(--muted) 67%,transparent);padding-left:8px}
+.ern .ei{display:inline-flex;width:10px;height:10px;flex:none}.ern .ei svg{width:10px;height:10px;display:block}
+.ern .ei.sun{color:#c9a22e}.ern .ei.moon{color:#3b63c4}
+:root:not([data-theme="light"]) .ern .ei.sun{color:#a98d3a}
+</style>
 <!-- ===== Home "Earnings Release" card (added in index_v8): today + next 2 trading days from data/earnings.json ===== -->
 <script>
 (function(){
@@ -3087,15 +3099,18 @@ function render(j){
   var now=new Date();now.setHours(0,0,0,0);var todayKey=key(now),t=new Date(now),days=[];
   while(days.length<3){if(t.getDay()!==0&&t.getDay()!==6)days.push(new Date(t));t.setDate(t.getDate()+1)}   // weekends are skipped
   var out=[];
+  var SUN='<i class="ei sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656z"/><path d="M6.343 17.657l-1.414 1.414M6.343 6.343l-1.414 -1.414M17.657 6.343l1.414 -1.414M17.657 17.657l1.414 1.414M12 22v-1M2 12h1M12 3v-1M22 12h-1"/></svg></i>',
+      MOON='<i class="ei moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></i>';
   days.forEach(function(d){
-    var k=key(d),rows=(j.days&&j.days[k])||[];
-    [['b','/b'],['u',''],['a','/a']].forEach(function(s){
-      var r=rows.filter(function(x){return x[2]===s[0]}).sort(function(a,b){return (b[5]||0)-(a[5]||0)});
-      if(!r.length)return;
-      out.push('<div><b'+(k===todayKey?' style="color:var(--text)"':'')+'>'+MN[d.getMonth()]+' '+d.getDate()+s[1]+'</b>'+
-        r.slice(0,MAXN).map(function(x){return '<span title="'+esc(x[1])+'">'+esc(x[0])+'</span>'}).join('')+
-        (r.length>MAXN?'<span style="color:var(--muted)">+'+(r.length-MAXN)+'</span>':'')+'</div>');
+    var k=key(d),rows=(j.days&&j.days[k])||[],tk=[],tot=0;
+    ['b','u','a'].forEach(function(sess){
+      rows.filter(function(x){return x[2]===sess}).sort(function(a,b){return (b[5]||0)-(a[5]||0)}).forEach(function(x){
+        tot++;if(tk.length<MAXN)tk.push('<span data-s="'+sess+'" title="'+esc(x[1])+'">'+(sess==='b'?SUN:sess==='a'?MOON:'')+esc(x[0])+'</span>');
+      });
     });
+    if(!tot)return;
+    out.push('<div><b'+(k===todayKey?' style="color:var(--text)"':'')+'>'+MN[d.getMonth()]+' '+d.getDate()+'</b>'+tk.join('')+
+      (tot>MAXN?'<span class="more" style="color:var(--muted)">+'+(tot-MAXN)+'</span>':'')+'</div>');
   });
   box.innerHTML=out.length?out.join(''):'<div><span style="color:var(--muted)">No S&amp;P 500 earnings scheduled in the next 3 trading days</span></div>';
 }
