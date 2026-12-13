@@ -1237,7 +1237,19 @@ main#pg-trade .topline>div:first-child{position:relative;left:3px}
 #pg-chart .pos{color:var(--green)}#pg-chart .neg{color:var(--red)}
 @media(max-width:1000px){#pg-chart .ck-grid{grid-template-columns:1fr}#pg-chart .ck-px{margin-left:0;text-align:left}#pg-chart{padding:17px 12px}}
 @media(max-width:560px){#pg-chart .ck-st{grid-template-columns:1fr}}
-</style></head><body><div class="app"><aside class="side" id="side"><div class="pin">
+</style></head><body>
+<script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
+<style>
+/* sort indicator: hidden until the header is hovered; active column keeps its triangle */
+.sort0{display:inline-block;width:9px;height:9px;vertical-align:-1px;opacity:0;transition:opacity .12s}
+.sort0 svg{width:9px;height:9px;display:block}
+th:hover .sort0{opacity:.5}
+/* clickable tickers (opens the same chart pop-up window as Watchlist tickers) */
+.tkp{cursor:pointer}.tkp:hover{text-decoration:underline}
+/* Momentum tabs: both side-by-side tables highlight the same row */
+#pg-breadth :is(#b1,#b1b) tr.hov td,#pg-breadth :is(#b1,#b1b) tr.hov td.g,#pg-breadth :is(#b1,#b1b) tr.hov td.r{background:var(--hover)}
+</style>
+<div class="app"><aside class="side" id="side"><div class="pin">
   <div class="pin-top">
     <button class="item" id="collapse" title="Collapse menu">
       <svg class="ic cl-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14"/><path d="M18 6l-6 6 6 6"/></svg>
@@ -1257,7 +1269,7 @@ main#pg-trade .topline>div:first-child{position:relative;left:3px}
 <div class="grp" id="grpW"><button class="item" data-page="watch" id="wlb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lb">Watchlists</span><span class="car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="subs" id="wsubs"></div></div><button class="item" data-page="trade" id="tradeNav" title="Trade Plan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12l2 2 4-4"/><path d="M9 18h6"/></svg><span class="lb">Trade Plan</span></button>
 </nav></aside><div class="scrim" id="scrim"></div><div class="content"><header><div class="brand"><button class="menuBtn" id="menuBtn" aria-label="Open menu">&#9776;</button><span class="lw">market<span class="pls">vibe</span></span><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div class="topbar" id="topbar"></div><div class="status"><i class="dot"></i><span id="st"> simulated data</span><button id="refBtn" type="button" title="Refresh data" aria-label="Refresh data">↻</button><button id="themeBtn" aria-label="Toggle dark or light theme" title="Switch theme"></button></div></header><main id="pg-home" class="home"><div class="topline"><div><div class="hlogo" id="homeLogo"><span class="lw">market<span class="pls">vibe</span></span><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div class="sub">Home</div></div><div class="controls"><input id="hsearch" placeholder="Search ticker…"></div></div><div id="htop"><div class="hcharts" id="hcharts"></div><div class="hperf" id="hperf"></div><div class="hdet" id="hdet" hidden></div></div>
 <div class="hgrid"><div class="card"><h3 class="hmh"><span><b id="hmTitle" style="font-weight:inherit">S&amp;P 500 - 1-Day Performance</b><i id="hmLive"></i></span><span class="hmr"><span class="hmtog"><button type="button" class="on" data-hm="top50">Top 50</button><button type="button" data-hm="top100">Top 100</button><button type="button" data-hm="sp">All 500</button></span><span class="hmtog hmx"><button type="button" class="on" data-hx="reg">Regular</button><button type="button" data-hx="ext" id="hmExtBtn" class="dis">Extended</button></span></span></h3><div id="hmap"></div></div>
-<div class="hside"><div class="card"><h3>Best 5-Day Performers</h3><div id="p5best"></div></div><div class="card"><h3>Worst 5-Day Performers</h3><div id="p5worst"></div></div><div class="card"><h3>Earnings Release</h3><div class="ern" id="ern"></div></div></div></div></main>
+<div class="hside"><div class="card"><h3>Best 5 Day Sector Performance</h3><div id="p5best"></div></div><div class="card"><h3>Worst 5 Day Sector Performance</h3><div id="p5worst"></div></div><div class="card"><h3>Earnings Release</h3><div class="ern" id="ern"></div></div></div></div></main>
 <main id="pg-chart" hidden><div class="ck-top"><div class="ck-logo" id="ck-logo">?</div><div class="ck-tk" id="ck-tk" contenteditable="true" spellcheck="false" title="Type a ticker and press Enter">AAPL</div><div class="ck-nm" id="ck-nm"></div><div class="ck-pill" id="ck-asof">Loading&hellip;</div><div class="ck-px"><b id="ck-px">&mdash;</b><span id="ck-chg"></span><small id="ck-sub"></small></div></div><div class="ck-desc" id="ck-desc">Type a ticker above and press Enter.</div><div class="ck-tabs"><button type="button" class="on">Overview</button></div><div class="ck-grid"><section class="ck-card"><h3><span>Price Chart</span><button type="button" class="ck-pop" id="ck-pop" title="Open this chart in its own window">Open in window &#8599;</button></h3><div class="ck-chart" id="ck-chart"></div><div class="ck-note" id="ck-note"></div></section><section class="ck-card"><h3><span>Key Stats</span></h3><div class="ck-st"><div id="ck-left"></div><div id="ck-right"></div></div></section></div></main><main id="pg-trade" hidden><div class="topline"><div><h1>Trade Plan</h1><div class="sub">Pre-trade checklist and in-trade log</div></div><div class="controls"><button type="button" class="vw-btn" id="tp-print">Print blank sheet</button></div></div><div class="tp-sheet"><div class="tp-head"><div class="tp-hl"><span class="tp-title">Trade Plan</span><span class="tp-tick" id="tp-ticker" contenteditable="true" spellcheck="false">AAPL</span></div><div class="tp-hm"><span class="tp-lab">Watchlist</span><span class="tp-ci"><span class="tp-chk"></span>PB/20</span><span class="tp-ci"><span class="tp-chk"></span>PB/50</span><span class="tp-ci"><span class="tp-chk"></span>Earnings</span><span class="tp-ci"><span class="tp-chk"></span>U/R</span><span class="tp-ci"><span class="tp-chk"></span>B/O</span><span class="tp-ci"><span class="tp-chk"></span><span class="tp-blank"></span></span><span class="tp-ci"><span class="tp-chk"></span><span class="tp-blank"></span></span><span class="tp-ci"><span class="tp-chk"></span><span class="tp-blank"></span></span></div></div><div class="tp-detail"><div class="tp-col"><div class="tp-fr"><label>Ticker :</label><span class="tp-fill tp-bold" contenteditable="true"></span></div><div class="tp-fr"><label>Trigger $ :</label><span class="tp-fill" contenteditable="true"></span></div><div class="tp-fr"><label>Entry : $</label><span class="tp-fill" contenteditable="true"></span></div><div class="tp-fr"><label>SL :</label><span class="tp-fill" contenteditable="true"></span></div></div><div class="tp-col"><div class="tp-fr"><label>Risk % :</label><span class="tp-fill" contenteditable="true"></span></div><div class="tp-fr"><label>Risk $ :</label><span class="tp-fill" contenteditable="true"></span></div><div class="tp-fr"><label>TP :</label><span class="tp-fill" contenteditable="true"></span></div><div class="tp-fr"><label>Partial TP :</label><span class="tp-fill" contenteditable="true"></span></div></div><div class="tp-col"><div class="tp-fr"><label>ATR %/$ :</label><span class="tp-fill" id="tp-atr" contenteditable="true"></span></div><div class="tp-fr"><label>ATR/50 :</label><span class="tp-fill" id="tp-atr50" contenteditable="true"></span></div><div class="tp-fr"><label>7xATR :</label><span class="tp-fill" id="tp-7x" contenteditable="true"></span></div><div class="tp-fr"><label>RS Rtg :</label><span class="tp-fill" contenteditable="true"></span></div></div><div class="tp-col"><div class="tp-fr"><label>Vol/AvgVol % :</label><span class="tp-fill" contenteditable="true"></span></div><div class="tp-fr"><label>RVol :</label><span class="tp-fill" id="tp-rvol" contenteditable="true"></span></div><div class="tp-fr"><label>U/D :</label><span class="tp-fill" id="tp-ud" contenteditable="true"></span></div><div class="tp-fr"><label></label><span class="tp-fill" contenteditable="true"></span></div></div><div class="tp-col"><div class="tp-fr"><label>Sector :</label><span class="tp-fill" contenteditable="true"></span></div><div class="tp-fr"><label>Ind :</label><span class="tp-fill" contenteditable="true"></span></div><div class="tp-fr"><label>Ind RS :</label><span class="tp-fill" contenteditable="true"></span></div></div></div><div class="tp-sec">Strategy/Thesis</div><div class="tp-strat"><div class="tp-fill tp-box" contenteditable="true" style="min-height:150px"></div><div><div class="tp-chart"><div id="tp-chart" style="height:100%;width:100%"></div></div><div class="tp-note" id="tp-note">Loading chart…</div></div></div><div class="tp-sec">Market Backdrop / Calendar Events / Earnings / Signals / Sentiment</div><div class="tp-two"><div><div class="tp-sub">General</div><div class="tp-fill tp-box" contenteditable="true" style="min-height:150px"></div></div><div><div class="tp-sub">Ticker</div><div class="tp-fill tp-box" contenteditable="true" style="min-height:150px"></div></div></div><div class="tp-sec">In Trade Monitoring &nbsp;/&nbsp; Technical Observations</div><div class="tp-two"><div><div class="tp-sub">General Observations</div><div class="tp-fill tp-box" contenteditable="true" style="min-height:90px"></div></div><div><div class="tp-sub">Technical Observations</div><div class="tp-fill tp-box" contenteditable="true" style="min-height:90px"></div></div></div><div class="tp-foot"><div class="tp-fc"><span class="tp-ci"><span class="tp-chk"></span>Out Full</span></div><div class="tp-fc"><span class="tp-ci"><span class="tp-chk"></span>Out Partial</span></div><div class="tp-fc"><span class="tp-ci"><span class="tp-chk"></span>In Full</span><div class="tp-fr"><label>Date :</label><span class="tp-fill" contenteditable="true"></span></div><div class="tp-fr"><label>SL :</label><span class="tp-fill" contenteditable="true"></span></div><div class="tp-fr"><label>TP / Partial :</label><span class="tp-fill" contenteditable="true"></span></div></div><div class="tp-notes"><div class="tp-lab">Notes</div><div class="tp-rule"></div><div class="tp-rule"></div><div class="tp-rule"></div><div class="tp-rule"></div><div class="tp-rule"></div><div class="tp-rule"></div></div></div></div></main><!-- ===== PAGE A - KEEP. Market Pulse: table left, TradingView chart right. Opened by the side-menu Market Pulse button. ===== -->
 <main id="pg-viewer" hidden><div class="topline"><div><h1 id="vw-title">Market Pulse</h1><div class="sub" id="vw-sub">Market performance overview</div><div class="vw-legend" id="vw-legend"></div></div><div class="controls"><button type="button" class="vw-btn" id="vw-multi">MultiChart</button></div></div>
 <nav class="tabs" id="vw-tabs"></nav>
@@ -1451,7 +1463,7 @@ document.getElementById('wadd-btn').onclick=()=>{const i=document.getElementById
 document.getElementById('wadd-in').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('wadd-btn').click()});
 /* ---- v21: Earnings folder (own columns; data from earningscatalyst movers screenshot) ---- */
 const EARN=[['HUM','Humana Inc.','\u2014','$46.3B',-12.98,'$385.78','3.79%','4.2M','amber'],['MTRI','Mentari Therapeu\u2026','\u2014','$9.2B',-12.66,'$15.29','14.97%','215.2K','green'],['CLOV','Clover Health Inve\u2026','\u2014','$2.2B',-11.84,'$4.17','5.99%','8.1M','gray'],['IEP','Icahn Enterprises \u2026','\u2014','$2.1B',-11.60,'$2.82','5.80%','5.0M','amber'],['ERO','Ero Copper Corp.','\u2014','$2.5B',-11.54,'$23.92','5.10%','2.7M','amber'],null];
-function wNameTh(){const th=document.getElementById('wnameth');th.innerHTML=(WNX?'Name ↕':'N')+'<button type="button" class="wnx" title="'+(WNX?'Collapse: hide names':'Expand: show names')+'" aria-label="'+(WNX?'Hide names':'Show names')+'"><svg viewBox="'+(WNX?'6 3 11 18':'7 3 11 18')+'" aria-hidden="true"><path d="'+(WNX?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';document.getElementById('pg-watch').classList.toggle('wnc',!WNX)}
+function wNameTh(){const th=document.getElementById('wnameth');th.innerHTML=(WNX?'Name '+SORT0:'N')+'<button type="button" class="wnx" title="'+(WNX?'Collapse: hide names':'Expand: show names')+'" aria-label="'+(WNX?'Hide names':'Show names')+'"><svg viewBox="'+(WNX?'6 3 11 18':'7 3 11 18')+'" aria-hidden="true"><path d="'+(WNX?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';document.getElementById('pg-watch').classList.toggle('wnc',!WNX)}
 function earnRender(){const _w=document.getElementById('pg-watch'),_4=wact!=='Earnings';_w.classList.toggle('wl4',_4);_w.classList.toggle('wl4x',_4&&WL4X);_w.classList.toggle('wl4r',_4&&WL4R);wNameTh();const on=wact==='Earnings',sec=document.getElementById('earn-sec');sec.hidden=!on;document.querySelectorAll('#pg-watch .tablewrap').forEach(x=>{if(x!==sec)x.hidden=on});document.querySelector('#pg-watch .controls').style.display=on?'none':'';document.getElementById('wcount').textContent='';if(!on){const f=document.getElementById('wfoot');if(f.textContent==='5 of 6 rows filled')f.textContent=' simulated data';return false}
 document.getElementById('earn-rows').innerHTML=EARN.map(r=>r?'<tr><td class="ticker l">'+r[0]+'</td><td class="company l" title="'+r[1]+'">'+r[1]+'</td><td class="l dash">'+r[2]+'</td><td>'+r[3]+'</td><td class="'+(r[4]>0?'pos':'neg')+'">'+(r[4]>0?'+':'')+r[4].toFixed(2)+'%</td><td>'+r[5]+'</td><td>'+r[6]+'</td><td>'+r[7]+'</td><td><i class="bar '+r[8]+'"></i></td></tr>':'<tr class="ph"><td class="ticker l">\u2014</td><td class="company l">\u2014</td><td class="l dash">\u2014</td><td>\u2014</td><td>\u2014</td><td>\u2014</td><td>\u2014</td><td>\u2014</td><td></td></tr>').join('');
 document.getElementById('wfoot').textContent='5 of 6 rows filled';return true}
@@ -1651,7 +1663,7 @@ function render(){document.querySelectorAll('#rstabs .rtab').forEach(b=>b.classL
 let rows=tab==='Sectors'?secRows():IND.filter(i=>(flt==='All Sectors'||i.s===flt)&&(tab!=='Leaders'||i.rs>=90));
 rows=rows.slice().sort((a,b)=>{const x=a[sk],y=b[sk];return(typeof x==='number'?x-y:String(x).localeCompare(String(y)))*(asc?1:-1)});
 const sc=tab==='Sectors',H=sc?[['r','#','l'],['n','Sector','l'],['rs','RS'],['m1','1M'],['m3','3M'],['m6','6M'],['i','Industries'],['k','Stocks']]:[['r','#','l'],['n','Industry','l'],['s','Sector','l sec'],['rs','RS'],['m1','1M'],['m3','3M'],['m6','6M'],['k','Stocks']];
-tb.innerHTML='<thead><tr>'+H.map(h=>'<th data-k="'+h[0]+'" class="'+(h[2]||'')+'">'+h[1]+' '+(sk===h[0]?(asc?'\u25b2':'\u25bc'):'\u2195')+'</th>').join('')+'</tr></thead><tbody>'+rows.map(x=>{const nm=x.n.replace(/&/g,'&amp;');const op=sc&&OPEN.has(x.n);let h='<tr><td class="l">'+x.r+'</td><td class="l">'+(sc&&SETK[x.n]?'<span class="rst">'+SETK[x.n]+'</span>':'')+(sc?'<span class="rsnm">'+nm+'</span>':nm)+(sc?'<button type="button" class="rsx" data-s="'+nm+'" aria-expanded="'+op+'" aria-label="'+(op?'Hide':'Show')+' '+x.i+' industries in '+nm+'">'+x.i+' '+(x.i===1?'industry':'industries')+'<svg class="rsc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>':'')+'</td>'+(sc?'':'<td class="l sec">'+x.s+'</td>')+'<td class="rs '+cl(x.rs)+'">'+x.rs+'</td>'+vc(x.m1)+vc(x.m3)+vc(x.m6)+(sc?'<td class="mu"><button type="button" class="rsy" data-s="'+nm+'" aria-expanded="'+op+'" aria-label="'+(op?'Hide':'Show')+' industries in '+nm+'">'+x.i+'</button></td>':'')+'<td class="mu">'+(sc?'<button type="button" class="rsy" data-s="'+nm+'" aria-expanded="'+op+'" aria-label="'+(op?'Hide':'Show')+' industries in '+nm+'">'+x.k+'</button>':x.k)+'</td></tr>';
+tb.innerHTML='<thead><tr>'+H.map(h=>'<th data-k="'+h[0]+'" class="'+(h[2]||'')+'">'+h[1]+' '+(sk===h[0]?(asc?'\u25b2':'\u25bc'):SORT0)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(x=>{const nm=x.n.replace(/&/g,'&amp;');const op=sc&&OPEN.has(x.n);let h='<tr><td class="l">'+x.r+'</td><td class="l">'+(sc&&SETK[x.n]?'<span class="rst">'+SETK[x.n]+'</span>':'')+(sc?'<span class="rsnm">'+nm+'</span>':nm)+(sc?'<button type="button" class="rsx" data-s="'+nm+'" aria-expanded="'+op+'" aria-label="'+(op?'Hide':'Show')+' '+x.i+' industries in '+nm+'">'+x.i+' '+(x.i===1?'industry':'industries')+'<svg class="rsc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>':'')+'</td>'+(sc?'':'<td class="l sec">'+x.s+'</td>')+'<td class="rs '+cl(x.rs)+'">'+x.rs+'</td>'+vc(x.m1)+vc(x.m3)+vc(x.m6)+(sc?'<td class="mu"><button type="button" class="rsy" data-s="'+nm+'" aria-expanded="'+op+'" aria-label="'+(op?'Hide':'Show')+' industries in '+nm+'">'+x.i+'</button></td>':'')+'<td class="mu">'+(sc?'<button type="button" class="rsy" data-s="'+nm+'" aria-expanded="'+op+'" aria-label="'+(op?'Hide':'Show')+' industries in '+nm+'">'+x.k+'</button>':x.k)+'</td></tr>';
 if(op){const fc=FADE===x.n?' rsfade':'';h+='<tr class="rsh'+fc+'"><td class="l"><span class="rsn">#</span></td><td class="l">Industry</td><td>RS</td><td>1M</td><td>3M</td><td>6M</td><td></td><td>Stocks</td></tr>'+IND.filter(i=>i.s===x.n).sort((a,b)=>b.rs-a.rs).map((i,n)=>'<tr class="rss'+fc+'"><td class="l"><span class="rsn">'+(n+1)+'</span></td><td class="l">'+i.n.replace(/&/g,'&amp;')+'</td><td class="rs '+cl(i.rs)+'">'+i.rs+'</td>'+vc(i.m1)+vc(i.m3)+vc(i.m6)+'<td class="mu"></td><td class="mu">'+i.k+'</td></tr>').join('')}
 return h}).join('')+'</tbody>';FADE=null;
 if(sc)try{const r0=tb.querySelector('tbody tr');if(r0){const a=r0.children[0],b=r0.children[1];if(a&&b&&b.firstChild){const ra=document.createRange();ra.selectNodeContents(a);const rb=document.createRange();rb.selectNode(b.firstChild);const A=ra.getBoundingClientRect(),B=rb.getBoundingClientRect(),T=a.getBoundingClientRect();const cx=(A.right+B.left)/2-T.left;if(cx>8&&cx<160)tb.style.setProperty('--rscx',cx.toFixed(1)+'px')}}}catch(e){}}
@@ -1741,7 +1753,7 @@ function showHL(ds){var ov=document.getElementById('vw-hold-overlay'),body=docum
  document.getElementById('vw-hold-title').textContent=lab+' \u2014 '+(w==='adv'?'Advancing stocks':w==='dec'?'Declining stocks':'New 52-week '+(w==='hi'?'highs':'lows'))+' ('+L2.length+')';
  function draw(){var l=L2.slice().sort(function(a,b){return dir*(b.d-a.d)});
   var h='<table class="vw-holdtbl"><thead><tr><th>#</th><th>Symbol</th><th>Name</th><th>Price</th><th class="b4hs" style="cursor:pointer" title="Click to sort">Day % '+(dir>0?'\u25BC':'\u25B2')+'</th></tr></thead><tbody>';
-  l.forEach(function(o,i){h+='<tr><td>'+(i+1)+'</td><td>'+hx(o.s)+'</td><td>'+hx(o.n)+'</td><td>'+o.p.toFixed(2)+'</td><td class="'+(o.d>0?'pos':o.d<0?'neg':'')+'">'+(o.d>0?'+':'')+o.d.toFixed(2)+'%</td></tr>'});
+  l.forEach(function(o,i){h+='<tr><td>'+(i+1)+'</td><td><span class="tkp" data-t="'+hx(o.s)+'">'+hx(o.s)+'</span></td><td>'+hx(o.n)+'</td><td>'+o.p.toFixed(2)+'</td><td class="'+(o.d>0?'pos':o.d<0?'neg':'')+'">'+(o.d>0?'+':'')+o.d.toFixed(2)+'%</td></tr>'});
   body.innerHTML=l.length?h+'</tbody></table>':'<div class="vw-holdmsg">None today.</div>'}
  body.onclick=function(ev){if(ev.target.closest&&ev.target.closest('.b4hs')){dir=-dir;draw()}};draw();ov.style.display='flex'}
 if(DER){SEC=DER.sec;INDROWS=DER.idx}
@@ -1763,7 +1775,7 @@ function cells(m,btn,key){
 function render(){
  var H=[['n','Name','l'],['adv','Adv'],['decl','Decl'],['net','Net'],['nr','Net Ratio'],['hi','Highs'],['lo','Lows'],['hn','Net'],['hr','Net Ratio']];
  var g=function(x,y){var p=x[sk],q=y[sk];return(typeof p==='number'?p-q:String(p).localeCompare(String(q)))*(asc?1:-1)};
- var h='<thead><tr class="bgrp"><th></th><th colspan="4">Advances / Declines</th><th colspan="4">New 52 Week Highs / Lows</th></tr><tr>'+H.map(function(c,i){return'<th data-k="'+c[0]+'" class="'+(c[1]==='Name'?'l':'')+(i===1||i===5?' gs':'')+'">'+c[1]+' '+(sk===c[0]?(asc?'\u25b2':'\u25bc'):'\u2195')+'</th>'}).join('')+'</tr></thead><tbody>';
+ var h='<thead><tr class="bgrp"><th></th><th colspan="4">Advances / Declines</th><th colspan="4">New 52 Week Highs / Lows</th></tr><tr>'+H.map(function(c,i){return'<th data-k="'+c[0]+'" class="'+(c[1]==='Name'?'l':'')+(i===1||i===5?' gs':'')+'">'+c[1]+' '+(sk===c[0]?(asc?'\u25b2':'\u25bc'):SORT0)+'</th>'}).join('')+'</tr></thead><tbody>';
  INDROWS.forEach(function(r,i){var m=M(r);h+='<tr'+(i===INDROWS.length-1?' class="sep"':'')+'><td class="l nm"><span class="ticker">'+r[0]+'</span><span class="company">'+esc(r[1])+'</span></td>'+cells(m,false)+'</tr>'});
  SEC.map(M).sort(g).forEach(function(m){var k=m.n,op=!!OPEN[k],I=industries(k,m);
   h+='<tr><td class="l nm"><span class="rst">'+(TK[k]||'')+'</span><span class="rsnm">'+esc(k)+'</span>'+(I.length?'<button type="button" class="rsx" data-s="'+esc(k)+'" aria-expanded="'+op+'">'+I.length+' '+(I.length===1?'industry':'industries')+'<svg class="rsc" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>':'')+'</td>'+cells(m,!!I.length,k)+'</tr>';
@@ -1927,14 +1939,14 @@ loadMap();
 
     /* ---------- one table for the selected tab ---------- */
     function nHeadHtml() {
-        return '<span class="vw-nlab">' + (showNames ? 'Name <span class="vw-ar">\u2195</span>' : 'N') + '</span><button type="button" class="vw-nx" title="' +
+        return '<span class="vw-nlab">' + (showNames ? 'Name <span class="vw-ar sort0">' + SORT0_SVG + '</span>' : 'N') + '</span><button type="button" class="vw-nx" title="' +
                (showNames ? 'Collapse: hide names' : 'Expand: show names') + '" aria-label="' + (showNames ? 'Hide names' : 'Show names') + '">' + (showNames ? CHEV_L : CHEV_R) + '</button>';
     }
     function renderTable(groupName) {
         var rows = snapshot.groups[groupName] || [];
         var ranges = (snapshot.column_ranges && snapshot.column_ranges[groupName]) || { daily: [-10,10], '5d': [-20,20], '20d': [-30,30] };
         var html = '<table class="ticker-table' + (showNames ? ' names' : '') + (LF ? ' lf-open' : '') + '"><thead><tr>';
-        var th = function(key, label, cls, extra) { return '<th class="sortable' + (cls ? ' ' + cls : '') + '" data-sort-by="' + key + '" title="Click to sort">' + label + ' <span class="vw-ar">\u2195</span>' + (extra || '') + '</th>'; };
+        var th = function(key, label, cls, extra) { return '<th class="sortable' + (cls ? ' ' + cls : '') + '" data-sort-by="' + key + '" title="Click to sort">' + label + ' <span class="vw-ar sort0">' + SORT0_SVG + '</span>' + (extra || '') + '</th>'; };
         html += th('symbol', 'Ticker') + '<th class="vw-hcol" title="Holdings">H</th>' +
                 '<th class="vw-ncol' + (showNames ? ' sortable' : '') + '" data-sort-by="name" title="Click to sort">' + nHeadHtml() + '</th>' +
                 th('daily', 'Day') + th('5d', 'Week') + th('20d', '20D') +
@@ -1983,7 +1995,7 @@ loadMap();
         var by = sortState && sortState.sortBy, asc = sortState && sortState.direction === 1;
         document.querySelectorAll('#vw-table th[data-sort-by]').forEach(function(th) {
             var ar = th.querySelector('.vw-ar');
-            if (ar) ar.textContent = (by && th.getAttribute('data-sort-by') === by) ? (asc ? '\u25b2' : '\u25bc') : '\u2195';
+            if (ar) { if (by && th.getAttribute('data-sort-by') === by) { ar.className = 'vw-ar'; ar.textContent = asc ? '\u25b2' : '\u25bc'; } else { ar.className = 'vw-ar sort0'; ar.innerHTML = SORT0_SVG; } }
         });
     }
 
@@ -2285,12 +2297,12 @@ loadMap();
                     if (y == null) return -1;
                     return dir === 1 ? y - x : x - y;
                 });
-                var ar = dir === 1 ? '\u25BC' : (dir === 2 ? '\u25B2' : '\u2195');
+                var ar = dir === 1 ? '\u25BC' : (dir === 2 ? '\u25B2' : SORT0);
                 var h = '<table class="vw-holdtbl"><thead><tr><th>#</th><th>Symbol</th><th>Name</th><th>Weight</th><th class="vw-hsort" style="cursor:pointer" title="Click to sort">Day % ' + ar + '</th></tr></thead><tbody>';
                 list.forEach(function(o) {
                     var it = o.it, w = it.w != null && it.w !== '' ? (isNaN(+it.w) ? escapeHtml(it.w) : (+it.w).toFixed(2) + '%') : '';
                     var d = dayOf(it);
-                    h += '<tr><td>' + (o.i + 1) + '</td><td>' + escapeHtml(it.s) + '</td><td>' + escapeHtml(it.n) + '</td><td>' + w + '</td><td class="' + (d == null ? '' : (d > 0 ? 'pos' : (d < 0 ? 'neg' : ''))) + '">' + (d == null ? '' : (d > 0 ? '+' : '') + d.toFixed(2) + '%') + '</td></tr>';
+                    h += '<tr><td>' + (o.i + 1) + '</td><td><span class="tkp" data-t="' + escapeHtml(it.s) + '">' + escapeHtml(it.s) + '</span></td><td>' + escapeHtml(it.n) + '</td><td>' + w + '</td><td class="' + (d == null ? '' : (d > 0 ? 'pos' : (d < 0 ? 'neg' : ''))) + '">' + (d == null ? '' : (d > 0 ? '+' : '') + d.toFixed(2) + '%') + '</td></tr>';
                 });
                 body.innerHTML = h + '</tbody></table>';
             }
@@ -3135,7 +3147,7 @@ table.h5tbl td:nth-child(2){color:var(--name);font-size:11px;max-width:190px;ove
 var N=7,bb=document.getElementById('p5best'),bw=document.getElementById('p5worst');if(!bb||!bw)return;
 var esc=function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
 function nm(r){var t=r.ticker;if(r.name||r.company)return r.name||r.company;try{if(typeof data!=='undefined'&&data.Industries){var h=data.Industries.filter(function(x){return x&&x[0]===t})[0];if(h&&h[1])return h[1]}}catch(e){}return ''}
-function tbl(a){return '<table class="h5tbl"><thead><tr><th>Ticker</th><th>Name</th><th>5D %</th></tr></thead><tbody>'+a.map(function(o){return '<tr><td>'+esc(o.t)+'</td><td title="'+esc(o.n)+'">'+esc(o.n)+'</td><td class="'+(o.v>0?'pos':o.v<0?'neg':'')+'">'+(o.v>0?'+':'')+o.v.toFixed(2)+'%</td></tr>'}).join('')+'</tbody></table>'}
+function tbl(a){return '<table class="h5tbl"><tbody>'+a.map(function(o){return '<tr><td><span class="tkp" data-t="'+esc(o.t)+'">'+esc(o.t)+'</span></td><td title="'+esc(o.n)+'">'+esc(o.n)+'</td><td class="'+(o.v>0?'pos':o.v<0?'neg':'')+'">'+(o.v>0?'+':'')+o.v.toFixed(2)+'%</td></tr>'}).join('')+'</tbody></table>'}
 function msg(t){var m='<div class="empty" style="padding:14px 8px;font-size:12px">'+t+'</div>';bb.innerHTML=m;bw.innerHTML=m}
 function render(j){
   var g=(j&&j.groups&&j.groups.Industries)||[],a=[];
@@ -3151,6 +3163,26 @@ function load(){
     .catch(function(e){console.warn('snapshot.json unavailable:',e);if(!bb.querySelector('table'))msg('5-day data not available yet')});
 }
 load();setInterval(load,30*60*1000);
+})();
+</script>
+<script>
+(function(){
+document.addEventListener('click',function(e){
+  var el=e.target.closest&&e.target.closest('.tkp');if(!el)return;
+  var t=el.getAttribute('data-t');if(!t||!window.chartPop)return;
+  e.preventDefault();e.stopPropagation();chartPop.toggle(t);
+},true);
+function pair(a,b){
+  if(!a||!b)return;
+  function on(src,e,add){var tr=e.target.closest&&e.target.closest('tr');if(!tr||!src.contains(tr))return;
+    var i=tr.rowIndex;if(i<1)return;var o=(src===a?b:a).rows[i];
+    [tr,o].forEach(function(r){if(r)r.classList[add?'add':'remove']('hov')})}
+  [a,b].forEach(function(t){
+    t.addEventListener('mouseover',function(e){on(t,e,true)});
+    t.addEventListener('mouseout',function(e){on(t,e,false)});
+  });
+}
+pair(document.getElementById('b1'),document.getElementById('b1b'));
 })();
 </script>
 <style>
