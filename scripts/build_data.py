@@ -182,7 +182,14 @@ def calculate_atr(hist_data, period=14):
         hc = (hist_data['High'] - hist_data['Close'].shift()).abs()
         lc = (hist_data['Low'] - hist_data['Close'].shift()).abs()
         tr = pd.concat([hl, hc, lc], axis=1).max(axis=1)
-        return tr.ewm(alpha=1/period, adjust=False).mean().iloc[-1]
+        # Wilder / TradingView ta.atr: seed = SMA of the first `period` TRs, then (prev*(period-1)+tr)/period
+        v = tr.dropna().to_numpy(dtype=float)
+        if len(v) < period:
+            return None
+        a = v[:period].mean()
+        for x in v[period:]:
+            a = (a * (period - 1) + x) / period
+        return a
     except Exception:
         return None
 
@@ -282,7 +289,7 @@ def get_stock_data(ticker_symbol, charts_dir):
     try:
         stock = yf.Ticker(ticker_symbol)
         hist = stock.history(period="21d")
-        daily = stock.history(period="60d")
+        daily = stock.history(period="1y")   # was 60d: Wilder ATR needs a long run-in to match TradingView
         if len(hist) < 2 or len(daily) < 50:
             return None
 
