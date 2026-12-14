@@ -34,6 +34,30 @@ NDX_FALLBACK = ("AAPL MSFT NVDA AMZN META GOOGL GOOG TSLA AVGO COST NFLX AMD PEP
     "AXON MSTR SHOP TRI INSM").split()
 
 
+def wilder_rma(x, n=14):
+    """TradingView ta.rma / ta.atr smoothing: seed = SMA of the first n valid values, then (prev*(n-1)+x)/n.
+    Works on a Series or a DataFrame (column by column, so tickers that start later are fine)."""
+    a = x.to_numpy(dtype=float)
+    one = a.ndim == 1
+    if one:
+        a = a[:, None]
+    out = np.full_like(a, np.nan)
+    for j in range(a.shape[1]):
+        col = a[:, j]
+        ok = np.flatnonzero(~np.isnan(col))
+        if len(ok) < n:
+            continue
+        s0 = ok[n - 1]
+        prev = col[ok[:n]].mean()
+        out[s0, j] = prev
+        for i in range(s0 + 1, len(col)):
+            if not np.isnan(col[i]):
+                prev = (prev * (n - 1) + col[i]) / n
+            out[i, j] = prev
+    out = out[:, 0] if one else out
+    return pd.Series(out, index=x.index) if one else pd.DataFrame(out, index=x.index, columns=x.columns)
+
+
 def start_date():
     return (date.today() - timedelta(days=HISTORY_DAYS)).isoformat()
 
@@ -243,7 +267,7 @@ def breadth(C, O, H, L, V, sp, nd):
     s5, s40, s50, s200 = (c.rolling(n).mean() for n in (5, 40, 50, 200))
     e20 = c.ewm(span=20, adjust=False).mean()
     pv = c.shift(1)
-    atr = np.maximum(np.maximum(h - l, (h - pv).abs()), (l - pv).abs()).rolling(14).mean()
+    atr = wilder_rma(np.fmax(np.fmax(h - l, (h - pv).abs()), (l - pv).abs()), 14)   # Wilder ATR, same as TradingView ta.atr(14)
     ext = (((c - s50) / atr) > 7).sum(axis=1)
     hvc = ((v >= v.rolling(252, min_periods=60).max()) & (ret > 0)).sum(axis=1)
 
@@ -361,8 +385,8 @@ def ext_stats(C, H, L, Ce, tables, ref):
             continue
         c = df["c"]
         pc = c.shift(1)
-        tr = np.maximum(np.maximum(df["h"] - df["l"], (df["h"] - pc).abs()), (df["l"] - pc).abs())
-        atr = tr.rolling(14).mean().iloc[-1]
+        tr = np.fmax(np.fmax(df["h"] - df["l"], (df["h"] - pc).abs()), (df["l"] - pc).abs())   # fmax: first bar = high-low, like Pine
+        atr = wilder_rma(tr, 14).iloc[-1]   # Wilder ATR, same as TradingView ta.atr(14)
         hi = df["h"].tail(252).max()
         ret = lambda n: (c.iloc[-1] / c.iloc[-1 - n] - 1) if len(c) > n else None
         e = {"atr": num(atr / c.iloc[-1] * 100), "h52": num((c.iloc[-1] / hi - 1) * 100)}
