@@ -4434,7 +4434,7 @@
       "symbol": "7203.T",
       "name": "Toyota Motor Corp",
       "weight": 3.52,
-      "day": -0.24
+      "day": 1.58
     },
     {
       "symbol": "QCOM",
@@ -4664,7 +4664,7 @@
       "symbol": "RIO.AX",
       "name": "Rio Tinto Ltd",
       "weight": 4.34,
-      "day": 1.02
+      "day": 1.69
     },
     {
       "symbol": "TS",
@@ -5092,7 +5092,7 @@
       "symbol": "NST.AX",
       "name": "Northern Star Resources Ltd",
       "weight": 2.98,
-      "day": 0.51
+      "day": 0.55
     },
     {
       "symbol": "RGLD",
@@ -5410,7 +5410,7 @@
       "symbol": "9502.T",
       "name": "Chubu Electric Power Co Inc",
       "weight": 2.87,
-      "day": -1.78
+      "day": 0.77
     },
     {
       "symbol": "VWS.CO",
@@ -6292,7 +6292,7 @@
       "symbol": "PDN.AX",
       "name": "Paladin Energy Ltd",
       "weight": 2.86,
-      "day": 2.61
+      "day": 6.82
     },
     {
       "symbol": "ARE.TO",
@@ -6386,7 +6386,7 @@
       "symbol": "LYC.AX",
       "name": "Lynas Rare Earths Ltd",
       "weight": 8.08,
-      "day": 1.81
+      "day": 3.83
     },
     {
       "symbol": "600111.SS",
@@ -6404,7 +6404,7 @@
       "symbol": "PLS.AX",
       "name": "PLS Group Ltd",
       "weight": 5.59,
-      "day": 1.25
+      "day": 2.29
     },
     {
       "symbol": "601958.SS",
@@ -6422,7 +6422,7 @@
       "symbol": "ILU.AX",
       "name": "Iluka Resources Ltd",
       "weight": 4.6,
-      "day": 1.06
+      "day": 3.96
     },
     {
       "symbol": "600392.SS",
@@ -6560,61 +6560,61 @@
       "symbol": "CBA.AX",
       "name": "Commonwealth Bank of Australia",
       "weight": 14.0,
-      "day": -0.1
+      "day": -0.48
     },
     {
       "symbol": "BHP.AX",
       "name": "BHP Group Ltd",
       "weight": 13.91,
-      "day": 0.91
+      "day": 1.48
     },
     {
       "symbol": "WBC.AX",
       "name": "Westpac Banking Corp",
       "weight": 6.07,
-      "day": -0.14
+      "day": -0.51
     },
     {
       "symbol": "ANZ.AX",
       "name": "ANZ Group Holdings Ltd",
       "weight": 5.84,
-      "day": -0.05
+      "day": -0.62
     },
     {
       "symbol": "NAB.AX",
       "name": "National Australia Bank Ltd",
       "weight": 5.66,
-      "day": -0.44
+      "day": -0.49
     },
     {
       "symbol": "CSL.AX",
       "name": "CSL Ltd",
       "weight": 4.82,
-      "day": -0.5
+      "day": -0.88
     },
     {
       "symbol": "WES.AX",
       "name": "Wesfarmers Ltd",
       "weight": 4.39,
-      "day": 0.7
+      "day": 0.85
     },
     {
       "symbol": "MQG.AX",
       "name": "Macquarie Group Ltd",
       "weight": 4.28,
-      "day": 0.2
+      "day": -0.5
     },
     {
       "symbol": "WDS.AX",
       "name": "Woodside Energy Group Ltd",
       "weight": 2.95,
-      "day": -3.49
+      "day": -4.27
     },
     {
       "symbol": "GMG.AX",
       "name": "Goodman Group",
       "weight": 2.76,
-      "day": 0.7
+      "day": 0.18
     }
   ],
   "THD": [
@@ -7290,7 +7290,7 @@
       "symbol": "7203.T",
       "name": "Toyota Motor Corp",
       "weight": 0.98,
-      "day": -0.24
+      "day": 1.58
     },
     {
       "symbol": "SAP.DE",
@@ -7558,13 +7558,13 @@
       "symbol": "7203.T",
       "name": "Toyota Motor Corp",
       "weight": 4.11,
-      "day": -0.24
+      "day": 1.58
     },
     {
       "symbol": "6758.T",
       "name": "Sony Group Corp",
       "weight": 3.3,
-      "day": -0.66
+      "day": 0.71
     },
     {
       "symbol": "6501.T",
