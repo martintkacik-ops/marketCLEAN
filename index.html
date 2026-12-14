@@ -1452,8 +1452,14 @@ function multiAdd(raw,add,msg){const p=String(raw||'').split(/[\s,;]+/).filter(B
 let wmt;function wMsg(t,ms){const e=document.getElementById('wadd-msg');e.textContent=t;clearTimeout(wmt);wmt=setTimeout(()=>e.textContent='',ms||2500)}
 function wSave(k){k=k||wact;if(HITL[k])return;try{localStorage.setItem(k==='Watchlist 2'?'mp-wl2b':'mp-wl-'+k,JSON.stringify(wdata[k].map(r=>r[0])))}catch(e){}}
 const SEEDN={MRNA:'Moderna Inc',HNGE:'Hinge Health Inc',XBI:'SPDR S&P Biotech ETF',AMZN:'Amazon.com Inc',QQQ:'Invesco QQQ Trust',TSLA:'Tesla Inc',ARKG:'ARK Genomic Revolution ETF',IBIT:'iShares Bitcoin Trust',SMH:'VanEck Semiconductor ETF',AMD:'Advanced Micro Devices',CRCL:'Circle Internet Group',DELL:'Dell Technologies',SNDK:'Sandisk Corp',GLD:'SPDR Gold Shares',PLTR:'Palantir Technologies',PANW:'Palo Alto Networks',SPY:'SPDR S&P 500 ETF',CRWD:'CrowdStrike Holdings',CHYM:'Chime Financial Inc'};
+window.NAMEDB=window.NAMEDB||{};
+function nmClean(n){return String(n||'').replace(/\s+(Unit|Series 1)$/i,'').trim()}
+(function(){if(!window.fetch)return;const get=u=>fetch(u).then(r=>r.ok?r.json():[]).catch(()=>[]);
+Promise.all([get('data/us-etfs.json'),get('data/us-stocks.json')]).then(a=>{a.forEach(L=>{if(Array.isArray(L))L.forEach(x=>{if(x&&x.s&&x.n)NAMEDB[x.s]=nmClean(x.n)})});
+let ch=0;Object.values(wdata).forEach(rows=>rows.forEach(r=>{if((r[1]==='\u2014'||!r[1])&&NAMEDB[r[0]]){r[1]=NAMEDB[r[0]];ch++}}));
+if(ch){try{wrender()}catch(e){}}}).catch(()=>{})})();
 function wAdd(raw,quiet,lst){const t=String(raw||'').trim().toUpperCase().replace(/^\$/,'');if(!/^[A-Z0-9.\-^=]{1,10}$/.test(t)){if(!quiet)wMsg('Enter a valid ticker');return false}const L=wdata[lst||wact];if(L.some(r=>r[0]===t)){if(!quiet)wMsg(t+' is already here');return false}
-let nm=t==='AAPL'?'Apple Inc.':'\u2014';for(const rows of Object.values(data)){const f=rows.find(r=>r&&r[0]===t);if(f){nm=f[1];break}}if(nm==='\u2014'&&SEEDN[t])nm=SEEDN[t];const r=[t,nm,0,0,0,0,0,0];wFill(r);L.push(r);if(!quiet){wSave();wrender();if(LV&&!(live.prices&&live.prices[t]))wMsg(t+' has no data yet \u2013 add it to extra_tickers.txt on GitHub - prices arrive on the next update',6000)}return true}
+let nm=t==='AAPL'?'Apple Inc.':'\u2014';for(const rows of Object.values(data)){const f=rows.find(r=>r&&r[0]===t);if(f){nm=f[1];break}}if(nm==='\u2014'&&SEEDN[t])nm=SEEDN[t];if(nm==='\u2014'&&NAMEDB[t])nm=NAMEDB[t];const r=[t,nm,0,0,0,0,0,0];wFill(r);L.push(r);if(!quiet){wSave();wrender();if(LV&&!(live.prices&&live.prices[t]))wMsg(t+' has no data yet \u2013 add it to extra_tickers.txt on GitHub - prices arrive on the next update',6000)}return true}
 Object.keys(wdata).forEach(k=>{try{const sv=JSON.parse(localStorage.getItem(k==='Watchlist 2'?'mp-wl2b':'mp-wl-'+k)||'null');if(Array.isArray(sv)){wdata[k].length=0;sv.forEach(t=>wAdd(t,true,k))}}catch(e){}});hitFill();
 if(SEEDNOW){['MRNA','HNGE','XBI','ES=F','AMZN','QQQ','NQ=F','TSLA','ARKG','IBIT','SMH','AMD','CRCL','DELL','SNDK','GLD','PLTR','PANW','SPY','AAPL','CRWD','CHYM'].forEach(t=>wAdd(t,true,'Watchlist 1'));wSave('Watchlist 1');try{localStorage.setItem('mp-seed-now-v1','1')}catch(e){}}
 document.getElementById('wrows').addEventListener('click',e=>{const d=e.target.closest('.wdel');if(!d)return;const L=wdata[wact],i=L.findIndex(r=>r[0]===d.dataset.t);if(i>=0){L.splice(i,1);wSave();wrender()}});
@@ -1884,7 +1890,7 @@ loadMap();
         try { if (typeof SEEDN !== 'undefined') Object.keys(SEEDN).forEach(function(k) { nameMap[k] = SEEDN[k]; }); } catch (e) {}
         try { if (typeof data !== 'undefined') Object.keys(data).forEach(function(g) { (data[g] || []).forEach(function(r) { if (r && r[0] && r[1]) nameMap[r[0]] = r[1]; }); }); } catch (e) {}
     }
-    function nameOf(r) { return r.name || r.company || (nameMap && nameMap[r.ticker]) || ''; }
+    function nameOf(r) { return r.name || r.company || (nameMap && nameMap[r.ticker]) || (window.NAMEDB && NAMEDB[r.ticker]) || ''; }
     function symOf(row) { return row.getAttribute('data-symbol'); }
 
     /* ---------- tabs: page tab strip + Market Pulse sub-items in the side menu ---------- */
