@@ -2591,7 +2591,7 @@ loadMap();
             }
             if ((el = t.closest('.vw-hold'))) { openHoldings(el.getAttribute('data-t')); return; }
             if ((el = t.closest('th.sortable'))) { sortTable(el.getAttribute('data-sort-by')); return; }
-            if ((el = t.closest('tr.ticker-row'))) updateChart(symOf(el), el);
+            if ((el = t.closest('tr.ticker-row')) && t.closest('td.ticker')) updateChart(symOf(el), el);
         });
         document.getElementById('calBtn').onclick = window.openEconomicCalendar;
         document.getElementById('vw-multi').onclick = function() { if (currentGroup) setMultiMode(!multiChartMode); };
