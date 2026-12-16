@@ -1,4 +1,5 @@
 # Refresh dashboard data and commit it so GitHub Pages (deploy from main) serves it.
+# v12: official-close script is now scripts/fetch_close_v2.py (fails visibly when Yahoo blocks GitHub's IP, prints market states)
 # v11: Yahoo download script is now fetch_yf_v11.py (also reads the ticker list block in index.html)
 # v10: Yahoo download script is now fetch_yf_v8.py (adds breadth.HL = tickers at 52-week highs/lows)
 # v9: new step 'Official close' (scripts/fetch_close_v1.py) on EVERY run: after the close it writes data/official_close.json
@@ -79,7 +80,7 @@ jobs:
       # patches the freshest snapshot.json. During the regular session it does nothing; if Yahoo fails the old files are kept.
       - name: Official close (data/official_close.json + day % in data/snapshot.json)
         continue-on-error: true
-        run: python scripts/fetch_close_v1.py --html index.html --out data/official_close.json --snapshot data/snapshot.json
+        run: python scripts/fetch_close_v2.py --html index.html --out data/official_close.json --snapshot data/snapshot.json
 
       # Saves the fresh files, puts them on top of the latest main, and pushes.
       # This cannot produce merge conflicts (the fresh files always win) and retries if the push is rejected.
