@@ -1,4 +1,5 @@
 # Refresh dashboard data and commit it so GitHub Pages (deploy from main) serves it.
+# v13: Market Pulse build is now scripts/build_data_v3.py (ignores Yahoo's empty trailing bar -> 5d/20d/ATR no longer null; 20d now computable)
 # v12: official-close script is now scripts/fetch_close_v2.py (fails visibly when Yahoo blocks GitHub's IP, prints market states)
 # v11: Yahoo download script is now fetch_yf_v11.py (also reads the ticker list block in index.html)
 # v10: Yahoo download script is now fetch_yf_v8.py (adds breadth.HL = tickers at 52-week highs/lows)
@@ -58,7 +59,7 @@ jobs:
       # Only on the daily run (20:20 UTC) or when you press "Run workflow"
       - name: Generate Market Pulse data (data/)
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 21 * * 1-5'
-        run: python scripts/build_data_v2.py --out-dir data
+        run: python scripts/build_data_v3.py --out-dir data
         env:
           TZ: UTC
 
