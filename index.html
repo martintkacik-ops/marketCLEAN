@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v6.css?v=6"></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v7.css?v=7"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2138,6 +2138,16 @@ new MutationObserver(function(){if(!pg.hidden&&cur)chart(cur)}).observe(document
     if(t.closest('main#pg-rs,main#pg-watch'))return;
     var h=t.querySelector(':scope>.tablehead');
     if(h)h.style.transform=t.scrollLeft?'translateX('+t.scrollLeft+'px)':''},true);
+})();
+
+/* v8: the side menu and the page itself must never slide sideways (Brave could push the menu half off screen) */
+(function(){
+  var s=document.querySelector('aside.side');
+  function fixSide(){if(s&&s.scrollLeft)s.scrollLeft=0}
+  if(s){s.addEventListener('scroll',fixSide,{passive:true});s.addEventListener('focusin',function(){setTimeout(fixSide,0)})}
+  window.addEventListener('scroll',function(){if(window.scrollX)window.scrollTo(0,window.scrollY);fixSide()},{passive:true});
+  [document.documentElement,document.body,document.querySelector('.app'),document.querySelector('.content')].forEach(function(n){
+    if(n)n.addEventListener('scroll',function(){if(n.scrollLeft)n.scrollLeft=0},{passive:true})});
 })();
 </script>
 </body></html>
