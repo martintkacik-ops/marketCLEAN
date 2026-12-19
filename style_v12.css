@@ -1550,3 +1550,20 @@ main#pg-home .topline{padding-bottom:12px;margin-bottom:12px;border-bottom:1px s
 #pg-chart .ck-lg{position:absolute;top:8px;left:10px;z-index:5;display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);pointer-events:none;background:color-mix(in srgb,var(--panel) 75%,transparent);padding:2px 6px;border-radius:4px}
 #pg-chart .ck-lg span{display:inline-flex;align-items:center;gap:5px}
 #pg-chart .ck-lg i{display:inline-block;width:12px;height:3px;border-radius:2px}
+
+#pg-chart .ck-gear{position:absolute;top:6px;right:70px;z-index:6;width:28px;height:26px;border:1px solid var(--border);background:var(--panel);color:var(--muted);border-radius:6px;cursor:pointer;font-size:15px;line-height:1}
+#pg-chart .ck-gear:hover{color:var(--text)}
+#pg-chart .ck-set{position:absolute;top:38px;right:70px;z-index:7;width:260px;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:12px;color:var(--text)}
+#pg-chart .ck-sh{font-weight:600;margin-bottom:8px}
+#pg-chart .ck-sr{display:grid;grid-template-columns:16px 58px 26px 1fr 34px;gap:8px;align-items:center;margin:7px 0}
+#pg-chart .ck-sr input[type=color]{width:26px;height:20px;padding:0;border:1px solid var(--border);background:none;border-radius:4px;cursor:pointer}
+#pg-chart .ck-sr input[type=range]{width:100%}
+#pg-chart .ck-sr b{font-weight:500;color:var(--muted);text-align:right}
+#pg-chart .ck-rs{margin-top:6px;border:1px solid var(--border);background:none;color:var(--muted);border-radius:5px;padding:3px 10px;font-size:11px;cursor:pointer}
+#pg-chart .ck-rs:hover{color:var(--text)}
+
+#pg-chart .ck-info{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:12px;color:var(--text)}
+#pg-chart .ck-info em{font-style:normal;color:var(--muted);margin-right:3px}
+#pg-chart .ck-more{border:0;background:none;color:var(--muted);font-size:12px;cursor:pointer;padding:0}
+#pg-chart .ck-more:hover{color:var(--text)}
+#pg-chart .ck-ab{margin-top:6px;max-width:900px;line-height:1.5;color:var(--muted);font-size:12px}
