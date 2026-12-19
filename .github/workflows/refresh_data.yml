@@ -54,7 +54,7 @@ jobs:
       # Writes data.js. If Yahoo returns nothing the script stops and the old data.js is kept.
       - name: Download Yahoo data (writes data.js)
         continue-on-error: true
-        run: python fetch_yf_v11.py index.html
+        run: python fetch_yf_v12.py index.html
 
       # Only on the daily run (20:20 UTC) or when you press "Run workflow"
       - name: Generate Market Pulse data (data/)
