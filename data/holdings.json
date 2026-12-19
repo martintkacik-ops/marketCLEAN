@@ -2988,7 +2988,7 @@
       "symbol": "SLR.MC",
       "name": "Solaria Energia y Medio Ambiente SA",
       "weight": 3.35,
-      "day": -0.18
+      "day": 2.39
     }
   ],
   "KCE": [
@@ -3466,7 +3466,7 @@
       "symbol": "G1A.DE",
       "name": "GEA Group AG",
       "weight": 1.69,
-      "day": 0.86
+      "day": 0.36
     },
     {
       "symbol": "NDSN",
@@ -3478,7 +3478,7 @@
       "symbol": "HEXA-B.ST",
       "name": "Hexagon AB Class B",
       "weight": 1.64,
-      "day": -0.19
+      "day": 0.84
     },
     {
       "symbol": "2317.TW",
@@ -4154,7 +4154,7 @@
       "symbol": "MAERSK-B.CO",
       "name": "A P Moller Maersk AS Class B",
       "weight": 4.16,
-      "day": 1.62
+      "day": 4.27
     },
     {
       "symbol": "1919.HK",
@@ -4166,7 +4166,7 @@
       "symbol": "WAWI.OL",
       "name": "Wallenius Wilhelmsen ASA Shs Oppstartsfase 1",
       "weight": 4.1,
-      "day": 1.82
+      "day": 1.48
     }
   ],
   "KWEB": [
@@ -5380,7 +5380,7 @@
       "symbol": "IBE.MC",
       "name": "Iberdrola SA",
       "weight": 7.47,
-      "day": 0.77
+      "day": 1.13
     },
     {
       "symbol": "600900.SS",
@@ -5416,7 +5416,7 @@
       "symbol": "VWS.CO",
       "name": "Vestas Wind Systems AS",
       "weight": 2.87,
-      "day": -1.81
+      "day": 2.37
     },
     {
       "symbol": "EQTL3.SA",
@@ -6862,7 +6862,7 @@
       "symbol": "MTLN.L",
       "name": "Metlen Energy & Metals PLC",
       "weight": 3.96,
-      "day": 0.4
+      "day": 1.52
     }
   ],
   "EWP": [
@@ -6870,25 +6870,25 @@
       "symbol": "SAN.MC",
       "name": "Banco Santander SA",
       "weight": 16.9,
-      "day": 0.81
+      "day": 1.82
     },
     {
       "symbol": "IBE.MC",
       "name": "Iberdrola SA",
       "weight": 15.51,
-      "day": 0.77
+      "day": 1.13
     },
     {
       "symbol": "BBVA.MC",
       "name": "Banco Bilbao Vizcaya Argentaria SA",
       "weight": 12.78,
-      "day": 0.82
+      "day": 1.97
     },
     {
       "symbol": "AMS.MC",
       "name": "Amadeus IT Group SA",
       "weight": 4.62,
-      "day": 1.01
+      "day": 1.39
     },
     {
       "symbol": "FER",
@@ -6900,31 +6900,31 @@
       "symbol": "REP.MC",
       "name": "Repsol SA",
       "weight": 4.44,
-      "day": 1.68
+      "day": 2.72
     },
     {
       "symbol": "CABK.MC",
       "name": "CaixaBank SA",
       "weight": 4.4,
-      "day": 0.72
+      "day": 0.48
     },
     {
       "symbol": "ITX.MC",
       "name": "Industria De Diseno Textil SA Share From Split",
       "weight": 4.36,
-      "day": 1.58
+      "day": 0.69
     },
     {
       "symbol": "AENA.MC",
       "name": "Aena SME SA",
       "weight": 3.92,
-      "day": 0.87
+      "day": -0.65
     },
     {
       "symbol": "SAB.MC",
       "name": "Banco de Sabadell SA",
       "weight": 3.46,
-      "day": 1.12
+      "day": 1.07
     }
   ],
   "EWG": [
@@ -6932,61 +6932,61 @@
       "symbol": "SAP.DE",
       "name": "SAP SE",
       "weight": 11.47,
-      "day": 2.11
+      "day": 2.38
     },
     {
       "symbol": "SIE.DE",
       "name": "Siemens AG",
       "weight": 11.03,
-      "day": 0.43
+      "day": 3.71
     },
     {
       "symbol": "ALV.DE",
       "name": "Allianz SE",
       "weight": 10.52,
-      "day": 2.0
+      "day": 0.87
     },
     {
       "symbol": "ENR.DE",
       "name": "Siemens Energy AG Ordinary Shares",
       "weight": 5.57,
-      "day": 0.18
+      "day": 5.65
     },
     {
       "symbol": "DTE.DE",
       "name": "Deutsche Telekom AG",
       "weight": 5.19,
-      "day": 2.16
+      "day": 1.6
     },
     {
       "symbol": "MUV2.DE",
       "name": "Munchener Ruckversicherungs-Gesellschaft AG",
       "weight": 4.56,
-      "day": 1.69
+      "day": -0.49
     },
     {
       "symbol": "IFX.DE",
       "name": "Infineon Technologies AG",
       "weight": 3.52,
-      "day": 4.25
+      "day": 6.13
     },
     {
       "symbol": "DB1.DE",
       "name": "Deutsche Boerse AG",
       "weight": 3.51,
-      "day": 2.02
+      "day": -1.86
     },
     {
       "symbol": "DBK.DE",
       "name": "Deutsche Bank AG",
       "weight": 3.31,
-      "day": 0.55
+      "day": 3.56
     },
     {
       "symbol": "DHL.DE",
       "name": "DHL AG",
       "weight": 3.25,
-      "day": 1.5
+      "day": 1.23
     }
   ],
   "EWL": [
@@ -6994,61 +6994,61 @@
       "symbol": "ROP.SW",
       "name": "Roche Holding AG Ordinary Shares new",
       "weight": 14.93,
-      "day": 1.22
+      "day": 1.62
     },
     {
       "symbol": "NOVN.SW",
       "name": "Novartis AG Registered Shares",
       "weight": 12.06,
-      "day": 0.56
+      "day": -0.32
     },
     {
       "symbol": "NESN.SW",
       "name": "Nestle SA",
       "weight": 11.65,
-      "day": 0.7
+      "day": -2.13
     },
     {
       "symbol": "UBSG.SW",
       "name": "UBS Group AG Registered Shares",
       "weight": 5.47,
-      "day": 0.4
+      "day": 2.91
     },
     {
       "symbol": "ZURN.SW",
       "name": "Zurich Insurance Group AG",
       "weight": 4.55,
-      "day": 1.26
+      "day": 0.64
     },
     {
       "symbol": "CFR.SW",
       "name": "Compagnie Financiere Richemont SA Class A",
       "weight": 4.48,
-      "day": 1.89
+      "day": 0.92
     },
     {
       "symbol": "ABBN.SW",
       "name": "ABB Ltd",
       "weight": 4.45,
-      "day": 0.99
+      "day": 2.94
     },
     {
       "symbol": "LONN.SW",
       "name": "Lonza Group Ltd",
       "weight": 3.04,
-      "day": 0.37
+      "day": -0.06
     },
     {
       "symbol": "SREN.SW",
       "name": "Swiss Re AG",
       "weight": 2.73,
-      "day": 1.62
+      "day": -1.73
     },
     {
       "symbol": "HOLN.SW",
       "name": "Holcim Ltd",
       "weight": 2.51,
-      "day": 0.63
+      "day": -2.12
     }
   ],
   "EUFN": [
@@ -7056,61 +7056,61 @@
       "symbol": "HSBA.L",
       "name": "HSBC Holdings PLC",
       "weight": 8.62,
-      "day": 1.38
+      "day": 1.84
     },
     {
       "symbol": "ALV.DE",
       "name": "Allianz SE",
       "weight": 5.92,
-      "day": 2.0
+      "day": 0.87
     },
     {
       "symbol": "SAN.MC",
       "name": "Banco Santander SA",
       "weight": 5.0,
-      "day": 0.81
+      "day": 1.82
     },
     {
       "symbol": "UBSG.SW",
       "name": "UBS Group AG Registered Shares",
       "weight": 4.23,
-      "day": 0.4
+      "day": 2.91
     },
     {
       "symbol": "BBVA.MC",
       "name": "Banco Bilbao Vizcaya Argentaria SA",
       "weight": 4.07,
-      "day": 0.82
+      "day": 1.97
     },
     {
       "symbol": "UCG.MI",
       "name": "UniCredit SpA",
       "weight": 3.87,
-      "day": 1.21
+      "day": 3.0
     },
     {
       "symbol": "ZURN.SW",
       "name": "Zurich Insurance Group AG",
       "weight": 3.5,
-      "day": 1.26
+      "day": 0.64
     },
     {
       "symbol": "BNP.PA",
       "name": "BNP Paribas Act. Cat.A",
       "weight": 3.02,
-      "day": 1.51
+      "day": 1.77
     },
     {
       "symbol": "ISP.MI",
       "name": "Intesa Sanpaolo",
       "weight": 2.63,
-      "day": 1.19
+      "day": 2.21
     },
     {
       "symbol": "INGA.AS",
       "name": "ING Groep NV",
       "weight": 2.63,
-      "day": 1.19
+      "day": 2.1
     }
   ],
   "EWY": [
@@ -7180,61 +7180,61 @@
       "symbol": "ASML.AS",
       "name": "ASML Holding NV",
       "weight": 3.49,
-      "day": 1.82
+      "day": 5.95
     },
     {
       "symbol": "ROP.SW",
       "name": "Roche Holding AG Ordinary Shares new",
       "weight": 2.27,
-      "day": 1.22
+      "day": 1.62
     },
     {
       "symbol": "HSBA.L",
       "name": "HSBC Holdings PLC",
       "weight": 1.89,
-      "day": 1.38
+      "day": 1.84
     },
     {
       "symbol": "SHEL.L",
       "name": "Shell PLC",
       "weight": 1.86,
-      "day": 2.23
+      "day": 2.72
     },
     {
       "symbol": "NOVN.SW",
       "name": "Novartis AG Registered Shares",
       "weight": 1.85,
-      "day": 0.56
+      "day": -0.32
     },
     {
       "symbol": "AZN.L",
       "name": "AstraZeneca PLC",
       "weight": 1.84,
-      "day": -0.44
+      "day": 0.34
     },
     {
       "symbol": "NESN.SW",
       "name": "Nestle SA",
       "weight": 1.79,
-      "day": 0.7
+      "day": -2.13
     },
     {
       "symbol": "SAP.DE",
       "name": "SAP SE",
       "weight": 1.35,
-      "day": 2.11
+      "day": 2.38
     },
     {
       "symbol": "SIE.DE",
       "name": "Siemens AG",
       "weight": 1.34,
-      "day": 0.43
+      "day": 3.71
     },
     {
       "symbol": "ALV.DE",
       "name": "Allianz SE",
       "weight": 1.3,
-      "day": 2.0
+      "day": 0.87
     }
   ],
   "EFA": [
@@ -7242,43 +7242,43 @@
       "symbol": "ASML.AS",
       "name": "ASML Holding NV",
       "weight": 2.51,
-      "day": 1.82
+      "day": 5.95
     },
     {
       "symbol": "ROP.SW",
       "name": "Roche Holding AG Ordinary Shares new",
       "weight": 1.64,
-      "day": 1.22
+      "day": 1.62
     },
     {
       "symbol": "HSBA.L",
       "name": "HSBC Holdings PLC",
       "weight": 1.37,
-      "day": 1.38
+      "day": 1.84
     },
     {
       "symbol": "SHEL.L",
       "name": "Shell PLC",
       "weight": 1.34,
-      "day": 2.23
+      "day": 2.72
     },
     {
       "symbol": "NOVN.SW",
       "name": "Novartis AG Registered Shares",
       "weight": 1.33,
-      "day": 0.56
+      "day": -0.32
     },
     {
       "symbol": "AZN.L",
       "name": "AstraZeneca PLC",
       "weight": 1.33,
-      "day": -0.44
+      "day": 0.34
     },
     {
       "symbol": "NESN.SW",
       "name": "Nestle SA",
       "weight": 1.29,
-      "day": 0.7
+      "day": -2.13
     },
     {
       "symbol": "8306.T",
@@ -7296,7 +7296,7 @@
       "symbol": "SAP.DE",
       "name": "SAP SE",
       "weight": 0.97,
-      "day": 2.11
+      "day": 2.38
     }
   ],
   "ACWI": [
@@ -7366,61 +7366,61 @@
       "symbol": "ASML.AS",
       "name": "ASML Holding NV",
       "weight": 3.85,
-      "day": 1.82
+      "day": 5.95
     },
     {
       "symbol": "ROP.SW",
       "name": "Roche Holding AG Ordinary Shares new",
       "weight": 2.52,
-      "day": 1.22
+      "day": 1.62
     },
     {
       "symbol": "HSBA.L",
       "name": "HSBC Holdings PLC",
       "weight": 2.11,
-      "day": 1.38
+      "day": 1.84
     },
     {
       "symbol": "AZN.L",
       "name": "AstraZeneca PLC",
       "weight": 2.1,
-      "day": -0.44
+      "day": 0.34
     },
     {
       "symbol": "SHEL.L",
       "name": "Shell PLC",
       "weight": 2.08,
-      "day": 2.23
+      "day": 2.72
     },
     {
       "symbol": "NOVN.SW",
       "name": "Novartis AG Registered Shares",
       "weight": 2.05,
-      "day": 0.56
+      "day": -0.32
     },
     {
       "symbol": "NESN.SW",
       "name": "Nestle SA",
       "weight": 1.99,
-      "day": 0.7
+      "day": -2.13
     },
     {
       "symbol": "SAP.DE",
       "name": "SAP SE",
       "weight": 1.6,
-      "day": 2.11
+      "day": 2.38
     },
     {
       "symbol": "SIE.DE",
       "name": "Siemens AG",
       "weight": 1.48,
-      "day": 0.43
+      "day": 3.71
     },
     {
       "symbol": "ALV.DE",
       "name": "Allianz SE",
       "weight": 1.45,
-      "day": 2.0
+      "day": 0.87
     }
   ],
   "EWQ": [
@@ -7428,61 +7428,61 @@
       "symbol": "TTE.PA",
       "name": "TotalEnergies SE",
       "weight": 8.43,
-      "day": 1.67
+      "day": 2.05
     },
     {
       "symbol": "SU.PA",
       "name": "Schneider Electric SE",
       "weight": 6.81,
-      "day": 0.5
+      "day": 3.87
     },
     {
       "symbol": "AI.PA",
       "name": "Air Liquide SA",
       "weight": 6.57,
-      "day": 0.41
+      "day": -0.11
     },
     {
       "symbol": "AIR.PA",
       "name": "Airbus SE",
       "weight": 6.32,
-      "day": 1.35
+      "day": 0.56
     },
     {
       "symbol": "OR.PA",
       "name": "L'Oreal SA",
       "weight": 5.88,
-      "day": 1.0
+      "day": -1.57
     },
     {
       "symbol": "SAN.PA",
       "name": "Sanofi SA",
       "weight": 5.85,
-      "day": 0.5
+      "day": -1.17
     },
     {
       "symbol": "SAF.PA",
       "name": "Safran SA",
       "weight": 5.77,
-      "day": 1.2
+      "day": 0.72
     },
     {
       "symbol": "BNP.PA",
       "name": "BNP Paribas Act. Cat.A",
       "weight": 4.86,
-      "day": 1.51
+      "day": 1.77
     },
     {
       "symbol": "MC.PA",
       "name": "Lvmh Moet Hennessy Louis Vuitton SE",
       "weight": 4.76,
-      "day": 1.41
+      "day": 1.47
     },
     {
       "symbol": "CS.PA",
       "name": "AXA SA",
       "weight": 3.94,
-      "day": 1.34
+      "day": 0.94
     }
   ],
   "EWI": [
@@ -7490,61 +7490,61 @@
       "symbol": "UCG.MI",
       "name": "UniCredit SpA",
       "weight": 19.56,
-      "day": 1.21
+      "day": 3.0
     },
     {
       "symbol": "ISP.MI",
       "name": "Intesa Sanpaolo",
       "weight": 13.35,
-      "day": 1.19
+      "day": 2.21
     },
     {
       "symbol": "ENEL.MI",
       "name": "Enel SpA",
       "weight": 12.22,
-      "day": -1.48
+      "day": 0.75
     },
     {
       "symbol": "G.MI",
       "name": "Generali",
       "weight": 4.55,
-      "day": 1.36
+      "day": 0.8
     },
     {
       "symbol": "ENI.MI",
       "name": "Eni SpA",
       "weight": 4.42,
-      "day": 1.85
+      "day": 3.34
     },
     {
       "symbol": "RACE.MI",
       "name": "Ferrari NV",
       "weight": 4.41,
-      "day": 2.31
+      "day": 0.11
     },
     {
       "symbol": "PRY.MI",
       "name": "Prysmian SpA",
       "weight": 4.37,
-      "day": -0.05
+      "day": 4.94
     },
     {
       "symbol": "LDO.MI",
       "name": "Leonardo SpA Az nom Post raggruppamento",
       "weight": 3.88,
-      "day": 2.45
+      "day": -0.96
     },
     {
       "symbol": "BMPS.MI",
       "name": "Banca Monte dei Paschi di Siena",
       "weight": 3.77,
-      "day": 1.09
+      "day": 2.63
     },
     {
       "symbol": "PST.MI",
       "name": "Poste Italiane SpA",
       "weight": 3.73,
-      "day": 2.03
+      "day": 1.16
     }
   ],
   "EWJ": [
@@ -7750,43 +7750,43 @@
       "symbol": "VOLV-B.ST",
       "name": "Volvo AB Class B",
       "weight": 6.78,
-      "day": 1.45
+      "day": -0.24
     },
     {
       "symbol": "ATCO-A.ST",
       "name": "Atlas Copco AB Class A",
       "weight": 6.35,
-      "day": 2.29
+      "day": 2.51
     },
     {
       "symbol": "ASSA-B.ST",
       "name": "Assa Abloy AB Class B",
       "weight": 5.13,
-      "day": 1.4
+      "day": 0.31
     },
     {
       "symbol": "SAND.ST",
       "name": "Sandvik AB",
       "weight": 4.43,
-      "day": 0.44
+      "day": 2.93
     },
     {
       "symbol": "SWED-A.ST",
       "name": "Swedbank AB Class A",
       "weight": 4.39,
-      "day": 2.27
+      "day": -0.32
     },
     {
       "symbol": "SEB-A.ST",
       "name": "Skandinaviska Enskilda Banken AB Class A",
       "weight": 4.01,
-      "day": 1.46
+      "day": 0.81
     },
     {
       "symbol": "ERIC-B.ST",
       "name": "Telefonaktiebolaget L M Ericsson Class B",
       "weight": 3.74,
-      "day": 2.97
+      "day": 1.34
     },
     {
       "symbol": "ATCO B",
