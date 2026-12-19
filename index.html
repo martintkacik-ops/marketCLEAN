@@ -2067,6 +2067,27 @@ function fill(d){
 function empty(msg){$('ck-px').textContent='\u2014';$('ck-chg').textContent='';$('ck-sub').textContent='';$('ck-asof').textContent=msg;$('ck-nm').textContent='';
  $('ck-left').innerHTML=sec('Size &amp; Volume')+row('Price',null)+row('Volume',null)+row('Avg Vol (50D)',null);$('ck-right').innerHTML=sec('Range &amp; Performance')+row('ADR%',null)+row('ATR',null)+row('52W High',null)}
 var MAS=[{n:'10 EMA',t:'e',p:10,c:'#2dd4bf',d:1,w:1},{n:'21 EMA',t:'e',p:21,c:'#facc15',d:0,w:2},{n:'50 SMA',t:'s',p:50,c:'#fb923c',d:0,w:2},{n:'200 SMA',t:'s',p:200,c:'#ef4444',d:1,w:2}];
+var MSET=(function(){var d=MAS.map(function(m){return {show:true,c:m.c,op:1}});try{var x=JSON.parse(localStorage.getItem('ckma'));if(x&&x.length===d.length&&x.every(function(v){return v&&/^#[0-9a-f]{6}$/i.test(v.c)&&v.op>=.1&&v.op<=1}))d=x}catch(e){}return d})();
+var MSER=[];
+function hexA(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+function saveMA(){try{localStorage.setItem('ckma',JSON.stringify(MSET))}catch(e){}}
+function applyMA(i){var st=MSET[i],x=MSER[i],lg=document.querySelector('.ck-lg [data-i="'+i+'"]');
+ if(x){x.s.applyOptions({visible:st.show,color:hexA(st.c,st.op)});if(x.pl){try{x.s.removePriceLine(x.pl)}catch(e){}x.pl=null}
+  if(st.show&&x.last!=null)x.pl=x.s.createPriceLine({price:x.last,color:st.c,lineVisible:false,axisLabelVisible:true,title:''})}
+ if(lg){lg.style.display=st.show?'':'none';var sw=lg.querySelector('i');sw.style.background=st.c;sw.style.opacity=st.op}}
+function buildSet(el){var g=document.createElement('button');g.type='button';g.className='ck-gear';g.title='Moving average settings';g.innerHTML='&#9881;';
+ var pn=document.createElement('div');pn.className='ck-set';pn.style.display='none';
+ pn.innerHTML='<div class="ck-sh">Moving averages</div>'+MAS.map(function(m,i){return '<div class="ck-sr"><input type="checkbox" data-k="show" data-i="'+i+'"><span>'+m.n+'</span><input type="color" data-k="c" data-i="'+i+'"><input type="range" min="10" max="100" step="5" data-k="op" data-i="'+i+'"><b data-o="'+i+'"></b></div>'}).join('')+'<button type="button" class="ck-rs">Reset</button>';
+ function sync(){MAS.forEach(function(m,i){var st=MSET[i],q=function(k){return pn.querySelector('[data-k="'+k+'"][data-i="'+i+'"]')};q('show').checked=st.show;q('c').value=st.c;q('op').value=Math.round(st.op*100);pn.querySelector('[data-o="'+i+'"]').textContent=Math.round(st.op*100)+'%'})}
+ sync();
+ g.onclick=function(e){e.stopPropagation();pn.style.display=pn.style.display==='none'?'block':'none'};
+ pn.onclick=function(e){e.stopPropagation()};
+ pn.addEventListener('input',function(e){var t=e.target,i=+t.getAttribute('data-i'),k=t.getAttribute('data-k');if(!k)return;
+  if(k==='show')MSET[i].show=t.checked;else if(k==='c')MSET[i].c=t.value;else{MSET[i].op=t.value/100;pn.querySelector('[data-o="'+i+'"]').textContent=t.value+'%'}
+  applyMA(i);saveMA()});
+ pn.querySelector('.ck-rs').onclick=function(){MAS.forEach(function(m,i){MSET[i]={show:true,c:m.c,op:1};applyMA(i)});sync();saveMA()};
+ el.appendChild(g);el.appendChild(pn);
+ if(!window.__ckDoc){window.__ckDoc=1;document.addEventListener('click',function(){var q=document.querySelector('.ck-set');if(q)q.style.display='none'})}}
 function maSeries(b,m){var o=[],k=2/(m.p+1),e=null,sum=0;for(var i=0;i<b.length;i++){var c=b[i].close,v=null;
  if(m.t==='s'){sum+=c;if(i>=m.p)sum-=b[i-m.p].close;if(i>=m.p-1)v=sum/m.p}
  else{if(i===m.p-1){var q=0;for(var j=0;j<m.p;j++)q+=b[j].close;e=q/m.p;v=e}else if(i>=m.p){e=c*k+e*(1-k);v=e}}
@@ -2077,18 +2098,44 @@ function chart(s){if(W){try{W.remove()}catch(e){}W=null}var el=$('ck-chart');el.
  W=L.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:bg},textColor:tx,attributionLogo:true},grid:{vertLines:{color:gr},horzLines:{color:gr}},
   crosshair:{mode:L.CrosshairMode.Normal,vertLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:'#2a2a2a'},horzLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:'#2a2a2a'}},
   rightPriceScale:{borderColor:bd,scaleMargins:{top:.06,bottom:.22}},timeScale:{borderColor:bd,rightOffset:6,timeVisible:false}});
- var lg=document.createElement('div');lg.className='ck-lg';lg.innerHTML=MAS.map(function(m){return '<span><i style="background:'+m.c+'"></i>'+m.n+'</span>'}).join('');el.appendChild(lg)}
+ var lg=document.createElement('div');lg.className='ck-lg';lg.innerHTML=MAS.map(function(m,i){return '<span data-i="'+i+'"><i style="background:'+m.c+'"></i>'+m.n+'</span>'}).join('');el.appendChild(lg);buildSet(el)}
 function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=LightweightCharts;
  var cs=W.addSeries(L.CandlestickSeries,{upColor:'#26a69a',downColor:'#ef5350',borderVisible:false,wickUpColor:'#26a69a',wickDownColor:'#ef5350'});
  cs.setData(b.map(function(x){return {time:x.date,open:x.open,high:x.high,low:x.low,close:x.close}}));
  var vs=W.addSeries(L.HistogramSeries,{priceScaleId:'vol',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
  W.priceScale('vol').applyOptions({scaleMargins:{top:.82,bottom:0}});
  vs.setData(b.filter(function(x){return x.volume!=null}).map(function(x){return {time:x.date,value:x.volume,color:x.close>=x.open?'rgba(38,166,154,.45)':'rgba(239,83,80,.45)'}}));
- MAS.forEach(function(m){var ls=W.addSeries(L.LineSeries,{color:m.c,lineWidth:m.w,lineStyle:m.d?L.LineStyle.Dashed:L.LineStyle.Solid,lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:true,crosshairMarkerRadius:4});ls.setData(maSeries(b,m))});
+ MSER=MAS.map(function(m){var ls=W.addSeries(L.LineSeries,{color:m.c,lineWidth:m.w,lineStyle:m.d?L.LineStyle.Dashed:L.LineStyle.Solid,lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:true,crosshairMarkerRadius:4});var d=maSeries(b,m);ls.setData(d);return {s:ls,last:d.length?d[d.length-1].value:null,pl:null}});
+ MAS.forEach(function(m,i){applyMA(i)});
  var n=b.length;W.timeScale().setVisibleLogicalRange({from:Math.max(0,n-170),to:n+6})}
+var FMP_KEY='';/* optional: paste a free key from financialmodelingprep.com to fill sector/industry when your Apps Script doesn't return them */
+var PROF={};
+function pickProf(d){var g=function(){for(var i=0;i<arguments.length;i++){var v=d[arguments[i]];if(v!=null&&v!=='')return v}return null};
+ return {sector:g('sector'),industry:g('industry'),exchange:g('exchange','exchangeName'),country:g('country'),mcap:g('marketCap','mcap','market_cap'),shares:g('sharesOutstanding','shares','shares_outstanding'),desc:g('description','desc','summary')}}
+var SDB=null;
+function loadDB(){if(SDB)return SDB;var get=function(u){return fetch(u).then(function(r){return r.ok?r.json():[]}).catch(function(){return []})};
+ SDB=Promise.all([get('data/us-stocks.json'),get('data/us-etfs.json')]).then(function(a){var m={};
+  if(Array.isArray(a[1]))a[1].forEach(function(x){if(x&&x.s)m[x.s]={etf:1,sector:x.sec||x.sector||x.cat||x.category||null,industry:x.ind||x.industry||null}});
+  if(Array.isArray(a[0]))a[0].forEach(function(x){if(x&&x.s)m[x.s]={sector:x.sec||x.sector||null,industry:x.ind||x.industry||null}});return m});return SDB}
+function fmpProf(s,p){if(!FMP_KEY)return Promise.resolve(p);
+ return fetch('https://financialmodelingprep.com/stable/profile?symbol='+encodeURIComponent(s)+'&apikey='+FMP_KEY).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){var r=a&&a[0];if(!r)return p;
+  var q={sector:r.sector||null,industry:r.industry||null,exchange:r.exchange||null,country:r.country||null,mcap:r.marketCap||null,shares:(r.marketCap&&r.price)?r.marketCap/r.price:null,desc:r.description||null};
+  PROF[s]=q;try{localStorage.setItem('ckpf_'+s,JSON.stringify({t:Date.now(),p:q}))}catch(e){}return q}).catch(function(){return p})}
+function prof(s,d){var p=pickProf(d||{});if(p.sector||p.industry)return Promise.resolve(p);if(PROF[s])return Promise.resolve(PROF[s]);
+ return loadDB().then(function(db){var r=db[s];if(r&&(r.sector||r.industry||r.etf)){var q=pickProf(d||{});q.sector=r.sector;q.industry=r.industry;q.type=r.etf?'ETF':null;return q}
+  try{var c=JSON.parse(localStorage.getItem('ckpf_'+s));if(c&&Date.now()-c.t<864e5){PROF[s]=c.p;return c.p}}catch(e){}
+  return fmpProf(s,p)})}
+function bigN(n){n=+n;if(!isFinite(n)||n<=0)return null;var u=[[1e12,'T'],[1e9,'B'],[1e6,'M']];for(var i=0;i<u.length;i++)if(n>=u[i][0])return (n/u[i][0]).toFixed(2)+u[i][1];return n.toLocaleString()}
+function info(s,d){prof(s,d).then(function(p){if(cur!==s||!p)return;var el=$('ck-desc');el.textContent='';
+ var it=[['Type',p.type],['Sector',p.sector],['Industry',p.industry],['Exchange',p.exchange],['Country',p.country],['Mkt Cap',bigN(p.mcap)],['Shares',bigN(p.shares)]].filter(function(x){return x[1]});
+ if(!it.length&&!p.desc)return;
+ var row=document.createElement('div');row.className='ck-info';
+ it.forEach(function(x){var sp=document.createElement('span'),em=document.createElement('em');em.textContent=x[0];sp.appendChild(em);sp.appendChild(document.createTextNode(' '+x[1]));row.appendChild(sp)});
+ if(p.desc){var b=document.createElement('button');b.type='button';b.className='ck-more';b.textContent='About \u25BE';var ab=document.createElement('div');ab.className='ck-ab';ab.textContent=p.desc;ab.style.display='none';
+  b.onclick=function(){var o=ab.style.display==='none';ab.style.display=o?'block':'none';b.textContent=o?'About \u25B4':'About \u25BE'};row.appendChild(b);el.appendChild(row);el.appendChild(ab)}else el.appendChild(row)})}
 function go(s){s=(s||tk.textContent).trim().toUpperCase().replace(/^\$/,'')||'AAPL';cur=s;tk.textContent=s;$('ck-logo').textContent=s.charAt(0);$('ck-nm').textContent='';$('ck-desc').textContent='';
  chart(s);$('ck-asof').textContent='Loading\u2026';$('ck-note').textContent='';
- bars(s).then(function(d){if(cur!==s)return;fill(d);plot(d.bars)}).catch(function(e){if(cur!==s)return;empty('Stats unavailable');$('ck-note').textContent='Stats unavailable for '+s+' ('+e.message+')'})}
+ bars(s).then(function(d){if(cur!==s)return;fill(d);plot(d.bars);info(s,d)}).catch(function(e){if(cur!==s)return;empty('Stats unavailable');$('ck-note').textContent='Stats unavailable for '+s+' ('+e.message+')'})}
 function show(){if(!started){started=true;go(cur||'AAPL')}}
 tk.addEventListener('input',function(){var u=tk.textContent.toUpperCase();if(tk.textContent!==u){tk.textContent=u;var r=document.createRange(),sl=window.getSelection();r.selectNodeContents(tk);r.collapse(false);sl.removeAllRanges();sl.addRange(r)}});
 tk.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tk.blur()}});
