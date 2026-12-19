@@ -1487,9 +1487,14 @@ main#pg-market:not([hidden]),main#pg-breadth:not([hidden]),main#pg-viewer:not([h
 
 /* Selected / hovered row: the sticky Ticker cell is opaque (so columns can slide under it) and used to hide the row
    highlight. The highlight is now laid over the cell's own colour, so the ticker matches the rest of the row. */
-main#pg-watch .tablewrap tbody tr:is(:hover,.sel) td:first-child,
-main#pg-market .tablewrap tbody tr:is(:hover,.sel) td:first-child,
-#pg-viewer #vw-table .ticker-table tbody tr:is(:hover,.active) td:first-child{background-image:linear-gradient(var(--hover),var(--hover))}
+/* hover: ticker cell uses the exact same overlay as the rest of the row (tbody tr:hover = rgba(255,255,255,.03)) */
+main#pg-watch .tablewrap tbody tr:hover td:first-child,
+main#pg-market .tablewrap tbody tr:hover td:first-child,
+#pg-viewer #vw-table .ticker-table tbody tr:hover td:first-child{background-image:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03))}
+/* selected / clicked: whole row incl. ticker = var(--hover) (unchanged look, declared after hover so it wins) */
+main#pg-watch .tablewrap tbody tr.sel td:first-child,
+main#pg-market .tablewrap tbody tr.sel td:first-child,
+#pg-viewer #vw-table .ticker-table tbody tr.active td:first-child{background-image:linear-gradient(var(--hover),var(--hover))}
 
 
 /* ===================== v10 additions (index_v11) ===================== */
@@ -1513,7 +1518,7 @@ main#pg-home .topline{padding-bottom:12px;margin-bottom:12px;border-bottom:1px s
 .hcell .tk{font-size:11.2px;font-weight:500;color:var(--text);line-height:1.2}
 .hcell .tri{font-style:normal;font-size:8.6px}
 .hcell .pri{font-size:10.3px;color:var(--muted);margin-top:3px;line-height:1.2;font-variant-numeric:tabular-nums}
-.hcell .pcg{font-size:10.3px;font-weight:500;margin-top:auto;line-height:1.2;font-variant-numeric:tabular-nums}
+.hcell .pcg{font-size:10.3px;font-weight:500;margin-top:3px;line-height:1.2;font-variant-numeric:tabular-nums}
 .hcell .cv{flex:1;min-width:0}
 .hcell svg.sp{display:block;width:100%;height:36px}
 .hcell .ax{position:relative;height:10px;margin-top:1px;border-top:1px solid var(--border);color:var(--muted);font-size:7.9px;line-height:1.2}
@@ -1534,3 +1539,7 @@ main#pg-home .topline{padding-bottom:12px;margin-bottom:12px;border-bottom:1px s
 /* ===================== v12 additions (index_v13) ===================== */
 .hcell svg.sp{height:43px}
 .hcell .ax{min-height:10px}
+
+
+/* All page tabs (yellow underline) use the same size/weight as side-menu sub-tabs (e.g. Momentum under Breadth) */
+.tabs .tab,main#pg-market .tab,main#pg-viewer .tab,main#pg-watch .tab,.tab{font-size:12.5px;font-weight:500}
