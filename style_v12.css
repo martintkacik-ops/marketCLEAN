@@ -1543,3 +1543,10 @@ main#pg-home .topline{padding-bottom:12px;margin-bottom:12px;border-bottom:1px s
 
 /* All page tabs (yellow underline) use the same size/weight as side-menu sub-tabs (e.g. Momentum under Breadth) */
 .tabs .tab,main#pg-market .tab,main#pg-viewer .tab,main#pg-watch .tab,.tab{font-size:12.5px;font-weight:500}
+
+
+/* Price Chart (Lightweight Charts) */
+#pg-chart .ck-chart{position:relative}
+#pg-chart .ck-lg{position:absolute;top:8px;left:10px;z-index:5;display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);pointer-events:none;background:color-mix(in srgb,var(--panel) 75%,transparent);padding:2px 6px;border-radius:4px}
+#pg-chart .ck-lg span{display:inline-flex;align-items:center;gap:5px}
+#pg-chart .ck-lg i{display:inline-block;width:12px;height:3px;border-radius:2px}

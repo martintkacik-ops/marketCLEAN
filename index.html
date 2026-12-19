@@ -75,6 +75,7 @@ body.op #pn{display:block}
 .r.a{color:#e0a82e;font-weight:600}
 </style></head><body><div id="c"></div><div id="rl"><button id="tg" type="button"></button></div><div id="pn"></div>
 <script src="https://s3.tradingview.com/tv.js"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 var LST=[],cur="",dk=true,pn=document.getElementById("pn"),tg=document.getElementById("tg");
 function paint(){pn.innerHTML="";LST.forEach(function(t){var e=document.createElement("div");e.className="r"+(t===cur?" a":"");e.textContent=t;e.onclick=function(){window.vwGo(t,dk);try{window.opener.chartPop.set(t)}catch(x){}};pn.appendChild(e)})}
@@ -2065,13 +2066,29 @@ function fill(d){
 }
 function empty(msg){$('ck-px').textContent='\u2014';$('ck-chg').textContent='';$('ck-sub').textContent='';$('ck-asof').textContent=msg;$('ck-nm').textContent='';
  $('ck-left').innerHTML=sec('Size &amp; Volume')+row('Price',null)+row('Volume',null)+row('Avg Vol (50D)',null);$('ck-right').innerHTML=sec('Range &amp; Performance')+row('ADR%',null)+row('ATR',null)+row('52W High',null)}
-function chart(s){if(W){try{W.remove()}catch(e){}W=null}$('ck-chart').innerHTML='';
- if(typeof TradingView==='undefined'){$('ck-note').textContent='Chart library failed to load';return}
- var bg=dark()?'#161616':'#ffffff';
- W=new TradingView.widget({allow_symbol_change:true,calendar:false,details:true,hide_side_toolbar:true,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:'D',locale:'en',save_image:false,style:'1',symbol:s,theme:dark()?'dark':'light',timezone:'America/Toronto',toolbar_bg:bg,backgroundColor:bg,gridColor:'rgba(128,128,128,0.15)',watchlist:[],withdateranges:true,studies:['STD;MA%Ribbon'],autosize:true,enable_publishing:false,container_id:'ck-chart'})}
+var MAS=[{n:'10 EMA',t:'e',p:10,c:'#2dd4bf',d:1,w:1},{n:'21 EMA',t:'e',p:21,c:'#facc15',d:0,w:2},{n:'50 SMA',t:'s',p:50,c:'#fb923c',d:0,w:2},{n:'200 SMA',t:'s',p:200,c:'#ef4444',d:1,w:2}];
+function maSeries(b,m){var o=[],k=2/(m.p+1),e=null,sum=0;for(var i=0;i<b.length;i++){var c=b[i].close,v=null;
+ if(m.t==='s'){sum+=c;if(i>=m.p)sum-=b[i-m.p].close;if(i>=m.p-1)v=sum/m.p}
+ else{if(i===m.p-1){var q=0;for(var j=0;j<m.p;j++)q+=b[j].close;e=q/m.p;v=e}else if(i>=m.p){e=c*k+e*(1-k);v=e}}
+ if(v!=null)o.push({time:b[i].date,value:v})}return o}
+function chart(s){if(W){try{W.remove()}catch(e){}W=null}var el=$('ck-chart');el.innerHTML='';
+ if(typeof LightweightCharts==='undefined'){$('ck-note').textContent='Chart library failed to load';return}
+ var L=LightweightCharts,dk=dark(),bg=dk?'#161616':'#ffffff',tx=dk?'#a6a6a6':'#444444',gr=dk?'rgba(255,255,255,.06)':'rgba(0,0,0,.07)',bd=dk?'#2a2a2a':'#d9dce1';
+ W=L.createChart(el,{autoSize:true,layout:{background:{type:'solid',color:bg},textColor:tx,attributionLogo:true},grid:{vertLines:{color:gr},horzLines:{color:gr}},
+  crosshair:{mode:L.CrosshairMode.Normal,vertLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:'#2a2a2a'},horzLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:'#2a2a2a'}},
+  rightPriceScale:{borderColor:bd,scaleMargins:{top:.06,bottom:.22}},timeScale:{borderColor:bd,rightOffset:6,timeVisible:false}});
+ var lg=document.createElement('div');lg.className='ck-lg';lg.innerHTML=MAS.map(function(m){return '<span><i style="background:'+m.c+'"></i>'+m.n+'</span>'}).join('');el.appendChild(lg)}
+function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=LightweightCharts;
+ var cs=W.addSeries(L.CandlestickSeries,{upColor:'#26a69a',downColor:'#ef5350',borderVisible:false,wickUpColor:'#26a69a',wickDownColor:'#ef5350'});
+ cs.setData(b.map(function(x){return {time:x.date,open:x.open,high:x.high,low:x.low,close:x.close}}));
+ var vs=W.addSeries(L.HistogramSeries,{priceScaleId:'vol',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
+ W.priceScale('vol').applyOptions({scaleMargins:{top:.82,bottom:0}});
+ vs.setData(b.filter(function(x){return x.volume!=null}).map(function(x){return {time:x.date,value:x.volume,color:x.close>=x.open?'rgba(38,166,154,.45)':'rgba(239,83,80,.45)'}}));
+ MAS.forEach(function(m){var ls=W.addSeries(L.LineSeries,{color:m.c,lineWidth:m.w,lineStyle:m.d?L.LineStyle.Dashed:L.LineStyle.Solid,lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:true,crosshairMarkerRadius:4});ls.setData(maSeries(b,m))});
+ var n=b.length;W.timeScale().setVisibleLogicalRange({from:Math.max(0,n-170),to:n+6})}
 function go(s){s=(s||tk.textContent).trim().toUpperCase().replace(/^\$/,'')||'AAPL';cur=s;tk.textContent=s;$('ck-logo').textContent=s.charAt(0);$('ck-nm').textContent='';$('ck-desc').textContent='';
  chart(s);$('ck-asof').textContent='Loading\u2026';$('ck-note').textContent='';
- bars(s).then(function(d){if(cur!==s)return;fill(d)}).catch(function(e){if(cur!==s)return;empty('Stats unavailable');$('ck-note').textContent='Stats unavailable for '+s+' ('+e.message+')'})}
+ bars(s).then(function(d){if(cur!==s)return;fill(d);plot(d.bars)}).catch(function(e){if(cur!==s)return;empty('Stats unavailable');$('ck-note').textContent='Stats unavailable for '+s+' ('+e.message+')'})}
 function show(){if(!started){started=true;go(cur||'AAPL')}}
 tk.addEventListener('input',function(){var u=tk.textContent.toUpperCase();if(tk.textContent!==u){tk.textContent=u;var r=document.createRange(),sl=window.getSelection();r.selectNodeContents(tk);r.collapse(false);sl.removeAllRanges();sl.addRange(r)}});
 tk.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tk.blur()}});
