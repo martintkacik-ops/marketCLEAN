@@ -1580,3 +1580,21 @@ main#pg-home .topline{padding-bottom:12px;margin-bottom:12px;border-bottom:1px s
 #pg-chart .ck-ttl{display:flex;align-items:center;gap:14px}
 #pg-chart .ck-tf{position:static;display:inline-flex;gap:2px;padding:2px;background:none;border:1px solid var(--border);border-radius:6px}
 #pg-chart .ck-tf button{font-size:12px}
+
+/* top bar */
+#pg-chart .ck-logo.has{background:#fff;border:1px solid var(--border);overflow:hidden}
+#pg-chart .ck-logo img{width:100%;height:100%;object-fit:contain;display:block;padding:3px;box-sizing:border-box}
+#pg-chart .ck-pill:empty{display:none}
+#pg-chart .ck-px{display:flex;align-items:center;gap:12px}
+#pg-chart .ck-px b{font-size:30px;line-height:1}
+#pg-chart .ck-pc{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#pg-chart .ck-pc small{margin:0;font-size:11px;color:var(--muted)}
+#pg-chart .ck-pc span{margin:0;font-size:14px}
+#pg-chart .ck-tabs{align-items:center}
+#pg-chart .ck-chips{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;padding:0 0 6px 12px}
+#pg-chart .ck-chip{border:1px solid var(--border);background:var(--panel);color:var(--muted);border-radius:6px;padding:3px 9px;font-size:12px;white-space:nowrap}
+#pg-chart .ck-dl{display:flex;align-items:baseline;gap:12px}
+#pg-chart .ck-dt{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pg-chart .ck-dl.open{align-items:flex-start}
+#pg-chart .ck-dl.open .ck-dt{white-space:normal;overflow:visible;max-width:900px;line-height:1.5}
+#pg-chart .ck-dl .ck-more{flex:none}
