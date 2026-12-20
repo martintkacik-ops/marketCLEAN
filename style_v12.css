@@ -1772,9 +1772,13 @@ header .hsbox{width:146px}
 
 /* ===== v23: pill really matches the search field; watchlist star = outline icon like the side menu ===== */
 aside.side nav{margin-right:0}
-.side:not(.collapsed) .item{width:auto;margin-right:2px}
-@media(max-width:700px){.side .item{width:auto;margin-right:2px}}
+.side:not(.collapsed) .item{width:calc(100% - 2px);margin-right:0;box-sizing:border-box}
+@media(max-width:700px){.side .item{width:calc(100% - 2px);margin-right:0;box-sizing:border-box}}
 #pg-chart .ck-star .ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #pg-chart .ck-star.has .ic{fill:none}
 #pg-chart .ck-tabs .ck-star{color:var(--muted);border-color:var(--border)}
-#pg-chart .ck-tabs .ck-star.has{color:var(--amber);border-color:var(--amber)}
+#pg-chart .ck-tabs .ck-star.has{color:var(--amber)}
+
+/* ===== v24: star pill border never changes (same as sector/industry chips); search fields get the same blue glow as Add ticker ===== */
+#pg-chart .ck-tabs .ck-star,#pg-chart .ck-tabs .ck-star.has,#pg-chart .ck-tabs .ck-star[aria-expanded="true"]{border:1px solid var(--border);background:var(--panel);height:22px;box-sizing:border-box;border-radius:6px}
+:root .side:not(.collapsed) .sbox:focus-within,:root header .hsbox:focus-within{border-color:var(--blue)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)!important}

@@ -331,7 +331,7 @@ box.style.bottom='auto';box.style.height=(oh+8+document.getElementById('hperf').
 box.hidden=false;box.innerHTML='<div class="card dc"><div class="dh">'+hdrC(c)+'<button class="dx" title="Close (Esc)">&times;</button></div><div class="dbody" id="dbody"></div></div><div class="card di"><h3>'+c[0]+' &middot; 1D 15m</h3>'+R.map(r=>'<div class="ir"><span>'+(r[3]?'<i class="sw '+r[3]+'"></i>':'')+r[0]+'</span><span class="'+(r[2]>0?'pos':r[2]<0?'neg':'')+'">'+r[1]+'</span></div>').join('')+'</div>';
 const b=document.getElementById('dbody');b.innerHTML=draw(S,b.clientWidth||600,b.clientHeight||400,26,true)}
 function closeDet(){cur=-1;document.getElementById('hdet').hidden=true}
-document.getElementById('hcharts').onclick=e=>{const c=e.target.closest('.ch');if(c)openDet(+c.dataset.i)};
+document.getElementById('hcharts').onclick=e=>{const c=e.target.closest('.ch');if(c){const s=CH[+c.dataset.i][0];if(window.hmChartOpen)hmChartOpen(s);else openDet(+c.dataset.i)}};
 document.getElementById('hdet').onclick=e=>{if(e.target.closest('.dx'))closeDet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDet()});window.addEventListener('resize',()=>{if(cur>=0)openDet(cur)});
 const BB=[['Advancing','Declining',54.9,3073,42.2,2361,''],['New High','New Low',7.7,32,92.3,386,''],['Above','Below',34.0,1901,66.0,3682,'SMA50'],['Above','Below',35.6,1986,64.4,3597,'SMA200']];
