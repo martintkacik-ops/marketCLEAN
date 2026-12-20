@@ -1709,3 +1709,9 @@ header .hsbox .ic{width:10px;height:10px}
 header .hsbox input{font-size:10px;height:100%;padding:0;line-height:1}
 table.vw-holdtbl.ck-abtbl td:nth-child(1){color:var(--text);font-weight:500}
 table.vw-holdtbl.ck-abtbl td:nth-child(2){color:var(--muted)}
+
+/* ===== v19: header search = same height as the sector/industry chips (22px); old .sbox min/max-height lock overridden ===== */
+#pg-chart .ck-chip{box-sizing:border-box;height:22px;padding:0 9px;display:inline-flex;align-items:center}
+header .hsbox{height:22px;min-height:0;max-height:none;padding:0 7px;gap:5px;border-radius:6px}
+header .hsbox .ic{width:12px;height:12px}
+header .hsbox input{font-size:11.5px;height:100%;padding:0;line-height:1}
