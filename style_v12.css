@@ -1686,3 +1686,18 @@ header .hsbox input{font-size:11px}
 header .hsbox{height:24px;padding:0 7px;gap:6px;border-radius:6px}
 header .hsbox .ic{width:13px;height:13px}
 header .hsbox input{font-size:11px;line-height:1}
+
+/* ===== v17: OHLC crosshair legend, ticker as card title, tighter chart bottom, slimmer header search ===== */
+#pg-chart .ck-ohlc{position:absolute;top:6px;left:10px;z-index:5;display:flex;align-items:baseline;gap:5px;font-size:12px;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap}
+#pg-chart .ck-ohlc span{color:var(--text);font-weight:600;margin-left:4px}
+#pg-chart .ck-ohlc span:first-child{margin-left:0}
+#pg-chart .ck-ohlc b{font-weight:400}
+#pg-chart .ck-ohlc b.pos{color:var(--green)}
+#pg-chart .ck-ohlc b.neg{color:var(--red)}
+#pg-chart #ck-ttltk{font-weight:700;letter-spacing:.02em}
+#pg-chart .ck-note:empty{display:none}
+#pg-chart .ck-note{margin-top:2px}
+#pg-chart .ck-card:first-child{padding-bottom:2px}
+header .hsbox{height:20px;padding:0 6px;gap:5px}
+header .hsbox .ic{width:12px;height:12px}
+header .hsbox input{font-size:10.5px}
