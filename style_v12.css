@@ -1679,3 +1679,10 @@ header .hsbox input{font-size:11px}
 #pg-chart .ck-blk:empty{display:none}
 #pg-chart .ck-blk .ck-sec,#pg-chart .ck-blk .ck-sec:first-child{margin:0 0 6px}
 @media(max-width:560px){#pg-chart .ck-st2{grid-template-columns:1fr}}
+
+/* ===== v16: narrower 2nd stats column, "MAs" case, shorter header search ===== */
+#pg-chart .ck-st2{grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:22px 26px}
+#pg-chart #ck-mas .ck-sec{text-transform:none}
+header .hsbox{height:24px;padding:0 7px;gap:6px;border-radius:6px}
+header .hsbox .ic{width:13px;height:13px}
+header .hsbox input{font-size:11px;line-height:1}
