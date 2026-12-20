@@ -1701,3 +1701,11 @@ header .hsbox input{font-size:11px;line-height:1}
 header .hsbox{height:20px;padding:0 6px;gap:5px}
 header .hsbox .ic{width:12px;height:12px}
 header .hsbox input{font-size:10.5px}
+
+/* ===== v18: smaller OHLC legend, slimmer header search pill, About table colours ===== */
+#pg-chart .ck-ohlc{font-size:10.5px;gap:4px}
+header .hsbox{height:16px;padding:0 5px;gap:4px;border-radius:5px}
+header .hsbox .ic{width:10px;height:10px}
+header .hsbox input{font-size:10px;height:100%;padding:0;line-height:1}
+table.vw-holdtbl.ck-abtbl td:nth-child(1){color:var(--text);font-weight:500}
+table.vw-holdtbl.ck-abtbl td:nth-child(2){color:var(--muted)}
