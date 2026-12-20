@@ -1828,3 +1828,5 @@ main#pg-home .topline .controls,main#pg-watch .topline .controls{display:none!im
 .pop-sbar.native.show{width:6px}
 @media(min-width:701px){main#pg-watch .tablewrap>.tablehead .wadd{position:absolute;top:50%;bottom:auto;left:auto;transform:translateY(-50%);order:0;flex:0 0 auto;margin:0}}
 
+/* ===== v31: chart container behind TradingView uses the table background inside the pop-up ===== */
+html.pop-embed #pg-chart .ck-chart,html.pop-embed #pg-chart .ck-chart>div{background:var(--panel)}
