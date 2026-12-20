@@ -1795,3 +1795,9 @@ html.pop-embed aside.side,html.pop-embed header,html.pop-embed .scrim{display:no
 html.pop-embed .app{display:block}
 html.pop-embed .content{margin:0!important;border:0!important;border-radius:0!important}
 html.pop-embed main#pg-chart{padding:14px 18px!important}
+
+/* ===== v27: no Home-page flash inside the chart pop-up; pop-up 25% narrower ===== */
+html.pop-wait body{visibility:hidden}
+html.pop-embed #pg-home{display:none!important}
+.hm-chartwin{width:min(780px,96vw)}
+.hm-chartwin iframe{background:var(--panel)}
