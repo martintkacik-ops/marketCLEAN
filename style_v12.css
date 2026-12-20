@@ -1801,3 +1801,9 @@ html.pop-wait body{visibility:hidden}
 html.pop-embed #pg-home{display:none!important}
 .hm-chartwin{width:min(780px,96vw)}
 .hm-chartwin iframe{background:var(--panel)}
+
+/* ===== v28: pop-up chart never flashes white (iframe + frame behind it use the table background); scroll thumb starts under the pinned header ===== */
+.hm-chartwin,.hm-chartwin .hm-chartbody,.hm-chartwin iframe{background:var(--panel)}
+.hm-chartwin iframe{color-scheme:dark}
+:root[data-theme="light"] .hm-chartwin iframe{color-scheme:light}
+html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#pg-chart{background:var(--panel)}

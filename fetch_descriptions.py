@@ -32,7 +32,8 @@ MISS = DATA / "descriptions_miss.json"      # tickers Yahoo had no text for (ret
 SOURCES = [DATA / "us-stocks.json", DATA / "us-etfs.json"]
 EXTRA = ROOT / "extra_tickers.txt"           # your own tickers go first
 
-MAX_PER_RUN = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() and int(sys.argv[1]) > 0 else 300
+_arg = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 300
+MAX_PER_RUN = _arg if _arg > 0 else 10 ** 9          # 0 = no limit
 REFRESH = len(sys.argv) > 2 and sys.argv[2] == "refresh"
 DELAY = 0.5
 SAVE_EVERY = 25
@@ -119,7 +120,7 @@ def fetch_one(sym):
         "sh": num(info.get("sharesOutstanding")),
         "ex": info.get("fullExchangeName") or info.get("exchange") or None,
         "co": info.get("country") or None,
-        "sec": info.get("sector") or None,
+        "sec": info.get("sector") or (info.get("category") if is_etf else None) or None,
         "ind": info.get("industry") or None,
         "ty": "ETF" if is_etf else None,
         "aum": num(info.get("totalAssets")) if is_etf else None,
@@ -135,10 +136,11 @@ def main():
     now = time.time()
     todo = []
     for t in tickers():
-        if t in desc and t in prof and not REFRESH:
-            continue
-        if t in miss and now - miss[t] < RETRY_DAYS * 86400 and not REFRESH:
-            continue
+        if not REFRESH:
+            if t in desc and t in prof:
+                continue
+            if t in miss and now - miss[t] < RETRY_DAYS * 86400:
+                continue
         todo.append(t)
     print(f"{len(desc)} descriptions, {len(prof)} profiles stored, {len(todo)} to fetch, doing up to {MAX_PER_RUN}")
 
@@ -158,11 +160,12 @@ def main():
             text, p = "", {}
         if text:
             desc[sym] = text
+        if p:
+            prof[sym] = p
+        if text and p:
             miss.pop(sym, None)
         else:
             miss[sym] = now
-        if p:
-            prof[sym] = p
         done += 1
         if done % SAVE_EVERY == 0:
             save_json(OUT, desc)

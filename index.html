@@ -1,5 +1,6 @@
-<!doctype html><html lang="en"><head><script>if(/[?&]pop=/.test(location.search))document.documentElement.className+=' pop-embed pop-wait'</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=19"></head><body>
+<!doctype html><html lang="en"><head><script>if(/[?&]pop=/.test(location.search)){document.documentElement.className+=' pop-embed pop-wait';try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mp-theme')||'dark')}catch(e){}}</script>
+<style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=20"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -442,10 +443,11 @@ labels()})();
 </script>
 <script>(function(){const sd=document.getElementById('side');if(!sd)return;const th=document.createElement('div');th.className='sbar';th.setAttribute('aria-hidden','true');document.body.appendChild(th);let t,drag=null;
 function fade(){clearTimeout(t);t=setTimeout(()=>th.classList.remove('show'),750)}
-function upd(poke){const r=sd.getBoundingClientRect(),ch=sd.clientHeight,sh=sd.scrollHeight;if(sh-ch<3||r.right<=4||r.width<4){th.classList.remove('show');th.style.display='none';return}th.style.display='block';const pad=6,tr=ch-pad*2,h=Math.max(14,tr*ch/sh/2),y=r.top+pad+(sd.scrollTop/(sh-ch))*(tr-h);th.style.height=h+'px';th.style.top=y+'px';th.style.left=(r.right-8)+'px';if(poke){th.classList.add('show');if(!drag)fade()}}
+function geom(){const r=sd.getBoundingClientRect(),p=sd.querySelector('.pin'),pb=p?p.getBoundingClientRect().bottom:r.top,top=Math.max(r.top,pb)+6,bot=r.bottom-6;return{r:r,top:top,len:Math.max(0,bot-top)}}
+function upd(poke){const g=geom(),r=g.r,ch=sd.clientHeight,sh=sd.scrollHeight;if(sh-ch<3||r.right<=4||r.width<4||g.len<20){th.classList.remove('show');th.style.display='none';return}th.style.display='block';const tr=g.len,h=Math.max(14,Math.min(tr,tr*ch/sh/2)),y=g.top+(sd.scrollTop/(sh-ch))*(tr-h);th.style.height=h+'px';th.style.top=y+'px';th.style.left=(r.right-8)+'px';if(poke){th.classList.add('show');if(!drag)fade()}}
 sd.addEventListener('scroll',()=>upd(true),{passive:true});window.addEventListener('resize',()=>upd(false));sd.addEventListener('mouseenter',()=>upd(true));sd.addEventListener('mousemove',()=>{if(sd.scrollHeight>sd.clientHeight+2)upd(true)});sd.addEventListener('touchstart',()=>upd(true),{passive:true});sd.addEventListener('click',()=>{setTimeout(()=>upd(false),60);setTimeout(()=>upd(false),400)});
 th.addEventListener('pointerdown',e=>{e.preventDefault();drag={y:e.clientY,s:sd.scrollTop};th.setPointerCapture(e.pointerId);th.classList.add('show');clearTimeout(t)});
-th.addEventListener('pointermove',e=>{if(!drag)return;const ch=sd.clientHeight,sh=sd.scrollHeight,h=th.offsetHeight,tr=ch-12-h;if(tr>0)sd.scrollTop=drag.s+(e.clientY-drag.y)*(sh-ch)/tr});
+th.addEventListener('pointermove',e=>{if(!drag)return;const ch=sd.clientHeight,sh=sd.scrollHeight,h=th.offsetHeight,tr=geom().len-h;if(tr>0)sd.scrollTop=drag.s+(e.clientY-drag.y)*(sh-ch)/tr});
 ['pointerup','pointercancel'].forEach(n=>th.addEventListener(n,()=>{drag=null;fade()}));
 if(window.ResizeObserver)new ResizeObserver(()=>upd(false)).observe(sd);setInterval(()=>upd(false),500);upd(false)})();</script>
 <script>
@@ -2045,7 +2047,12 @@ function layoutSt(){['ck-sv','ck-rsb','ck-perf','ck-rng','ck-mas'].forEach(funct
  Array.prototype.slice.call(arguments).join('').split('<div class="ck-sec">').filter(Boolean).forEach(function(x){var t=x.slice(0,x.indexOf('</div>')),id=CELLMAP[t];if(id)$(id).innerHTML+='<div class="ck-sec">'+x})}
 var DESCDB=null;
 function loadDesc(){if(!DESCDB)DESCDB=fetch('data/descriptions.json?v='+Math.floor(Date.now()/36e5)).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}});return DESCDB}
-function withDesc(s,p){p=p||{};if(p.desc)return Promise.resolve(p);return loadDesc().then(function(m){var t=m&&m[s];if(!t)return p;var q={};for(var k in p)q[k]=p[k];q.desc=t;return q})}
+var PRDB=null;
+function loadProfDB(){if(!PRDB)PRDB=fetch('data/profiles.json?v='+Math.floor(Date.now()/36e5)).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}});return PRDB}
+function withDesc(s,p){p=p||{};return Promise.all([loadDesc(),loadProfDB()]).then(function(a){var m=a[0]||{},f=(a[1]||{})[s],q={};for(var k in p)q[k]=p[k];
+ if(!q.desc&&m[s])q.desc=m[s];
+ if(f){var fm={sec:'sector',ind:'industry',ex:'exchange',co:'country',mc:'mcap',sh:'shares',ty:'type',aum:'aum'};for(var k2 in fm){if(f[k2]!=null&&(q[fm[k2]]==null||q[fm[k2]]===''))q[fm[k2]]=f[k2]}}
+ return q})}
 function sec(t){return '<div class="ck-sec">'+t+'</div>'}
 window.FAKE_AH=true;/* TEMP: sample after-hours numbers so you can check styling. Set to false (or delete this line) to show real data only. */
 function fill(d){
@@ -2205,7 +2212,7 @@ function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'
 function tabOn(w){var a=$('ck-tab-ov'),b=$('ck-tab-about');if(a)a.classList.toggle('on',w!=='about');if(b)b.classList.toggle('on',w==='about')}
 function closeAbout(){var ov=$('ck-about-ov');if(ov)ov.style.display='none';tabOn('ov')}
 function drawAbout(s,p){var nm=nameFor(s,$('ck-nm').textContent),cl=capLbl(p&&p.mcap),
- rows=[['Company',nm],['Ticker',s],['Type',p&&p.type],['Sector',p&&p.sector],['Industry',p&&p.industry],['Exchange',p&&p.exchange],['Country',p&&p.country],['Market Cap',p&&bigN(p.mcap)],['Cap Size',cl?cl+' cap':null],['Shares Out',p&&bigN(p.shares)],['Business',p&&p.desc]].filter(function(x){return x[1]});
+ rows=[['Company',nm],['Ticker',s],['Type',p&&p.type],['Sector',p&&p.sector],['Industry',p&&p.industry],['Exchange',p&&p.exchange],['Country',p&&p.country],['Market Cap',p&&bigN(p.mcap)],['Cap Size',cl?cl+' cap':null],['Shares Out',p&&bigN(p.shares)],['AUM',p&&bigN(p.aum)],['Business',p&&p.desc]].filter(function(x){return x[1]});
  var h='<table class="vw-holdtbl ck-abtbl"><tbody>'+rows.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+esc(x[1])+'</td></tr>'}).join('');
  if(!(p&&p.desc))h+='<tr><td>Business</td><td>No company description available yet.</td></tr>';
  $('ck-about-body').innerHTML=h+'</tbody></table>'}
