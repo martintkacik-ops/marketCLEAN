@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><script>if(/[?&]pop=/.test(location.search)){document.documentElement.className+=' pop-embed pop-wait';try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mp-theme')||'dark')}catch(e){}}</script>
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=20"></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=21"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2388,5 +2388,35 @@ function u(){var p=s.querySelector('.pin');if(!p)return;var pr=p.getBoundingClie
 u();window.addEventListener('resize',u);setTimeout(u,300);setTimeout(u,1200);
 var p=s.querySelector('.pin');if(p&&window.ResizeObserver)new ResizeObserver(u).observe(p);
 s.addEventListener('transitionend',u)})();
+</script>
+<script>
+/* pop-up chart: touch-friendly draggable scroll thumb (the TradingView chart swallows finger drags, so the page could not be scrolled on tablets) */
+(function(){
+  if(!/[?&]pop=/.test(location.search))return;
+  var th=document.createElement('div');th.className='pop-sbar';th.setAttribute('aria-hidden','true');
+  document.body.appendChild(th);
+  var t,drag=null,PAD=8;
+  function isDoc(e){return e===document.scrollingElement||e===document.documentElement||e===document.body}
+  function sc(){var m=document.getElementById('pg-chart');
+    if(m&&!m.hidden&&m.scrollHeight>m.clientHeight+3&&m.clientHeight>0&&getComputedStyle(m).overflowY!=='visible')return m;
+    return document.scrollingElement||document.documentElement}
+  function geo(){var e=sc(),d=isDoc(e),ch=d?window.innerHeight:e.clientHeight,sh=e.scrollHeight,top0=d?0:e.getBoundingClientRect().top;
+    return {e:e,ch:ch,sh:sh,top0:top0,tr:ch-PAD*2}}
+  function fade(){clearTimeout(t);t=setTimeout(function(){th.classList.remove('show')},900)}
+  function upd(poke){var g=geo();
+    if(g.sh-g.ch<3||g.tr<40){th.style.display='none';return}
+    var h=Math.max(40,Math.min(g.tr,g.tr*g.ch/g.sh)),y=g.top0+PAD+(g.e.scrollTop/(g.sh-g.ch))*(g.tr-h);
+    th.style.display='block';th.style.height=h+'px';th.style.top=y+'px';
+    if(poke){th.classList.add('show');if(!drag)fade()}}
+  window.addEventListener('scroll',function(){upd(true)},{passive:true,capture:true});
+  window.addEventListener('resize',function(){upd(false)});
+  window.addEventListener('touchstart',function(){upd(true)},{passive:true});
+  th.addEventListener('pointerdown',function(e){e.preventDefault();var g=geo();drag={y:e.clientY,s:g.e.scrollTop};
+    try{th.setPointerCapture(e.pointerId)}catch(x){}th.classList.add('show','drag');clearTimeout(t)});
+  th.addEventListener('pointermove',function(e){if(!drag)return;var g=geo(),h=th.offsetHeight,tr=g.tr-h;if(tr>0)g.e.scrollTop=drag.s+(e.clientY-drag.y)*(g.sh-g.ch)/tr});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){th.addEventListener(n,function(){if(!drag)return;drag=null;th.classList.remove('drag');fade()})});
+  setInterval(function(){if(!drag)upd(false)},500);
+  setTimeout(function(){upd(true)},400);
+})();
 </script>
 </body></html>
