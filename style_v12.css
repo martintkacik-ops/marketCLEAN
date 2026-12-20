@@ -1786,3 +1786,12 @@ aside.side nav{margin-right:0}
 /* ===== v25: pills 6px narrower than the sidebar content edge so nothing peeks past the header row ===== */
 .side:not(.collapsed) .item{width:calc(100% - 6px)}
 @media(max-width:700px){.side .item{width:calc(100% - 6px)}}
+
+/* ===== v26: side-menu fade/chevron stops at the separator line; Home chart pop-up = real Chart page in a big layer ===== */
+.sarr.up{top:var(--pinb,0px)}
+.hm-chartwin{width:min(1040px,96vw)}
+.hm-chartwin .hm-chartbody{height:min(82vh,860px);max-height:none;overflow:hidden}
+html.pop-embed aside.side,html.pop-embed header,html.pop-embed .scrim{display:none!important}
+html.pop-embed .app{display:block}
+html.pop-embed .content{margin:0!important;border:0!important;border-radius:0!important}
+html.pop-embed main#pg-chart{padding:14px 18px!important}
