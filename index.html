@@ -2041,6 +2041,9 @@ function nameFor(s,n){if(n)return n;try{if(window.NAMEDB&&NAMEDB[s])return NAMED
 var CELLMAP={'Size &amp; Volume':'ck-sv','Relative Strength':'ck-rsb','Performance':'ck-perf','Range &amp; Volatility':'ck-rng','Range &amp; Performance':'ck-rng','MAs':'ck-mas','Distance from MAs':'ck-mas'};
 function layoutSt(){['ck-sv','ck-rsb','ck-perf','ck-rng','ck-mas'].forEach(function(i){$(i).innerHTML=''});
  Array.prototype.slice.call(arguments).join('').split('<div class="ck-sec">').filter(Boolean).forEach(function(x){var t=x.slice(0,x.indexOf('</div>')),id=CELLMAP[t];if(id)$(id).innerHTML+='<div class="ck-sec">'+x})}
+var DESCDB=null;
+function loadDesc(){if(!DESCDB)DESCDB=fetch('data/descriptions.json?v='+Math.floor(Date.now()/36e5)).then(function(r){return r.ok?r.json():{}}).catch(function(){return {}});return DESCDB}
+function withDesc(s,p){p=p||{};if(p.desc)return Promise.resolve(p);return loadDesc().then(function(m){var t=m&&m[s];if(!t)return p;var q={};for(var k in p)q[k]=p[k];q.desc=t;return q})}
 function sec(t){return '<div class="ck-sec">'+t+'</div>'}
 window.FAKE_AH=true;/* TEMP: sample after-hours numbers so you can check styling. Set to false (or delete this line) to show real data only. */
 function fill(d){
@@ -2183,7 +2186,7 @@ function setLogo(s){var el=$('ck-logo');el.className='ck-logo';el.textContent=s.
  im.onload=function(){if(cur!==s)return;el.textContent='';el.classList.add('has');el.appendChild(im)};im.onerror=function(){};
  im.src='https://logoapi.sh/ticker/'+encodeURIComponent(s)+'.svg?shape=square'}
 function capLbl(n){n=+n;if(!isFinite(n)||n<=0)return null;return n<5e7?'Nano':n<3e8?'Micro':n<2e9?'Small':n<1e10?'Mid':n<2e11?'Large':'Mega'}
-function info(s,d){prof(s,d).then(function(p){if(cur!==s||!p)return;ABOUT={s:s,p:p};profPanel(p);if(!$('ck-nm').textContent)$('ck-nm').textContent=nameFor(s,p.name);var ch=$('ck-chips'),el=$('ck-desc');ch.textContent='';el.textContent='';
+function info(s,d){prof(s,d).then(function(p){return p?withDesc(s,p):p}).then(function(p){if(cur!==s||!p)return;ABOUT={s:s,p:p};profPanel(p);if(!$('ck-nm').textContent)$('ck-nm').textContent=nameFor(s,p.name);var ch=$('ck-chips'),el=$('ck-desc');ch.textContent='';el.textContent='';
  [p.type,p.sector,p.industry,p.country,capLbl(p.mcap),p.exchange].forEach(function(t){if(!t)return;var c=document.createElement('span');c.className='ck-chip';c.textContent=t;ch.appendChild(c)});
  if(p.desc){var row=document.createElement('div');row.className='ck-dl';var tx=document.createElement('span');tx.className='ck-dt';tx.textContent=p.desc;
   var b=document.createElement('button');b.type='button';b.className='ck-more';b.textContent='See more';
@@ -2207,7 +2210,7 @@ function drawAbout(s,p){var nm=nameFor(s,$('ck-nm').textContent),cl=capLbl(p&&p.
  if(!(p&&p.desc))h+='<tr><td>Business</td><td>No company description available yet.</td></tr>';
  $('ck-about-body').innerHTML=h+'</tbody></table>'}
 function openAbout(){var s=cur||'AAPL';$('ck-about-title').textContent=s+' \u2014 About';$('ck-about-body').innerHTML='<div class="vw-holdmsg">Loading\u2026</div>';$('ck-about-ov').style.display='flex';tabOn('about');
- (ABOUT.s===s&&ABOUT.p?Promise.resolve(ABOUT.p):prof(s,{})).then(function(p){if(cur!==s)return;drawAbout(s,p||{})}).catch(function(){if(cur===s)drawAbout(s,{})})}
+ (ABOUT.s===s&&ABOUT.p?Promise.resolve(ABOUT.p):prof(s,{})).then(function(p){return withDesc(s,p)}).then(function(p){if(cur!==s)return;drawAbout(s,p||{})}).catch(function(){if(cur===s)drawAbout(s,{})})}
 $('ck-tab-about').onclick=openAbout;$('ck-tab-ov').onclick=closeAbout;$('ck-about-x').onclick=closeAbout;
 $('ck-about-ov').addEventListener('click',function(e){if(e.target===this)closeAbout()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('ck-about-ov').style.display==='flex')closeAbout()});
