@@ -1717,21 +1717,36 @@ header .hsbox .ic{width:12px;height:12px}
 header .hsbox input{font-size:11.5px;height:100%;padding:0;line-height:1}
 
 
-/* ===== v20: header search pill height 22.6px ===== */
-header .hsbox{height:22.6px}
+/* ===== v20: header search pill height 23.1px ===== */
+header .hsbox{height:23.1px}
 
 
-/* ===== v21: star (add to watchlist) button after the chips + watchlist pop-up ===== */
-#pg-chart .ck-star{box-sizing:border-box;height:22px;width:26px;margin-left:6px;padding:0;border:1px solid var(--border);background:var(--panel);color:var(--muted);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;align-self:center;flex:0 0 auto}
-#pg-chart .ck-star svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;display:block}
-#pg-chart .ck-star:hover{color:var(--text)}
-#pg-chart .ck-star.on{color:var(--accent)}
-#pg-chart .ck-star.on svg{fill:currentColor}
-.ck-wlwin{width:340px}
-table.vw-holdtbl.ck-wltbl th,table.vw-holdtbl.ck-wltbl td{text-align:left}
-table.vw-holdtbl.ck-wltbl th:nth-child(2),table.vw-holdtbl.ck-wltbl td:nth-child(2){width:64px;text-align:center}
-table.vw-holdtbl.ck-wltbl td{height:30px;cursor:pointer;vertical-align:middle;line-height:1.2}
-table.vw-holdtbl.ck-wltbl td:nth-child(1){width:auto;color:var(--text);font-weight:500;font-size:12px;max-width:none}
-table.vw-holdtbl.ck-wltbl td:nth-child(2){color:var(--accent);font-weight:700;font-size:13px}
-table.vw-holdtbl.ck-wltbl tbody tr:hover td{background:color-mix(in srgb,var(--text) 6%,transparent)}
-.ck-wlmsg{padding:10px 8px 2px}
+/* ===== v21: star pill (add to watchlist) + dropdown; cleaner About table ===== */
+#pg-chart .ck-starw{position:relative;z-index:60;display:inline-flex;align-self:center;margin-left:6px;flex:0 0 auto}
+#pg-chart .ck-tabs .ck-star{box-sizing:border-box;height:22px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--panel);color:var(--muted);font:inherit;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#pg-chart .ck-star .ic{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;transition:transform .2s var(--ease),filter .2s var(--ease)}
+#pg-chart .ck-tabs .ck-star:hover{color:var(--text)}
+#pg-chart .ck-star:hover .ic{transform:scale(1.1)}
+#pg-chart .ck-tabs .ck-star.has{color:var(--accent)}
+#pg-chart .ck-star.has .ic{fill:currentColor}
+#pg-chart .ck-tabs .ck-star[aria-expanded="true"]{border-color:color-mix(in srgb,var(--text) 30%,var(--border))}
+#pg-chart .ck-wlm[hidden]{display:none}
+#pg-chart .ck-wlm{position:absolute;top:calc(100% + 6px);right:0;min-width:200px;max-width:min(300px,86vw);max-height:60vh;overflow:auto;padding:4px;box-sizing:border-box;background:var(--panel);border:1px solid var(--border);border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.45);text-align:left}
+#pg-chart .ck-wlh{padding:6px 8px 5px;font-size:11px;color:var(--muted)}
+#pg-chart .ck-tabs .ck-wli{display:flex;align-items:center;gap:9px;width:100%;height:28px;padding:0 8px;border:0;border-radius:5px;background:none;color:var(--text);font:inherit;font-size:12px;font-weight:400;cursor:pointer;text-align:left}
+#pg-chart .ck-tabs .ck-wli:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}
+#pg-chart .ck-wlb{flex:none;width:14px;height:14px;box-sizing:border-box;border:1.5px solid color-mix(in srgb,var(--muted) 70%,transparent);border-radius:4px;display:inline-flex;align-items:center;justify-content:center}
+#pg-chart .ck-wlb svg{width:10px;height:10px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+#pg-chart .ck-wli.sel .ck-wlb{background:color-mix(in srgb,var(--accent) 85%,transparent);border-color:transparent}
+#pg-chart .ck-wli.sel .ck-wlb svg{opacity:1}
+#pg-chart .ck-wle{padding:6px 8px 4px;font-size:11px;color:var(--red)}
+@media(pointer:coarse){#pg-chart .ck-tabs .ck-wli{height:34px}}
+.ck-aboutwin{width:440px}
+table.vw-holdtbl.ck-abtbl{border-collapse:collapse}
+table.vw-holdtbl.ck-abtbl tbody tr,table.vw-holdtbl.ck-abtbl tbody tr:hover{background:none}
+table.vw-holdtbl.ck-abtbl td{padding:10px 6px;border:0;border-bottom:1px solid color-mix(in srgb,var(--border) 65%,transparent);vertical-align:top;line-height:1.45}
+table.vw-holdtbl.ck-abtbl tr:last-child td{border-bottom:0}
+table.vw-holdtbl.ck-abtbl td:nth-child(1){width:98px;color:var(--muted);font-size:11.5px;font-weight:400;white-space:nowrap}
+table.vw-holdtbl.ck-abtbl td:nth-child(2){color:var(--text);font-size:13px;font-weight:500}
+table.vw-holdtbl.ck-abtbl tr:first-child td:nth-child(2){font-size:14px;font-weight:600}
+table.vw-holdtbl.ck-abtbl tr:last-child td:nth-child(2){font-weight:400;font-size:12.5px;line-height:1.6;color:color-mix(in srgb,var(--text) 82%,var(--muted))}
