@@ -1750,3 +1750,22 @@ table.vw-holdtbl.ck-abtbl td:nth-child(1){width:98px;color:var(--muted);font-siz
 table.vw-holdtbl.ck-abtbl td:nth-child(2){color:var(--text);font-size:13px;font-weight:500}
 table.vw-holdtbl.ck-abtbl tr:first-child td:nth-child(2){font-size:14px;font-weight:600}
 table.vw-holdtbl.ck-abtbl tr:last-child td:nth-child(2){font-weight:400;font-size:12.5px;line-height:1.6;color:color-mix(in srgb,var(--text) 82%,var(--muted))}
+
+
+/* ===== v22: Chart + Trade Plan lock like the other pages (no page wiggle), pill/search tweaks, Home chart pop-up ===== */
+html:has(:is(#pg-chart,#pg-trade):not([hidden])),
+body:has(:is(#pg-chart,#pg-trade):not([hidden])){height:100%;overflow:hidden}
+.app:has(:is(#pg-chart,#pg-trade):not([hidden])){height:100dvh;min-height:0}
+.content:has(:is(#pg-chart,#pg-trade):not([hidden])){display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
+@media(min-width:701px){.content:has(:is(#pg-chart,#pg-trade):not([hidden])){height:calc(100dvh - 12px);min-height:0}}
+.content:has(:is(#pg-chart,#pg-trade):not([hidden])) header{flex:0 0 auto}
+main#pg-chart:not([hidden]),main#pg-trade:not([hidden]){flex:1 1 auto;min-height:0;width:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* sidebar pills: right edge 2px inside the search field edge */
+.side:not(.collapsed) .item{margin-right:2px}
+@media(max-width:700px){.side .item{margin-right:2px}}
+/* header search 22px shorter (168 -> 146) so the ticker pairs are not pushed behind LIVE */
+header .hsbox{width:146px}
+/* Home chart pop-up (same window style as About / Top 10 holdings) */
+.hm-chartwin{width:min(560px,92vw)}
+.hm-chartwin .hm-chartbody{padding:0;height:340px;max-height:70vh;overflow:hidden}
+.hm-chartwin .hm-chartbody iframe{display:block;width:100%;height:100%;border:0}
