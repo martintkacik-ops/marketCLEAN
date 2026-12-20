@@ -242,7 +242,7 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 .subitem.on{color:var(--blue)}
 #collapse .lb{transform:none}
 /* scrollbars, focus, selection */
-*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.12) transparent}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--side-active) transparent}}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:4px}::-webkit-scrollbar-track{background:transparent}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
 ::selection{background:var(--blue);color:#000}
@@ -1818,7 +1818,6 @@ main#pg-home .topline .controls,main#pg-watch .topline .controls{display:none!im
 #pg-viewer #vw-multi.vw-btn:hover{background:rgba(176,143,58,.08)}
 
 /* ===== v30: scroll bars = sidebar look (thin, same dim colour). Pop-up thumb lines up with the native bar. Watchlist Add-ticker sits just left of the Columns/Export icons, title restored ===== */
-*{scrollbar-color:var(--side-active) transparent}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-thumb,::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{background:var(--side-active);border-radius:999px}
 .pop-sbar{position:fixed;right:2px;width:4px;border-radius:999px;background:var(--side-active);opacity:0;transition:opacity .6s ease;z-index:2147483000;touch-action:none;display:none}
@@ -1830,3 +1829,39 @@ main#pg-home .topline .controls,main#pg-watch .topline .controls{display:none!im
 
 /* ===== v31: chart container behind TradingView uses the table background inside the pop-up ===== */
 html.pop-embed #pg-chart .ck-chart,html.pop-embed #pg-chart .ck-chart>div{background:var(--panel)}
+
+/* ===== v32: scroll bars - webkit pseudo-elements only (Chrome derives a brighter hover colour from scrollbar-color), same dim thumb on hover/drag ===== */
+::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb:window-inactive{background:var(--side-active)}
+
+/* chart header spans (all sizes): label pieces */
+.ah-p{display:none}
+
+/* ===== v32: PHONE, PORTRAIT ONLY (<=700px wide). Tablets (>700px) and desktop are untouched. ===== */
+@media(max-width:700px) and (orientation:portrait){
+  /* header: no logo, page icon + title sit right after the menu button (all pages); home page has no in-page logo either */
+  header{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand ttl ttl" "tick tick stat"}
+  header .brand .lw,header .brand .pico{display:none}
+  header .brand{margin:0}
+  header .pgttl{justify-self:start}
+  main#pg-home .topline{display:none}
+  /* Chart page */
+  #pg-chart .ck-px{display:grid;grid-template-columns:auto auto;column-gap:7px;row-gap:3px;align-items:baseline;justify-items:start}
+  #pg-chart .ck-pc{display:contents}
+  #pg-chart .ck-px b{grid-column:1;grid-row:1}
+  #pg-chart .ck-pc small{grid-column:2;grid-row:1}
+  #pg-chart .ck-pc span{grid-column:1/-1;grid-row:2}
+  .ph-x,.ah-d{display:none}
+  .ah-p{display:inline}
+  #pg-chart .ck-chips{display:none}
+  /* Market Pulse (viewer): no MultiChart, title left like every other page */
+  #vw-multi{display:none}
+  main#pg-viewer .topline{align-items:flex-start;justify-content:flex-start}
+  main#pg-viewer .topline>div:first-child{align-self:flex-start;text-align:left}
+  /* tables: no Columns/Export icons; Add ticker + edit sit in the title row, right aligned */
+  .tablehead .wtools{display:none}
+  main#pg-watch .tablewrap>.tablehead.wl2,main#pg-market .tablewrap>.tablehead.wl2,main#pg-viewer .tablehead.wl2,.tablehead.wl2{padding-bottom:9px;height:auto;min-height:0;flex-wrap:nowrap;align-items:center}
+  .tablehead .wadd,#pg-watch .tablehead .wadd,#pg-market .tablehead .wadd,#pg-viewer .tablehead .wadd,main#pg-watch .tablewrap>.tablehead .wadd{position:static;top:auto;bottom:auto;left:auto;right:auto!important;transform:none;order:0;flex:0 0 auto;margin:0 0 0 auto;justify-content:flex-end}
+  .tablehead .wadd input{width:112px;min-width:0}
+}
+
