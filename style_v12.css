@@ -1648,3 +1648,21 @@ main#pg-home .topline{padding-bottom:12px;margin-bottom:12px;border-bottom:1px s
 #pg-chart #ck-prof .ck-r span:last-child{font-weight:400;color:var(--text);background:none;border:0;padding:0;text-transform:none;letter-spacing:0}
 #pg-chart .ck-tabs{flex-wrap:wrap}
 #pg-chart .ck-tabs .ck-chips{margin:0 0 0 auto;padding:0;align-self:center;justify-content:flex-end}
+
+/* ===== v14: About tab + pop-up, yellow tab underline, OHLC toggle, hamburger settings, header search, plain sector/industry ===== */
+#pg-chart .ck-tabs button.on{border-bottom-color:var(--accent-ui)}
+#pg-chart .ck-r.ck-plain span:last-child,#pg-chart #ck-prof .ck-r.ck-plain span:last-child{color:var(--muted);font-size:11.5px;font-weight:400}
+#pg-chart .ck-sty{display:inline-flex;gap:2px;padding:1px;border:1px solid var(--border);border-radius:6px}
+#pg-chart .ck-sty button{border:0;background:none;color:var(--muted);padding:2px 7px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;line-height:16px}
+#pg-chart .ck-sty button svg{width:14px;height:14px;display:block}
+#pg-chart .ck-sty button:hover{color:var(--text)}
+#pg-chart .ck-sty button.on{color:var(--text);background:color-mix(in srgb,var(--muted) 22%,transparent)}
+#pg-chart .ck-ttl .ck-gear{position:static;width:26px;height:22px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:inherit}
+#pg-chart .ck-set{top:6px;right:auto;left:10px}
+.ck-aboutwin{width:460px}
+table.vw-holdtbl.ck-abtbl th,table.vw-holdtbl.ck-abtbl td{text-align:left}
+table.vw-holdtbl.ck-abtbl td{height:auto;white-space:normal;vertical-align:top;line-height:1.45}
+table.vw-holdtbl.ck-abtbl td:nth-child(1){width:92px;color:var(--muted);font-weight:400}
+table.vw-holdtbl.ck-abtbl td:nth-child(2){font-weight:400;color:var(--text);font-size:12px;max-width:none;overflow:visible;text-overflow:clip}
+header .hsbox{width:220px;flex:0 0 auto;margin:0 8px 0 4px}
+@media(max-width:700px){header .hsbox{display:none}}
