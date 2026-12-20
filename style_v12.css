@@ -1865,3 +1865,12 @@ html.pop-embed #pg-chart .ck-chart,html.pop-embed #pg-chart .ck-chart>div{backgr
   .tablehead .wadd input{width:112px;min-width:0}
 }
 
+/* ===== v33: Watchlist header line = single line like Indices; phone Watchlist/RS page background = page black; label spans keep label size; pop-up price block left in portrait ===== */
+main#pg-watch .tablewrap th{border-bottom:0}
+#pg-chart .ck-pc small span{font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0}
+@media(max-width:700px){.content:has(:is(#pg-watch,#pg-rs):not([hidden])){background:var(--bg)}}
+@media(orientation:portrait){
+  html.pop-embed #pg-chart .ck-rt{flex:0 0 100%;margin-left:0;align-items:flex-start}
+  html.pop-embed #pg-chart .ck-twin{justify-content:flex-start}
+}
+
