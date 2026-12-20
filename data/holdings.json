@@ -7676,55 +7676,55 @@
       "symbol": "CHILE.SN",
       "name": "Banco De Chile",
       "weight": 12.88,
-      "day": 0.27
+      "day": 0.0
     },
     {
       "symbol": "LTM.SN",
       "name": "LATAM Airlines Group SA",
       "weight": 12.68,
-      "day": -5.07
+      "day": 0.0
     },
     {
       "symbol": "SQM-B.SN",
       "name": "Sociedad Quimica Y Minera De Chile SA Pfd Registered Shs Series -B-",
       "weight": 9.95,
-      "day": 1.78
+      "day": 0.0
     },
     {
       "symbol": "FALABELLA.SN",
       "name": "Falabella SA",
       "weight": 6.2,
-      "day": -2.27
+      "day": 0.0
     },
     {
       "symbol": "PARAUCO.SN",
       "name": "Parque Arauco SA",
       "weight": 4.68,
-      "day": -4.4
+      "day": 0.0
     },
     {
       "symbol": "BSANTANDER.SN",
       "name": "Banco Santander Chile",
       "weight": 4.63,
-      "day": 1.0
+      "day": 0.0
     },
     {
       "symbol": "BCI.SN",
       "name": "Banco de Credito e Inversiones SA",
       "weight": 4.57,
-      "day": 2.63
+      "day": 0.0
     },
     {
       "symbol": "COPEC.SN",
       "name": "Empresas COPEC SA",
       "weight": 4.43,
-      "day": -3.02
+      "day": 0.0
     },
     {
       "symbol": "ENELCHILE.SN",
       "name": "Enel Chile SA",
       "weight": 4.1,
-      "day": -0.63
+      "day": 0.0
     },
     {
       "symbol": "ANDINA-B",
@@ -7924,61 +7924,61 @@
       "symbol": "1120.SR",
       "name": "Al Rajhi Bank",
       "weight": 14.81,
-      "day": 0.86
+      "day": 1.53
     },
     {
       "symbol": "2222.SR",
       "name": "Saudi Arabian Oil Co",
       "weight": 13.22,
-      "day": 0.46
+      "day": 0.38
     },
     {
       "symbol": "1180.SR",
       "name": "Saudi National Bank",
       "weight": 8.96,
-      "day": 0.39
+      "day": 1.23
     },
     {
       "symbol": "1211.SR",
       "name": "Saudi Arabian Mining Co",
       "weight": 4.55,
-      "day": 1.45
+      "day": 0.27
     },
     {
       "symbol": "7010.SR",
       "name": "Saudi Telecom Co",
       "weight": 4.53,
-      "day": 0.34
+      "day": 0.44
     },
     {
       "symbol": "2010.SR",
       "name": "Saudi Basic Industries Corp",
       "weight": 3.52,
-      "day": -0.04
+      "day": 1.25
     },
     {
       "symbol": "1010.SR",
       "name": "Riyad Bank",
       "weight": 3.49,
-      "day": 1.84
+      "day": 1.86
     },
     {
       "symbol": "2082.SR",
       "name": "ACWA Power Co",
       "weight": 3.17,
-      "day": 0.23
+      "day": 0.75
     },
     {
       "symbol": "1060.SR",
       "name": "Saudi British Bank",
       "weight": 2.84,
-      "day": 1.29
+      "day": 1.53
     },
     {
       "symbol": "1150.SR",
       "name": "Alinma Bank",
       "weight": 2.75,
-      "day": 1.37
+      "day": 2.07
     }
   ],
   "INDA": [
