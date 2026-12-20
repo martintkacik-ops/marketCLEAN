@@ -1874,3 +1874,21 @@ main#pg-watch .tablewrap th{border-bottom:0}
   html.pop-embed #pg-chart .ck-twin{justify-content:flex-start}
 }
 
+
+/* ===== v34 (style_v14): Watchlists on tablet + phone - rounded bottom corners; 52wH / ATR% / ATRx headers centered ===== */
+@media(max-width:1024px),(hover:none),(pointer:coarse){
+  /* 1. the card gets a bottom edge and rounded bottom corners (same 12px as the top corners) */
+  main#pg-watch .tablewrap{border-bottom:1px solid var(--border)!important;border-bottom-left-radius:12px!important;border-bottom-right-radius:12px!important}
+  /* the last row's own thin line would double up with the card's bottom edge */
+  main#pg-watch .tablewrap tbody tr:last-child td{border-bottom:0}
+  /* right corner: nothing slides under it, so a plain rounded last cell is enough */
+  main#pg-watch .tablewrap tbody tr:last-child td:last-child{border-bottom-right-radius:11px}
+  /* left corner: the Ticker column is sticky, so (like the top-left corner) a small corner piece is painted over it */
+  main#pg-watch .tablewrap tbody tr:last-child td:first-child{border-bottom-left-radius:11px}
+  main#pg-watch .tablewrap tbody tr:last-child td:first-child::after{content:"";position:absolute;left:-1px;bottom:-1px;width:12px;height:12px;background:radial-gradient(circle at 12px 0,transparent 10.6px,var(--border) 11px,var(--border) 12px,var(--bg) 12.5px);pointer-events:none;z-index:2}
+
+  /* 2. 52wH, ATR% and ATRx: title centered in its cell (the sort arrow no longer takes up room beside the text) and the values centered under it */
+  #pg-watch.wl4 .tablewrap th[data-key="h52"],#pg-watch.wl4 .tablewrap th[data-key="atr"],#pg-watch.wl4 .tablewrap th[data-key="atrx"],
+  #pg-watch.wl4 .tablewrap td[data-k="h52"],#pg-watch.wl4 .tablewrap td[data-k="atr"],#pg-watch.wl4 .tablewrap td[data-k="atrx"]{text-align:center}
+  #pg-watch.wl4 .tablewrap th[data-key="h52"] .sort0,#pg-watch.wl4 .tablewrap th[data-key="atr"] .sort0,#pg-watch.wl4 .tablewrap th[data-key="atrx"] .sort0{margin:0 -9px 0 -2px}
+}
