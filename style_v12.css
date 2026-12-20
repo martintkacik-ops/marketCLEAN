@@ -1782,3 +1782,7 @@ aside.side nav{margin-right:0}
 /* ===== v24: star pill border never changes (same as sector/industry chips); search fields get the same blue glow as Add ticker ===== */
 #pg-chart .ck-tabs .ck-star,#pg-chart .ck-tabs .ck-star.has,#pg-chart .ck-tabs .ck-star[aria-expanded="true"]{border:1px solid var(--border);background:var(--panel);height:22px;box-sizing:border-box;border-radius:6px}
 :root .side:not(.collapsed) .sbox:focus-within,:root header .hsbox:focus-within{border-color:var(--blue)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)!important}
+
+/* ===== v25: pills 6px narrower than the sidebar content edge so nothing peeks past the header row ===== */
+.side:not(.collapsed) .item{width:calc(100% - 6px)}
+@media(max-width:700px){.side .item{width:calc(100% - 6px)}}

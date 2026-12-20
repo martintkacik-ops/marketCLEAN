@@ -2330,4 +2330,34 @@ new MutationObserver(function(){if(!pg.hidden&&cur)chart(cur)}).observe(document
 document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('[title]');
   if(t&&!(t instanceof SVGElement)){var v=t.getAttribute('title');if(v){if(!t.hasAttribute('aria-label')&&!t.textContent.trim())t.setAttribute('aria-label',v);t.removeAttribute('title')}}},true);
 </script>
+<script>
+/* Home chart pop-up v3: built on demand, attached to <body>, captured before any other click handler */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function tvPage(s,d){var bg=d?'#161616':'#ffffff';
+    return '<!doctype html><html><head><meta charset="utf-8"><style>html,body,#c{margin:0;height:100%;background:'+bg+';overflow:hidden}</style></head><body><div id="c"></div><script src="https://s3.tradingview.com/tv.js"><\/script><script>new TradingView.widget({autosize:true,symbol:'+JSON.stringify(s)+',interval:"D",timezone:"America/Toronto",theme:"'+(d?'dark':'light')+'",style:"1",locale:"en",toolbar_bg:"'+bg+'",backgroundColor:"'+bg+'",gridColor:"rgba(128,128,128,0.15)",enable_publishing:false,allow_symbol_change:true,hide_side_toolbar:true,withdateranges:true,save_image:false,studies:["STD;MA%Ribbon"],container_id:"c"});<\/script></body></html>'}
+  function ensure(){
+    var ov=$('hm-chart-ov');
+    if(!ov){ov=document.createElement('div');ov.id='hm-chart-ov';ov.className='econ-modal-overlay';
+      ov.innerHTML='<div class="econ-modal vw-holdwin hm-chartwin"><div class="econ-modal-header"><span id="hm-chart-title">Chart</span><button type="button" class="econ-modal-close" id="hm-chart-x" aria-label="Close">\u00d7</button></div><div class="vw-holdbody hm-chartbody"><iframe id="hm-chart-fr" title="Chart" allowfullscreen></iframe></div></div>'}
+    if(ov.parentNode!==document.body)document.body.appendChild(ov);
+    ov.style.zIndex='100000';
+    return ov}
+  function close(){var ov=$('hm-chart-ov'),fr=$('hm-chart-fr');if(ov)ov.style.display='none';if(fr)fr.removeAttribute('srcdoc')}
+  window.hmChartOpen=function(s){
+    var ov=ensure(),fr=$('hm-chart-fr'),dk=document.documentElement.getAttribute('data-theme')!=='light';
+    $('hm-chart-title').textContent=s+' \u2014 Chart';
+    fr.style.cssText='display:block;width:100%;height:100%;border:0';
+    fr.srcdoc=tvPage(s,dk);ov.style.display='flex'};
+  document.addEventListener('click',function(e){
+    var t=e.target;if(!t||!t.closest)return;
+    var ov=$('hm-chart-ov');
+    if(ov&&ov.style.display==='flex'&&(t===ov||t.closest('#hm-chart-x'))){e.stopPropagation();close();return}
+    var c=t.closest('#hcharts .ch'),tl=t.closest('#hmap .tile[data-t]'),s=null;
+    if(c&&typeof CH!=='undefined')s=CH[+c.dataset.i]&&CH[+c.dataset.i][0];else if(tl)s=tl.dataset.t;
+    if(!s)return;
+    e.preventDefault();e.stopImmediatePropagation();window.hmChartOpen(s)},true);
+  document.addEventListener('keydown',function(e){var ov=$('hm-chart-ov');if(e.key==='Escape'&&ov&&ov.style.display==='flex')close()});
+})();
+</script>
 </body></html>
