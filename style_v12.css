@@ -1715,3 +1715,7 @@ table.vw-holdtbl.ck-abtbl td:nth-child(2){color:var(--muted)}
 header .hsbox{height:22px;min-height:0;max-height:none;padding:0 7px;gap:5px;border-radius:6px}
 header .hsbox .ic{width:12px;height:12px}
 header .hsbox input{font-size:11.5px;height:100%;padding:0;line-height:1}
+
+
+/* ===== v20: header search pill height 22.6px ===== */
+header .hsbox{height:22.6px}

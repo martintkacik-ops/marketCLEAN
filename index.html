@@ -2105,7 +2105,7 @@ function buildSet(el){var g=document.createElement('button');g.type='button';g.c
  var og=$('ck-gear');if(og)og.remove();($('ck-ttlw')||el).appendChild(g);el.appendChild(pn);
  if(!window.__ckDoc){window.__ckDoc=1;document.addEventListener('click',function(){var q=document.querySelector('.ck-set');if(q)q.style.display='none'})}}
 var STY='candles';try{STY=localStorage.getItem('ckstyle')==='bars'?'bars':'candles'}catch(e){}
-var TF='1d',DAILY=null,TFS=['1d','1w'],IVMAP={'5m':['5m',30],'15m':['15m',55],'30m':['30m',55],'1h':['1h',180],'4h':['1h',360]};
+var TF='1d',DAILY=null,TFS=['1w','1d','4h','1h','30m','5m'],IVMAP={'5m':['5m',30],'15m':['15m',55],'30m':['30m',55],'1h':['1h',180],'4h':['1h',360]};
 var NYF=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
 function nyShift(t){var p={};NYF.formatToParts(new Date(t*1000)).forEach(function(x){p[x.type]=+x.value});return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)/1000}
 function normIV(a){var o=[];for(var i=0;i<a.length;i++){var x=a[i],t=null;
