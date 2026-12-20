@@ -1598,3 +1598,37 @@ main#pg-home .topline{padding-bottom:12px;margin-bottom:12px;border-bottom:1px s
 #pg-chart .ck-dl.open{align-items:flex-start}
 #pg-chart .ck-dl.open .ck-dt{white-space:normal;overflow:visible;max-width:900px;line-height:1.5}
 #pg-chart .ck-dl .ck-more{flex:none}
+
+/* twin price set + chips under it */
+#pg-chart .ck-rt{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#pg-chart .ck-twin{display:flex;align-items:center;gap:18px}
+#pg-chart .ck-vr{width:1px;align-self:stretch;background:var(--border)}
+#pg-chart .ck-px{margin-left:0}
+#pg-chart .ck-ah b{color:var(--text)}
+#pg-chart .ck-chips{margin:0;padding:0;justify-content:flex-end}
+/* card headers = Watchlist header height (28px), 13px font */
+#pg-chart .ck-card{padding:0 0 12px;overflow:hidden}
+#pg-chart .ck-card h3{box-sizing:border-box;height:28px;margin:0;padding:0 14px;background:var(--th);border-bottom:1px solid var(--border);font-size:13px;font-weight:600;line-height:1}
+#pg-chart .ck-card>:not(h3){margin-left:14px;margin-right:14px}
+#pg-chart .ck-card>h3+*{margin-top:10px}
+#pg-chart .ck-pop{height:22px;font-size:11px;padding:0 9px}
+#pg-chart .ck-tf{padding:1px}
+#pg-chart .ck-tf button{padding:2px 8px;line-height:16px}
+/* compact, sectioned stats panel */
+#pg-chart .ck-r{font-size:12px;padding:2px 0}
+#pg-chart .ck-sec{font-size:10.5px;font-weight:800;letter-spacing:.07em;color:var(--text);opacity:.85;margin:16px 0 5px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+#pg-chart .ck-sec:first-child{margin-top:0}
+#pg-chart #ck-left .ck-sec:first-child,#pg-chart #ck-right .ck-sec:first-child{margin-top:16px}
+#pg-chart #ck-prof:empty+.ck-st #ck-left .ck-sec:first-child{margin-top:0}
+
+/* stats panel: Watchlist value size (12px / weight 400), smaller labels, Key Stats title colour, more space between blocks */
+#pg-chart .ck-r{font-size:12px}
+#pg-chart .ck-r span:first-child{font-size:11.5px;font-weight:400}
+#pg-chart .ck-r span:last-child{font-size:12px;font-weight:400;color:var(--text)}
+#pg-chart .ck-r span:last-child.pos{color:var(--green)}
+#pg-chart .ck-r span:last-child.neg{color:var(--red)}
+#pg-chart .ck-r span:last-child.na{color:var(--muted)}
+#pg-chart .ck-sec{font-size:10px;color:var(--text);opacity:1;margin:26px 0 6px}
+#pg-chart .ck-sec:first-child{margin-top:0}
+#pg-chart #ck-left .ck-sec:first-child,#pg-chart #ck-right .ck-sec:first-child{margin-top:26px}
+#pg-chart #ck-prof:empty+.ck-st #ck-left .ck-sec:first-child{margin-top:0}
