@@ -1959,3 +1959,10 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
 #pg-chart .ck-rc{position:absolute;left:10px;z-index:6;width:24px;height:24px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:var(--panel);color:var(--muted);cursor:pointer}
 #pg-chart .ck-rc::before{content:"";position:absolute;inset:-6px}
 #pg-chart .ck-rc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* ===== v39: 52wH / ATR% / ATRx each fit their own values with equal padding; 52wH title centred ===== */
+#pg-watch.wl4 .tablewrap :is(th[data-key="h52"],th[data-key="atr"],th[data-key="atrx"],td[data-k="h52"],td[data-k="atr"],td[data-k="atrx"]){width:1px;white-space:nowrap;padding-left:12px!important;padding-right:12px!important}
+#pg-watch.wl4 .tablewrap th[data-key="h52"]{text-align:center!important}
+#pg-watch.wl4 .tablewrap th[data-key="atr"]{width:67px!important}
+#pg-watch.wl4 .tablewrap th[data-key="atrx"]{width:70px!important}
+#pg-watch.wl4 .tablewrap th[data-key="h52"]{width:82px!important}
