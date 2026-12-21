@@ -2450,8 +2450,8 @@ window.vwQuotes = function(list) {
   var out = {}, map = {}, jobs = [];
   list.forEach(function(t) { if (t) map[String(t).replace(/\./g, '-')] = t; });
   var ys = Object.keys(map);
-  for (var i = 0; i < ys.length; i += 100) jobs.push(
-    fetch('https://marketvibe-quotes.claudevibin.workers.dev/?symbols=' + encodeURIComponent(ys.slice(i, i + 100).join(',')) + '&_=' + Date.now(), {cache: 'no-store'})
+  for (var i = 0; i < ys.length; i += 20) jobs.push(
+    fetch('https://marketvibe-quotes.claudevibin.workers.dev/?symbols=' + encodeURIComponent(ys.slice(i, i + 20).join(',')) + '&_=' + Date.now(), {cache: 'no-store'})
       .then(function(r) { return r.ok ? r.json() : null; })
       .then(function(j) {
         var q = (j && j.quotes) || {};
@@ -2472,7 +2472,7 @@ window.vwQuotes = function(list) {
     tick.last = q;
     var el = document.getElementById('vw-feed'), sub = document.getElementById('vw-sub');
     if (!el && sub) { el = document.createElement('div'); el.id = 'vw-feed'; el.className = 'sub'; sub.parentNode.appendChild(el); }
-    if (el) el.textContent = 'Feed ' + new Date().toLocaleTimeString() + ' \u00b7 ' + got.length + '/' + rows.length + ' received \u00b7 ' + changed + ' changed';
+    if (el) el.textContent = 'Feed v3 ' + new Date().toLocaleTimeString() + ' \u00b7 ' + got.length + '/' + rows.length + ' received \u00b7 ' + changed + ' changed';
     setTimeout(tick, 8000);
   });
 })();
