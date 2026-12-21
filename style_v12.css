@@ -1987,3 +1987,17 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
 @media(max-width:700px) and (orientation:portrait){
   html.pop-embed #pg-chart .ck-top{row-gap:22px}
 }
+
+/* ===== v42: chart pop-up - menu button, wider frame and bigger price block on phones ===== */
+.hm-chartwin .hm-menu{display:none;background:none;border:0;padding:0;width:30px;height:30px;font-size:20px;line-height:1;color:var(--text);cursor:pointer}
+@media(max-width:700px){.hm-chartwin .hm-menu{display:block}
+  body.hm-menu-open aside.side{z-index:100002}
+  body.hm-menu-open .side.open+.scrim{z-index:100001}
+}
+@media(max-width:700px) and (orientation:portrait){
+  #hm-chart-ov .hm-chartwin{width:calc(100vw - 8px);max-width:none;padding-left:6px;padding-right:6px}
+  html.pop-embed main#pg-chart{padding:14px 10px!important}
+  html.pop-embed #pg-chart .ck-px b{font-size:25px}
+  html.pop-embed #pg-chart .ck-pc small{font-size:13px}
+  html.pop-embed #pg-chart .ck-pc>span{font-size:14.5px}
+}
