@@ -2451,7 +2451,7 @@ window.vwQuotes = function(list) {
   list.forEach(function(t) { if (t) map[String(t).replace(/\./g, '-')] = t; });
   var ys = Object.keys(map);
   for (var i = 0; i < ys.length; i += 100) jobs.push(
-    fetch('https://marketvibe-quotes.claudevibin.workers.dev/?symbols=' + encodeURIComponent(ys.slice(i, i + 100).join(',')), {cache: 'no-store'})
+    fetch('https://marketvibe-quotes.claudevibin.workers.dev/?symbols=' + encodeURIComponent(ys.slice(i, i + 100).join(',')) + '&_=' + Date.now(), {cache: 'no-store'})
       .then(function(r) { return r.ok ? r.json() : null; })
       .then(function(j) {
         var q = (j && j.quotes) || {};
@@ -2467,7 +2467,12 @@ window.vwQuotes = function(list) {
   var rows = document.querySelectorAll('#pg-viewer tr.ticker-row[data-symbol]'), page = document.getElementById('pg-viewer');
   if (document.hidden || !page || page.hidden || !rows.length || !window.VW_LIVE) return setTimeout(tick, 2000);
   window.vwQuotes([].map.call(rows, function(r) { return r.getAttribute('data-symbol'); })).then(function(q) {
-    Object.keys(q).forEach(function(t) { window.VW_LIVE.setDay(t, q[t]); });
+    var got = Object.keys(q), last = tick.last || {}, changed = got.filter(function(t) { return last[t] !== q[t]; }).length;
+    got.forEach(function(t) { window.VW_LIVE.setDay(t, q[t]); });
+    tick.last = q;
+    var el = document.getElementById('vw-feed'), sub = document.getElementById('vw-sub');
+    if (!el && sub) { el = document.createElement('div'); el.id = 'vw-feed'; el.className = 'sub'; sub.parentNode.appendChild(el); }
+    if (el) el.textContent = 'Feed ' + new Date().toLocaleTimeString() + ' \u00b7 ' + got.length + '/' + rows.length + ' received \u00b7 ' + changed + ' changed';
     setTimeout(tick, 8000);
   });
 })();
