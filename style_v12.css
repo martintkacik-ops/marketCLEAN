@@ -1966,3 +1966,13 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
 #pg-watch.wl4 .tablewrap th[data-key="atr"]{width:67px!important}
 #pg-watch.wl4 .tablewrap th[data-key="atrx"]{width:70px!important}
 #pg-watch.wl4 .tablewrap th[data-key="h52"]{width:82px!important}
+
+/* ===== v40: phone portrait - Chart tab page = pop-up background; price block under the logo; Add/edit block at the right edge ===== */
+@media(max-width:700px) and (orientation:portrait){
+  .app:has(#pg-chart:not([hidden])),.content:has(#pg-chart:not([hidden])),main#pg-chart{background:var(--bg)}
+  #pg-chart .ck-rt{flex:0 0 100%;margin-left:0;align-items:flex-start}
+  #pg-chart .ck-twin{justify-content:flex-start}
+  main#pg-watch .tablewrap>.tablehead .wadd{margin-right:-9px}
+}
+#pg-chart .ck-rc{width:26px;height:26px}
+#pg-chart .ck-rc svg{width:16px;height:16px;stroke-linecap:round;stroke-linejoin:round}
