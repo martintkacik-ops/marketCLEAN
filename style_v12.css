@@ -1938,3 +1938,10 @@ main#pg-watch .tablewrap tbody tr:last-child td:first-child::after{content:"";po
 #hm-chart-x svg{width:16px;height:16px}
 .hm-chartwin .econ-modal-header{padding-bottom:5px}
 #hm-chart-title a{position:relative;top:-4px}
+
+/* ===== v37: ATRx values share one right edge (decimals line up) in every watchlist ===== */
+#pg-watch .atrx-v{display:inline-block;min-width:5.5ch;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ===== v37: chart pop-up uses Chart tab colours: page = --bg, chart/table cards = --panel ===== */
+.hm-chartwin,.hm-chartwin .hm-chartbody,.hm-chartwin iframe,.hm-chartwin .econ-modal-header{background:var(--bg)}
+html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#pg-chart{background:var(--bg)}
