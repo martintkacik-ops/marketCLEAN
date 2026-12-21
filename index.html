@@ -639,7 +639,7 @@ loadMap();
             Object.keys(snapshot.groups).forEach(function(g) { snapshot.groups[g].forEach(function(r) { if (r && r.ticker === sym) r.daily = v; }); });
             var rg = ((snapshot.column_ranges && snapshot.column_ranges[currentGroup]) || { daily: [-10, 10] }).daily;
             [].forEach.call(pageEl.querySelectorAll('tr.ticker-row[data-symbol="' + sym + '"]'), function(tr) {
-                var td = tr.querySelector('td[data-ck="daily"]') || tr.cells[3]; if (!td) return;
+                var td = tr.cells[3]; if (!td) return;
                 tr.setAttribute('data-daily', v);
                 td.className = v > 0 ? 'price-up' : (v < 0 ? 'price-down' : '');
                 td.innerHTML = '<div class="value-visualization"><div class="value-bar ' + (v >= 0 ? 'positive' : 'negative') + '" style="width:' + vizWidth(v, rg[0], rg[1]) + '%"></div><span class="value-text">' + (v >= 0 ? '+' : '') + v.toFixed(2) + '%</span></div>';
@@ -1070,16 +1070,6 @@ loadMap();
             }
             body.onclick = function(ev) { if (ev.target.closest && ev.target.closest('.vw-hsort')) { dir = (dir + 1) % 3; draw(); } };
             draw();
-            var run = body.vwRun = (body.vwRun || 0) + 1;
-            (function live() {
-                if (run !== body.vwRun || ov.style.display === 'none') return;
-                window.vwQuotes(order.map(function(o) { return o.it.s; })).then(function(q) {
-                    if (run !== body.vwRun || ov.style.display === 'none') return;
-                    order.forEach(function(o) { if (q[o.it.s] != null) o.it.d = q[o.it.s]; });
-                    draw();
-                    setTimeout(live, 8000);
-                });
-            })();
         });
     };
 
@@ -1680,6 +1670,8 @@ function toY(l){var m=(typeof QMAP!=='undefined')&&QMAP[l];return m||String(l).r
 function collect(){
   var map=new Map();
   function add(l){if(!l)return;var y=toY(l);if(!map.has(y))map.set(y,new Set());map.get(y).add(l)}
+  var ck=window.CK_LIVE&&window.CK_LIVE.symbol(); // Chart tab ticker
+  if(ck){map.set(toY(ck),new Set(['ck:'+ck]))}
   Object.keys(QMAP).forEach(add);   // v17: most important first (futures, bonds, top bar), because the stream may drop the tail of a long list
   PAIRS.flat().forEach(function(x){add(x[0])});
   Object.values(wdata).forEach(function(rows){rows.forEach(function(r){r&&add(r[0])})});
@@ -1854,6 +1846,11 @@ function applyTicks(batch){
     var labels=SYM.get(y);if(!labels||!(t.p>0))return;
     var u={p:t.p,cp:Number.isFinite(t.cp)?t.cp:null},ok=rthOK(y,t);
     var xo=!ok&&!is24h(y)&&extTickOK(t);
+    var rest=[];labels.forEach(function(l){
+      if(l.slice(0,3)!=='ck:'){rest.push(l);return}
+      try{if(window.CK_LIVE&&(ok||xo))window.CK_LIVE.tick(l.slice(3),u,xo?extPhase(Date.now()):'')}catch(e){console.warn('live: chart failed',e)}
+    });
+    labels=rest;
     labels.forEach(function(l){any.set(l,u);if(ok){if(!is24h(y)&&l.slice(0,3)!=='sp:')REGC[l]=u.p;rth.set(l,u);liveSeen[l]=1;if(!is24h(y)&&l.slice(0,3)!=='sp:')reg.set(l,u)}else if(xo)ext.set(l,u)})
   });
   if(!any.size)return;
@@ -2067,7 +2064,7 @@ function withDesc(s,p){p=p||{};return Promise.all([loadDesc(),loadProfDB()]).the
  if(f){var fm={sec:'sector',ind:'industry',ex:'exchange',co:'country',mc:'mcap',sh:'shares',ty:'type',aum:'aum'};for(var k2 in fm){if(f[k2]!=null&&(q[fm[k2]]==null||q[fm[k2]]===''))q[fm[k2]]=f[k2]}}
  return q})}
 function sec(t){return '<div class="ck-sec">'+t+'</div>'}
-window.FAKE_AH=true;/* TEMP: sample after-hours numbers so you can check styling. Set to false (or delete this line) to show real data only. */
+window.FAKE_AH=false;/* TEMP: sample after-hours numbers so you can check styling. Set to false (or delete this line) to show real data only. */
 function fill(d){
  var b=d.bars,l=b[b.length-1],pv=b.length>1?b[b.length-2]:null,yr=l.date.slice(0,4);
  var chg=pv?l.close-pv.close:null,chp=pv?chg/pv.close*100:null;
@@ -2171,6 +2168,7 @@ function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=Ligh
  var intr=typeof b[0].date==='number';W.applyOptions({timeScale:{timeVisible:intr,secondsVisible:false}});
  var cs=STY==='bars'?W.addSeries(L.BarSeries,{upColor:UP,downColor:DN,thinBars:false}):W.addSeries(L.CandlestickSeries,{upColor:UP,downColor:DN,borderVisible:false,wickUpColor:UP,wickDownColor:DN});
  cs.setData(b.map(function(x){return {time:x.date,open:x.open,high:x.high,low:x.low,close:x.close}}));
+ W.__cs=cs;W.__tf=TF;W.__sym=cur;
  var oh=$('ck-ohlc');if(!oh){oh=document.createElement('div');oh.id='ck-ohlc';oh.className='ck-ohlc';$('ck-chart').appendChild(oh)}
  var ix={};b.forEach(function(x,i){ix[x.date]=i});var f2=function(v){return v==null?'\u2014':v.toFixed(2)};
  function showO(t){var i=t!=null&&ix[t]!=null?ix[t]:b.length-1,x=b[i],pv=i>0?b[i-1]:null;if(!x){oh.innerHTML='';return}
@@ -2217,8 +2215,57 @@ function info(s,d){prof(s,d).then(function(p){return p?withDesc(s,p):p}).then(fu
  [p.type,p.sector,p.industry,p.country,capLbl(p.mcap),p.exchange].forEach(function(t){if(!t)return;var c=document.createElement('span');c.className='ck-chip';c.textContent=t;ch.appendChild(c)});
 })}
 function go(s){s=(s||tk.textContent).trim().toUpperCase().replace(/^\$/,'')||'QQQ';cur=s;tk.textContent=s;setLogo(s);$('ck-ttltk').textContent=s;$('ck-nm').textContent=nameFor(s);$('ck-prof').innerHTML='';$('ck-chips').textContent='';
- chart(s);starSync();wlClose();$('ck-asof').textContent='Loading\u2026';$('ck-note').textContent='';
- bars(s).then(function(d){if(cur!==s)return;fill(d);DAILY=d.bars;drawTF();info(s,d)}).catch(function(e){if(cur!==s)return;empty('Stats unavailable');$('ck-note').textContent='Stats unavailable for '+s+' ('+e.message+')'})}
+ chart(s);starSync();wlClose();if(window.liveResub)window.liveResub();$('ck-asof').textContent='Loading\u2026';$('ck-note').textContent='';
+ bars(s).then(function(d){if(cur!==s)return;fill(d);LD=d;LS=s;DAILY=d.bars;drawTF();info(s,d)}).catch(function(e){if(cur!==s)return;empty('Stats unavailable');$('ck-note').textContent='Stats unavailable for '+s+' ('+e.message+')'})}
+/* ---- live data for the Chart tab: same stream as the Home heat map ---- */
+var LD=null,LS='',lastTick=0,QP='https://marketvibe-quotes.claudevibin.workers.dev/';
+var DF=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+function today(){return DF.format(new Date())}
+function paintAH(p,pc,ph){
+ var ac=p*pc/(100+pc);
+ $('ck-ahpx').textContent=p.toFixed(2);
+ $('ck-ahsub').innerHTML='<span class="ah-d">Aftermarket</span><span class="ah-p">'+(ph==='pre'?'Pre Market':'After Hr')+'</span><span class="ph-x"> \u00b7 live</span>';
+ var e=$('ck-ahchg');e.textContent=(ac>0?'+':'')+ac.toFixed(2)+' ('+Math.abs(pc).toFixed(2)+'%)';e.className=cls(pc)}
+function liveBar(p){
+ var b=LD.bars,l=b[b.length-1],t=today();
+ if(l.date<t){l={date:t,open:p,high:p,low:p,close:p,volume:null};b.push(l)}
+ else{l.close=p;l.high=Math.max(l.high,p);l.low=Math.min(l.low,p)}
+ return l}
+function redraw(){
+ var l=LD.bars[LD.bars.length-1];
+ fill(LD);$('ck-sub').textContent='Live';
+ if(!W||!W.__cs||W.__sym!==cur||(W.__tf!=='1d'&&W.__tf!=='1w'))return; // intraday candles are left as loaded
+ var src=W.__tf==='1w'?weekly(LD.bars):LD.bars,x=src[src.length-1];
+ W.__cs.update({time:x.date,open:x.open,high:x.high,low:x.low,close:x.close});
+ MAS.forEach(function(m,i){var d=maSeries(src,m),q=d[d.length-1];if(q&&MSER[i]){MSER[i].s.update(q);MSER[i].last=q.value;applyMA(i)}})}
+function liveTick(s,u,ph){
+ if(s!==cur||LS!==s||!LD||!(u.p>0))return;
+ if(ph){ // pre / after hours: move against the last regular close
+  var l=LD.bars[LD.bars.length-1];
+  if((ph==='post')!==(l.date===today()))return;
+  paintAH(u.p,(u.p/l.close-1)*100,ph);return}
+ if(Date.now()-lastTick<1000)return;lastTick=Date.now();
+ liveBar(u.p);redraw()}
+window.CK_LIVE={symbol:function(){return pg.hidden?null:(cur||null)},tick:liveTick};
+// backup quote every 10s (same proxy the watchlists use), in case the stream is quiet
+setInterval(function(){
+ var s=cur;if(pg.hidden||document.hidden||LS!==s||Date.now()-lastTick<15000)return;
+ var y=(typeof QMAP!=='undefined'&&QMAP[s])||s.replace(/\./g,'-');
+ fetch(QP+'?symbols='+encodeURIComponent(y),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+  var q=j&&j.quotes&&j.quotes[y];if(!q||!(q.price>0)||s!==cur||LS!==s)return;
+  var st=q.marketState||'';
+  if(st==='REGULAR'){liveBar(q.price);redraw()}
+  else if(st==='PRE'&&isFinite(q.preMarketPct)&&q.preMarketPct!=null)paintAH(q.preMarketPrice||LD.bars[LD.bars.length-1].close*(1+q.preMarketPct/100),q.preMarketPct,'pre');
+  else if(q.postMarketPct!=null&&isFinite(q.postMarketPct))paintAH(q.postMarketPrice||q.price*(1+q.postMarketPct/100),q.postMarketPct,'post');
+ }).catch(function(){})},10000);
+// every 60s take the true open / high / low / volume of today's bar
+setInterval(function(){
+ var s=cur;if(pg.hidden||document.hidden||LS!==s)return;
+ bars(s).then(function(d){
+  if(s!==cur||LS!==s)return;var n=d.bars[d.bars.length-1],l=LD.bars[LD.bars.length-1];
+  if(n.date!==today()||n.date<l.date)return;
+  if(n.date>l.date)LD.bars.push(n);else{l.open=n.open;l.high=Math.max(n.high,l.high);l.low=Math.min(n.low,l.low);l.volume=n.volume}
+  redraw()}).catch(function(){})},60000);
 function show(){if(!started){started=true;go(cur||tk.textContent.trim().toUpperCase()||'QQQ')}}
 tk.addEventListener('input',function(){var u=tk.textContent.toUpperCase();if(tk.textContent!==u){tk.textContent=u;var r=document.createRange(),sl=window.getSelection();r.selectNodeContents(tk);r.collapse(false);sl.removeAllRanges();sl.addRange(r)}});
 tk.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tk.blur()}});
@@ -2442,39 +2489,6 @@ s.addEventListener('transitionend',u)})();
   ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){th.addEventListener(n,function(){if(!drag)return;drag=null;th.classList.remove('drag');fade()})});
   setInterval(function(){if(!drag)upd(false)},500);
   setTimeout(function(){upd(true)},400);
-})();
-</script>
-<script>
-/* Live Day %: asks the quote worker for a list of tickers, returns {ticker: day%} */
-window.vwQuotes = function(list) {
-  var out = {}, map = {}, jobs = [];
-  list.forEach(function(t) { if (t) map[String(t).replace(/\./g, '-')] = t; });
-  var ys = Object.keys(map);
-  for (var i = 0; i < ys.length; i += 20) jobs.push(
-    fetch('https://marketvibe-quotes.claudevibin.workers.dev/?symbols=' + encodeURIComponent(ys.slice(i, i + 20).join(',')) + '&_=' + Date.now(), {cache: 'no-store'})
-      .then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(j) {
-        var q = (j && j.quotes) || {};
-        Object.keys(q).forEach(function(y) {
-          var v = q[y];
-          if (map[y] && v && Number.isFinite(v.changePct) && !/^PRE/.test(v.marketState || '')) out[map[y]] = v.changePct;
-        });
-      }).catch(function() {}));
-  return Promise.all(jobs).then(function() { return out; });
-};
-/* Refresh the Day column of the table on screen every 8 seconds */
-(function tick() {
-  var rows = document.querySelectorAll('#pg-viewer tr.ticker-row[data-symbol]'), page = document.getElementById('pg-viewer');
-  if (document.hidden || !page || page.hidden || !rows.length || !window.VW_LIVE) return setTimeout(tick, 2000);
-  window.vwQuotes([].map.call(rows, function(r) { return r.getAttribute('data-symbol'); })).then(function(q) {
-    var got = Object.keys(q), last = tick.last || {}, changed = got.filter(function(t) { return last[t] !== q[t]; }).length;
-    got.forEach(function(t) { window.VW_LIVE.setDay(t, q[t]); });
-    tick.last = q;
-    var el = document.getElementById('vw-feed'), sub = document.getElementById('vw-sub');
-    if (!el && sub) { el = document.createElement('div'); el.id = 'vw-feed'; el.className = 'sub'; sub.parentNode.appendChild(el); }
-    if (el) el.textContent = 'Feed v3 ' + new Date().toLocaleTimeString() + ' \u00b7 ' + got.length + '/' + rows.length + ' received \u00b7 ' + changed + ' changed';
-    setTimeout(tick, 8000);
-  });
 })();
 </script>
 </body></html>
