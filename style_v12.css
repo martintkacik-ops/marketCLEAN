@@ -1938,3 +1938,14 @@ main#pg-watch .tablewrap tbody tr:last-child td:first-child::after{content:"";po
 #hm-chart-x svg{width:16px;height:16px}
 .hm-chartwin .econ-modal-header{padding-bottom:5px}
 #hm-chart-title a{position:relative;top:-4px}
+
+/* recenter button (pop-up chart only) */
+#pg-chart .ck-rec{display:none}
+html.pop-embed #pg-chart .ck-rec{display:inline-block;margin-left:auto;margin-right:6px}
+html.pop-embed #pg-chart .ck-rec+.ck-pop{margin-left:0}
+/* watchlists: ATRx right-aligned like the other value columns */
+#pg-watch.wl4 .tablewrap th[data-key="atrx"],#pg-watch.wl4 .tablewrap td[data-k="atrx"]{text-align:right!important}
+#pg-watch.wl4 .tablewrap th[data-key="atrx"] .sort0{margin:0!important}
+/* watchlists: side scroll bar ends at the table edges + space above it */
+@media(min-width:701px){main#pg-watch:not([hidden]){margin:0 32px!important;padding-left:0!important;padding-right:0!important}}
+main#pg-watch footer{padding-bottom:12px!important}
