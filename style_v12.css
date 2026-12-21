@@ -1945,3 +1945,17 @@ main#pg-watch .tablewrap tbody tr:last-child td:first-child::after{content:"";po
 /* ===== v37: chart pop-up uses Chart tab colours: page = --bg, chart/table cards = --panel ===== */
 .hm-chartwin,.hm-chartwin .hm-chartbody,.hm-chartwin iframe,.hm-chartwin .econ-modal-header{background:var(--bg)}
 html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#pg-chart{background:var(--bg)}
+
+/* ===== v38: 52wH, ATR% and ATRx right-aligned (title and values) ===== */
+#pg-watch.wl4 .tablewrap :is(th[data-key="h52"],th[data-key="atr"],th[data-key="atrx"],td[data-k="h52"],td[data-k="atr"],td[data-k="atrx"]){text-align:right!important}
+/* key stats: wrapped values (Industry) keep to the right edge */
+#pg-chart .ck-r span:last-child{text-align:right}
+/* pop-up fits the visible screen on phones, so the top bar stays in view */
+#hm-chart-ov{bottom:auto;height:100vh;height:100dvh;box-sizing:border-box;padding:max(8px,env(safe-area-inset-top,0px)) 0 max(8px,env(safe-area-inset-bottom,0px))}
+.hm-chartwin{display:flex;flex-direction:column;box-sizing:border-box;max-height:100%}
+.hm-chartwin .econ-modal-header{flex:0 0 auto}
+.hm-chartwin .hm-chartbody{flex:0 1 auto;min-height:0;height:860px}
+/* recenter button above the TradingView logo */
+#pg-chart .ck-rc{position:absolute;left:10px;z-index:6;width:24px;height:24px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:var(--panel);color:var(--muted);cursor:pointer}
+#pg-chart .ck-rc::before{content:"";position:absolute;inset:-6px}
+#pg-chart .ck-rc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
