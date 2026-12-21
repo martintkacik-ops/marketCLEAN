@@ -1932,3 +1932,9 @@ main#pg-watch .tablewrap tbody tr:last-child td:first-child::after{content:"";po
   header .hsbox{display:flex;grid-area:srch;width:auto;min-width:0;max-width:190px;justify-self:end;align-self:center;margin:0 0 0 4px}
   header .brand{align-self:center}
 }
+
+/* pop-up chart header: slightly smaller close X, "open in new tab" raised */
+#hm-chart-x{width:30px;height:30px}
+#hm-chart-x svg{width:16px;height:16px}
+.hm-chartwin .econ-modal-header{padding-bottom:5px}
+#hm-chart-title a{position:relative;top:-4px}

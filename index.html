@@ -117,7 +117,10 @@ vwGo(${JSON.stringify(s)},${d?'true':'false'},${JSON.stringify(l||[])});
     html:function(s){return page(s,dark(),tick())},
     is:function(s){return alive()&&sym===s},
     set:function(s){if(alive()){sym=s;sync()}},
-    toggle:function(s){
+    /* every ticker / triangle click opens the in-page pop-up chart */
+    toggle:function(s){if(window.hmChartOpen)window.hmChartOpen(s);else openFor(s)},
+    /* separate browser window: only for the chart page's "Open in window" button */
+    win:function(s){
       if(alive()&&sym===s){try{win.close()}catch(e){}win=null;sym=null;stop();sync();return}
       openFor(s);
     }
@@ -2205,7 +2208,7 @@ function show(){if(!started){started=true;go(cur||tk.textContent.trim().toUpperC
 tk.addEventListener('input',function(){var u=tk.textContent.toUpperCase();if(tk.textContent!==u){tk.textContent=u;var r=document.createRange(),sl=window.getSelection();r.selectNodeContents(tk);r.collapse(false);sl.removeAllRanges();sl.addRange(r)}});
 tk.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();tk.blur()}});
 tk.addEventListener('blur',function(){var v=tk.textContent.trim().toUpperCase()||'AAPL';if(v!==cur)go(v)});
-$('ck-pop').onclick=function(){if(window.chartPop)window.chartPop.toggle(cur||'QQQ')};
+$('ck-pop').onclick=function(){if(window.chartPop)window.chartPop.win(cur||'QQQ')};
 
 var ABOUT={s:null,p:null};
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
