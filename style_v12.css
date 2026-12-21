@@ -1976,3 +1976,14 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
 }
 #pg-chart .ck-rc{width:26px;height:26px}
 #pg-chart .ck-rc svg{width:16px;height:16px;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== v41: chart pop-up - header search (same look as the main header search), more room under logo/title ===== */
+.hm-chartwin .hm-search{width:auto;flex:0 1 190px;min-width:0;height:23.1px;min-height:0;max-height:none;margin:0 8px 0 auto;padding:0 7px;gap:5px;border-radius:6px;font-weight:400}
+.hm-chartwin .hm-search .ic{width:12px;height:12px}
+.hm-chartwin .hm-search input{font-size:11.5px;height:100%;padding:0;line-height:1;text-transform:uppercase}
+.hm-chartwin .hm-search input::placeholder{text-transform:none}
+.hm-chartwin .hm-search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+.hm-chartwin .econ-modal-header{padding:3px 0 7px}
+@media(max-width:700px) and (orientation:portrait){
+  html.pop-embed #pg-chart .ck-top{row-gap:22px}
+}
