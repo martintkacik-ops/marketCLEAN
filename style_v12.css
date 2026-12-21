@@ -1908,3 +1908,27 @@ main#pg-watch .tablewrap th{border-bottom:0}
 #hm-chart-x:hover{color:#ffd27a}
 :root[data-theme="light"] #hm-chart-x{color:#a67c1a}
 :root[data-theme="light"] #hm-chart-x:hover{color:#7d5c0e}
+
+/* ===== v36: rounded bottom corners on every screen size; ATR% / ATRx titles centred on PC too; smaller + Add pill; phone header search ===== */
+main#pg-watch .tablewrap{border-bottom:1px solid var(--border)!important;border-bottom-left-radius:12px!important;border-bottom-right-radius:12px!important}
+main#pg-watch .tablewrap tbody tr:last-child td{border-bottom:0}
+main#pg-watch .tablewrap tbody tr:last-child td:last-child{border-bottom-right-radius:11px}
+main#pg-watch .tablewrap tbody tr:last-child td:first-child{border-bottom-left-radius:11px}
+main#pg-watch .tablewrap tbody tr:last-child td:first-child::after{content:"";position:absolute;left:-1px;bottom:-1px;width:12px;height:12px;background:radial-gradient(circle at 12px 0,transparent 10.6px,var(--border) 11px,var(--border) 12px,var(--bg) 12.5px);pointer-events:none;z-index:2}
+#pg-watch.wl4 .tablewrap th[data-key="atr"],#pg-watch.wl4 .tablewrap th[data-key="atrx"],#pg-watch.wl4 .tablewrap td[data-k="atr"],#pg-watch.wl4 .tablewrap td[data-k="atrx"]{text-align:center}
+#pg-watch.wl4 .tablewrap th[data-key="atr"] .sort0,#pg-watch.wl4 .tablewrap th[data-key="atrx"] .sort0{margin:0 -9px 0 -2px}
+
+/* + Add: smaller pill, text weight/size like the Add ticker(s) field text */
+:root main .wadd button#wadd-btn,:root main .wadd button#madd-btn,:root main .wadd button#vwadd-btn{height:20px;min-height:20px;max-height:20px;padding:0 11px;font-size:11.5px;font-weight:400;letter-spacing:0}
+
+/* PC: the sideways scroll bar sits right under the table (page area ends after the table) instead of at the bottom of the screen */
+@media(min-width:1025px) and (hover:hover) and (pointer:fine){
+  main#pg-watch:not([hidden]){flex:0 1 auto}
+}
+
+/* phone: top row (menu, page title) a bit taller and holds the search field; small gap before the ticker pairs row */
+@media(max-width:700px){
+  header{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"brand ttl srch srch" "tick tick tick stat";grid-template-rows:34px auto;row-gap:6px;align-items:center}
+  header .hsbox{display:flex;grid-area:srch;width:auto;min-width:0;max-width:190px;justify-self:end;align-self:center;margin:0 0 0 4px}
+  header .brand{align-self:center}
+}
