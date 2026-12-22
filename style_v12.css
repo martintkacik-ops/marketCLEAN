@@ -2054,3 +2054,21 @@ header .hbtns{display:none}
 
 /* v49: version sits beside the side menu logo */
 #side .bld{margin:0;align-self:center}
+
+/* ===== v50: lighter extended-hours price with moon / sunrise; Chart tab header matches the pop-up ===== */
+.bld{font-size:8px}
+#pg-chart .ck-twin{align-items:center}
+#pg-chart .ck-ah b{font-weight:400}
+#pg-chart .ck-ah .ck-pc>span{font-weight:300}
+#pg-chart .ck-ah :is(.ah-p,.ah-d)::before{content:"";display:inline-block;width:12px;height:12px;margin-right:3px;vertical-align:-2px;background:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke=%22%235b9dff%22><path d=%22M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z%22/></svg>") center/contain no-repeat}
+#pg-chart .ck-ah.pre :is(.ah-p,.ah-d)::before{background-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke=%22%23f6b43c%22><path d=%22M7 18a5 5 0 0 1 10 0M2 18h2M20 18h2M12 4v5M9 7l3-3 3 3M5 11l1.5 1.5M19 11l-1.5 1.5M3 22h18%22/></svg>")}
+@media(max-width:700px) and (orientation:portrait){
+  html:not(.pop-embed) main#pg-chart{padding:14px 10px!important}
+  html #pg-chart .ck-top{row-gap:22px;margin-bottom:12px}
+  html #pg-chart .ck-px b{font-size:25px}
+  html #pg-chart .ck-pc small{font-size:13px}
+  html #pg-chart .ck-pc>span{font-size:14.5px}
+  html body #pg-chart .ck-ah b{font-size:19px}
+  html body #pg-chart .ck-ah .ck-pc small{font-size:12px}
+  html body #pg-chart .ck-ah .ck-pc>span{font-size:12px}
+}

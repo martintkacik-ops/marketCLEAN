@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><script>if(/[?&]pop=/.test(location.search)){document.documentElement.className+=' pop-embed pop-wait';try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mp-theme')||'dark')}catch(e){}}</script>
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}</style>
-<script>var BUILD=49;
+<script>var BUILD=50;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -8,7 +8,7 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=49"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=50"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2091,7 +2091,7 @@ function fill(d){
  var ahp=d.postMarketPrice!=null?+d.postMarketPrice:(d.ahPrice!=null?+d.ahPrice:null),ahx=$('ck-ahpx'),ahs=$('ck-ahsub'),ahc=$('ck-ahchg');
  var fk=false;if(!(ahp!=null&&isFinite(ahp))&&window.FAKE_AH){ahp=l.close*0.9947;fk=true}
  if(ahp!=null&&isFinite(ahp)){var ac=ahp-l.close,ap=ac/l.close*100,tm=d.postMarketTime!=null?+d.postMarketTime:null,lab='Aftermarket',ph='After Hr',tail='';
-  if(tm){if(tm>1e11)tm=tm/1000;tail=' \u00b7 '+new Date(tm*1000).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})+' ET';try{var pp=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date(tm*1000)),hh=0,mm=0;pp.forEach(function(q){if(q.type==='hour')hh=+q.value;if(q.type==='minute')mm=+q.value});if(hh*60+mm<570)ph='Pre Market'}catch(e){}}
+  if(tm){if(tm>1e11)tm=tm/1000;tail=' \u00b7 '+new Date(tm*1000).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})+' ET';try{var pp=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date(tm*1000)),hh=0,mm=0;pp.forEach(function(q){if(q.type==='hour')hh=+q.value;if(q.type==='minute')mm=+q.value});if(hh*60+mm<570)ph='Pre-Mkt'}catch(e){}}
   if(fk)tail=' \u00b7 7:58 PM ET';ahx.textContent=ahp.toFixed(2);ahs.innerHTML='<span class="ah-d">Aftermarket</span><span class="ah-p">'+ph+'</span><span class="ph-x">'+tail+'</span>';ahc.textContent=(ac>0?'+':'')+ac.toFixed(2)+' ('+Math.abs(ap).toFixed(2)+'%)';ahc.className=cls(ac)}
  else{ahx.textContent='\u2014';ahs.innerHTML='<span class="ah-d">Aftermarket</span><span class="ah-p">After Hr</span>';ahc.textContent='';ahc.className=''}
  $('ck-nm').textContent=nameFor(cur,d.name);
@@ -2238,10 +2238,11 @@ function go(s){s=(s||tk.textContent).trim().toUpperCase().replace(/^\$/,'')||'QQ
 var LD=null,LS='',lastTick=0,QP='https://marketvibe-quotes.claudevibin.workers.dev/';
 var DF=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
 function today(){return DF.format(new Date())}
+window.regularNow=function(){return regularNow()};
 function paintAH(p,pc,ph){
  var ac=p*pc/(100+pc);
  $('ck-ahpx').textContent=p.toFixed(2);
- $('ck-ahsub').innerHTML='<span class="ah-d">Aftermarket</span><span class="ah-p">'+(ph==='pre'?'Pre Market':'After Hr')+'</span><span class="ph-x"> \u00b7 live</span>';
+ $('ck-ahsub').innerHTML='<span class="ah-d">Aftermarket</span><span class="ah-p">'+(ph==='pre'?'Pre-Mkt':'After Hr')+'</span><span class="ph-x"> \u00b7 live</span>';
  var e=$('ck-ahchg');e.textContent=(ac>0?'+':'')+ac.toFixed(2)+' ('+Math.abs(pc).toFixed(2)+'%)';e.className=cls(pc)}
 function liveBar(p){
  var b=LD.bars,l=b[b.length-1],t=today();
@@ -2545,5 +2546,19 @@ s.addEventListener('transitionend',u)})();
 (function(){function tag(){var e=document.createElement('span');e.className='bld';e.textContent='v'+BUILD;return e}
  var s=document.getElementById('side');var l=document.getElementById('sideLogo');if(s&&l)l.after(tag());
  var m=document.querySelector('#hm-chart-ov .hm-menu');if(m)m.after(tag())})();
+</script>
+<script>
+/* extended-hours block: hidden when there is no price or during the regular session; moon / sunrise */
+(function(){var px=document.getElementById('ck-ahpx'),sub=document.getElementById('ck-ahsub');if(!px||!sub)return;
+ var box=px.closest('.ck-ah'),vr=box.parentNode.querySelector('.ck-vr');
+ function upd(){var hide=!/\d/.test(px.textContent)||!!(window.regularNow&&window.regularNow());
+  box.style.display=hide?'none':'';if(vr)vr.style.display=hide?'none':'';box.classList.toggle('pre',/Pre/.test(sub.textContent))}
+ var mo=new MutationObserver(upd);[px,sub].forEach(function(e){mo.observe(e,{childList:true,characterData:true,subtree:true})});
+ upd();setInterval(upd,15000)})();
+/* Enter in any "Search ticker" box opens the ticker in the chart pop-up */
+window.addEventListener('keydown',function(e){var t=e.target;if(e.key!=='Enter'||!t||!/^(gsearch|hgsearch|hsearch|search|wsearch)$/.test(t.id)||!window.hmChartOpen)return;
+ var q=t.value.trim().toUpperCase().replace(/^\$/,'');if(!/^[A-Z0-9.\-^=]{1,10}$/.test(q))return;
+ e.preventDefault();e.stopImmediatePropagation();t.value='';t.dispatchEvent(new Event('input',{bubbles:true}));t.blur();
+ var s=document.getElementById('side');if(s)s.classList.remove('open');window.hmChartOpen(q)},true);
 </script>
 </body></html>
