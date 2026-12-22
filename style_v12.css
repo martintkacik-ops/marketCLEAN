@@ -242,7 +242,7 @@ tbody tr:hover{background:rgba(255,255,255,.03)}
 .subitem.on{color:var(--blue)}
 #collapse .lb{transform:none}
 /* scrollbars, focus, selection */
-*{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.12) transparent}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--side-active) transparent}}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:4px}::-webkit-scrollbar-track{background:transparent}
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
 ::selection{background:var(--blue);color:#000}
@@ -1750,3 +1750,325 @@ table.vw-holdtbl.ck-abtbl td:nth-child(1){width:98px;color:var(--muted);font-siz
 table.vw-holdtbl.ck-abtbl td:nth-child(2){color:var(--text);font-size:13px;font-weight:500}
 table.vw-holdtbl.ck-abtbl tr:first-child td:nth-child(2){font-size:14px;font-weight:600}
 table.vw-holdtbl.ck-abtbl tr:last-child td:nth-child(2){font-weight:400;font-size:12.5px;line-height:1.6;color:color-mix(in srgb,var(--text) 82%,var(--muted))}
+
+
+/* ===== v22: Chart + Trade Plan lock like the other pages (no page wiggle), pill/search tweaks, Home chart pop-up ===== */
+html:has(:is(#pg-chart,#pg-trade):not([hidden])),
+body:has(:is(#pg-chart,#pg-trade):not([hidden])){height:100%;overflow:hidden}
+.app:has(:is(#pg-chart,#pg-trade):not([hidden])){height:100dvh;min-height:0}
+.content:has(:is(#pg-chart,#pg-trade):not([hidden])){display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
+@media(min-width:701px){.content:has(:is(#pg-chart,#pg-trade):not([hidden])){height:calc(100dvh - 12px);min-height:0}}
+.content:has(:is(#pg-chart,#pg-trade):not([hidden])) header{flex:0 0 auto}
+main#pg-chart:not([hidden]),main#pg-trade:not([hidden]){flex:1 1 auto;min-height:0;width:100%;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* sidebar pills: right edge 2px inside the search field edge */
+.side:not(.collapsed) .item{margin-right:2px}
+@media(max-width:700px){.side .item{margin-right:2px}}
+/* header search 22px shorter (168 -> 146) so the ticker pairs are not pushed behind LIVE */
+header .hsbox{width:146px}
+/* Home chart pop-up (same window style as About / Top 10 holdings) */
+.hm-chartwin{width:min(560px,92vw)}
+.hm-chartwin .hm-chartbody{padding:0;height:340px;max-height:70vh;overflow:hidden}
+.hm-chartwin .hm-chartbody iframe{display:block;width:100%;height:100%;border:0}
+
+/* ===== v23: pill really matches the search field; watchlist star = outline icon like the side menu ===== */
+aside.side nav{margin-right:0}
+.side:not(.collapsed) .item{width:calc(100% - 2px);margin-right:0;box-sizing:border-box}
+@media(max-width:700px){.side .item{width:calc(100% - 2px);margin-right:0;box-sizing:border-box}}
+#pg-chart .ck-star .ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#pg-chart .ck-star.has .ic{fill:none}
+#pg-chart .ck-tabs .ck-star{color:var(--muted);border-color:var(--border)}
+#pg-chart .ck-tabs .ck-star.has{color:var(--amber)}
+
+/* ===== v24: star pill border never changes (same as sector/industry chips); search fields get the same blue glow as Add ticker ===== */
+#pg-chart .ck-tabs .ck-star,#pg-chart .ck-tabs .ck-star.has,#pg-chart .ck-tabs .ck-star[aria-expanded="true"]{border:1px solid var(--border);background:var(--panel);height:22px;box-sizing:border-box;border-radius:6px}
+:root .side:not(.collapsed) .sbox:focus-within,:root header .hsbox:focus-within{border-color:var(--blue)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)!important}
+
+/* ===== v25: pills 6px narrower than the sidebar content edge so nothing peeks past the header row ===== */
+.side:not(.collapsed) .item{width:calc(100% - 6px)}
+@media(max-width:700px){.side .item{width:calc(100% - 6px)}}
+
+/* ===== v26: side-menu fade/chevron stops at the separator line; Home chart pop-up = real Chart page in a big layer ===== */
+.sarr.up{top:var(--pinb,0px)}
+.hm-chartwin{width:min(1040px,96vw)}
+.hm-chartwin .hm-chartbody{height:min(82vh,860px);max-height:none;overflow:hidden}
+html.pop-embed aside.side,html.pop-embed header,html.pop-embed .scrim{display:none!important}
+html.pop-embed .app{display:block}
+html.pop-embed .content{margin:0!important;border:0!important;border-radius:0!important}
+html.pop-embed main#pg-chart{padding:14px 18px!important}
+
+/* ===== v27: no Home-page flash inside the chart pop-up; pop-up 25% narrower ===== */
+html.pop-wait body{visibility:hidden}
+html.pop-embed #pg-home{display:none!important}
+.hm-chartwin{width:min(780px,96vw)}
+.hm-chartwin iframe{background:var(--panel)}
+
+/* ===== v28: pop-up chart never flashes white (iframe + frame behind it use the table background); scroll thumb starts under the pinned header ===== */
+.hm-chartwin,.hm-chartwin .hm-chartbody,.hm-chartwin iframe{background:var(--panel)}
+.hm-chartwin iframe{color-scheme:dark}
+:root[data-theme="light"] .hm-chartwin iframe{color-scheme:light}
+html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#pg-chart{background:var(--panel)}
+
+/* ===== v29: heat map tiles no longer flash on tap (same as the 4 charts); pop-up chart touch scroll thumb; search + period fields removed; smaller, dimmer MultiChart ===== */
+#hmap .tile,#hmap .tile *{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.tile[data-t]:hover,.tile[data-t]:active{filter:none}
+@media(hover:hover) and (pointer:fine){.tile[data-t]:hover{filter:brightness(1.07)}}
+#hsearch,#wsearch,#wperiod{display:none!important}
+main#pg-home .topline .controls,main#pg-watch .topline .controls{display:none!important}
+#pg-viewer #vw-multi.vw-btn{height:22px;padding:0 9px;font-size:11px;font-weight:500;border-radius:6px;color:color-mix(in srgb,var(--vw-gold) 68%,var(--muted));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--vw-gold) 45%,transparent)}
+#pg-viewer #vw-multi.vw-btn:hover{background:rgba(176,143,58,.08)}
+
+/* ===== v30: scroll bars = sidebar look (thin, same dim colour). Pop-up thumb lines up with the native bar. Watchlist Add-ticker sits just left of the Columns/Export icons, title restored ===== */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb,::-webkit-scrollbar-thumb:hover,::-webkit-scrollbar-thumb:active{background:var(--side-active);border-radius:999px}
+.pop-sbar{position:fixed;right:2px;width:4px;border-radius:999px;background:var(--side-active);opacity:0;transition:opacity .6s ease;z-index:2147483000;touch-action:none;display:none}
+.pop-sbar::before{content:"";position:absolute;top:0;bottom:0;left:-18px;right:-4px}
+.pop-sbar.show{opacity:1;transition:opacity .12s ease;width:5px}
+.pop-sbar.native{right:0;width:6px;background:transparent;opacity:1}
+.pop-sbar.native.show{width:6px}
+@media(min-width:701px){main#pg-watch .tablewrap>.tablehead .wadd{position:absolute;top:50%;bottom:auto;left:auto;transform:translateY(-50%);order:0;flex:0 0 auto;margin:0}}
+
+/* ===== v31: chart container behind TradingView uses the table background inside the pop-up ===== */
+html.pop-embed #pg-chart .ck-chart,html.pop-embed #pg-chart .ck-chart>div{background:var(--panel)}
+
+/* ===== v32: scroll bars - webkit pseudo-elements only (Chrome derives a brighter hover colour from scrollbar-color), same dim thumb on hover/drag ===== */
+::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb:window-inactive{background:var(--side-active)}
+
+/* chart header spans (all sizes): label pieces */
+.ah-p{display:none}
+
+/* ===== v32: PHONE, PORTRAIT ONLY (<=700px wide). Tablets (>700px) and desktop are untouched. ===== */
+@media(max-width:700px) and (orientation:portrait){
+  /* header: no logo, page icon + title sit right after the menu button (all pages); home page has no in-page logo either */
+  header{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand ttl ttl" "tick tick stat"}
+  header .brand .lw,header .brand .pico{display:none}
+  header .brand{margin:0}
+  header .pgttl{justify-self:start}
+  main#pg-home .topline{display:none}
+  /* Chart page */
+  #pg-chart .ck-px{display:grid;grid-template-columns:auto auto;column-gap:7px;row-gap:3px;align-items:baseline;justify-items:start}
+  #pg-chart .ck-pc{display:contents}
+  #pg-chart .ck-px b{grid-column:1;grid-row:1}
+  #pg-chart .ck-pc small{grid-column:2;grid-row:1}
+  #pg-chart .ck-pc span{grid-column:1/-1;grid-row:2}
+  .ph-x,.ah-d{display:none}
+  .ah-p{display:inline}
+  #pg-chart .ck-chips{display:none}
+  /* Market Pulse (viewer): no MultiChart, title left like every other page */
+  #vw-multi{display:none}
+  main#pg-viewer .topline{align-items:flex-start;justify-content:flex-start}
+  main#pg-viewer .topline>div:first-child{align-self:flex-start;text-align:left}
+  /* tables: no Columns/Export icons; Add ticker + edit sit in the title row, right aligned */
+  .tablehead .wtools{display:none}
+  main#pg-watch .tablewrap>.tablehead.wl2,main#pg-market .tablewrap>.tablehead.wl2,main#pg-viewer .tablehead.wl2,.tablehead.wl2{padding-bottom:9px;height:auto;min-height:0;flex-wrap:nowrap;align-items:center}
+  .tablehead .wadd,#pg-watch .tablehead .wadd,#pg-market .tablehead .wadd,#pg-viewer .tablehead .wadd,main#pg-watch .tablewrap>.tablehead .wadd{position:static;top:auto;bottom:auto;left:auto;right:auto!important;transform:none;order:0;flex:0 0 auto;margin:0 0 0 auto;justify-content:flex-end}
+  .tablehead .wadd input{width:112px;min-width:0}
+}
+
+/* ===== v33: Watchlist header line = single line like Indices; phone Watchlist/RS page background = page black; label spans keep label size; pop-up price block left in portrait ===== */
+main#pg-watch .tablewrap th{border-bottom:0}
+#pg-chart .ck-pc small span{font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0}
+@media(max-width:700px){.content:has(:is(#pg-watch,#pg-rs):not([hidden])){background:var(--bg)}}
+@media(orientation:portrait){
+  html.pop-embed #pg-chart .ck-rt{flex:0 0 100%;margin-left:0;align-items:flex-start}
+  html.pop-embed #pg-chart .ck-twin{justify-content:flex-start}
+}
+
+
+/* ===== v34 (style_v14): Watchlists on tablet + phone - rounded bottom corners; 52wH / ATR% / ATRx headers centered ===== */
+@media(max-width:1024px),(hover:none),(pointer:coarse){
+  /* 1. the card gets a bottom edge and rounded bottom corners (same 12px as the top corners) */
+  main#pg-watch .tablewrap{border-bottom:1px solid var(--border)!important;border-bottom-left-radius:12px!important;border-bottom-right-radius:12px!important}
+  /* the last row's own thin line would double up with the card's bottom edge */
+  main#pg-watch .tablewrap tbody tr:last-child td{border-bottom:0}
+  /* right corner: nothing slides under it, so a plain rounded last cell is enough */
+  main#pg-watch .tablewrap tbody tr:last-child td:last-child{border-bottom-right-radius:11px}
+  /* left corner: the Ticker column is sticky, so (like the top-left corner) a small corner piece is painted over it */
+  main#pg-watch .tablewrap tbody tr:last-child td:first-child{border-bottom-left-radius:11px}
+  main#pg-watch .tablewrap tbody tr:last-child td:first-child::after{content:"";position:absolute;left:-1px;bottom:-1px;width:12px;height:12px;background:radial-gradient(circle at 12px 0,transparent 10.6px,var(--border) 11px,var(--border) 12px,var(--bg) 12.5px);pointer-events:none;z-index:2}
+
+  /* 2. 52wH, ATR% and ATRx: title centered in its cell (the sort arrow no longer takes up room beside the text) and the values centered under it */
+  #pg-watch.wl4 .tablewrap th[data-key="h52"],#pg-watch.wl4 .tablewrap th[data-key="atr"],#pg-watch.wl4 .tablewrap th[data-key="atrx"],
+  #pg-watch.wl4 .tablewrap td[data-k="h52"],#pg-watch.wl4 .tablewrap td[data-k="atr"],#pg-watch.wl4 .tablewrap td[data-k="atrx"]{text-align:center}
+  #pg-watch.wl4 .tablewrap th[data-key="h52"] .sort0,#pg-watch.wl4 .tablewrap th[data-key="atr"] .sort0,#pg-watch.wl4 .tablewrap th[data-key="atrx"] .sort0{margin:0 -9px 0 -2px}
+}
+
+
+/* ===== v35: Add ticker field + "+ Add" button (all Watchlist / Market Pulse table headers) copy the header Search pill: 23.1px tall, 11.5px text, 6px corners, thin dark outline, same colours ===== */
+:root main .wadd{height:auto;align-items:center}
+:root main .wadd input{height:23.1px;min-height:23.1px;max-height:23.1px;box-sizing:border-box;padding:0 7px;font-family:inherit;font-size:11.5px;line-height:1;border:1px solid var(--side-line,#222);border-radius:6px;background:var(--bg);color:var(--text)}
+:root main .wadd input::placeholder{color:#6f6f6f;opacity:1;font-size:11.5px}
+:root main .wadd input:hover{border-color:#2d2d2d}
+:root main .wadd input:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent);outline:none}
+@media(min-width:701px){:root main .wadd input{width:146px}}
+:root main .wadd button#wadd-btn,:root main .wadd button#madd-btn,:root main .wadd button#vwadd-btn{height:23.1px;min-height:23.1px;max-height:23.1px;box-sizing:border-box;padding:0 12px;font-family:inherit;font-size:11.5px;line-height:1;border-radius:6px;box-shadow:inset 0 0 0 1px var(--vw-gold)}
+
+/* ===== v35: chart pop-up - X close is yellow and bold (drawn thick), no title text ===== */
+#hm-chart-x{display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;font-size:0;color:var(--accent,#e0a82e);opacity:1}
+#hm-chart-x:hover{color:#ffd27a}
+:root[data-theme="light"] #hm-chart-x{color:#a67c1a}
+:root[data-theme="light"] #hm-chart-x:hover{color:#7d5c0e}
+
+/* ===== v36: rounded bottom corners on every screen size; ATR% / ATRx titles centred on PC too; smaller + Add pill; phone header search ===== */
+main#pg-watch .tablewrap{border-bottom:1px solid var(--border)!important;border-bottom-left-radius:12px!important;border-bottom-right-radius:12px!important}
+main#pg-watch .tablewrap tbody tr:last-child td{border-bottom:0}
+main#pg-watch .tablewrap tbody tr:last-child td:last-child{border-bottom-right-radius:11px}
+main#pg-watch .tablewrap tbody tr:last-child td:first-child{border-bottom-left-radius:11px}
+main#pg-watch .tablewrap tbody tr:last-child td:first-child::after{content:"";position:absolute;left:-1px;bottom:-1px;width:12px;height:12px;background:radial-gradient(circle at 12px 0,transparent 10.6px,var(--border) 11px,var(--border) 12px,var(--bg) 12.5px);pointer-events:none;z-index:2}
+#pg-watch.wl4 .tablewrap th[data-key="atr"],#pg-watch.wl4 .tablewrap th[data-key="atrx"],#pg-watch.wl4 .tablewrap td[data-k="atr"],#pg-watch.wl4 .tablewrap td[data-k="atrx"]{text-align:center}
+#pg-watch.wl4 .tablewrap th[data-key="atr"] .sort0,#pg-watch.wl4 .tablewrap th[data-key="atrx"] .sort0{margin:0 -9px 0 -2px}
+
+/* + Add: smaller pill, text weight/size like the Add ticker(s) field text */
+:root main .wadd button#wadd-btn,:root main .wadd button#madd-btn,:root main .wadd button#vwadd-btn{height:20px;min-height:20px;max-height:20px;padding:0 11px;font-size:11.5px;font-weight:400;letter-spacing:0}
+
+/* PC: the sideways scroll bar sits right under the table (page area ends after the table) instead of at the bottom of the screen */
+@media(min-width:1025px) and (hover:hover) and (pointer:fine){
+  main#pg-watch:not([hidden]){flex:0 1 auto}
+}
+
+/* phone: top row (menu, page title) a bit taller and holds the search field; small gap before the ticker pairs row */
+@media(max-width:700px){
+  header{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"brand ttl srch srch" "tick tick tick stat";grid-template-rows:34px auto;row-gap:6px;align-items:center}
+  header .hsbox{display:flex;grid-area:srch;width:auto;min-width:0;max-width:190px;justify-self:end;align-self:center;margin:0 0 0 4px}
+  header .brand{align-self:center}
+}
+
+/* pop-up chart header: slightly smaller close X, "open in new tab" raised */
+#hm-chart-x{width:30px;height:30px}
+#hm-chart-x svg{width:16px;height:16px}
+.hm-chartwin .econ-modal-header{padding-bottom:5px}
+#hm-chart-title a{position:relative;top:-4px}
+
+/* ===== v37: ATRx values share one right edge (decimals line up) in every watchlist ===== */
+#pg-watch .atrx-v{display:inline-block;min-width:5.5ch;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ===== v37: chart pop-up uses Chart tab colours: page = --bg, chart/table cards = --panel ===== */
+.hm-chartwin,.hm-chartwin .hm-chartbody,.hm-chartwin iframe,.hm-chartwin .econ-modal-header{background:var(--bg)}
+html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#pg-chart{background:var(--bg)}
+
+/* ===== v38: 52wH, ATR% and ATRx right-aligned (title and values) ===== */
+#pg-watch.wl4 .tablewrap :is(th[data-key="h52"],th[data-key="atr"],th[data-key="atrx"],td[data-k="h52"],td[data-k="atr"],td[data-k="atrx"]){text-align:right!important}
+/* key stats: wrapped values (Industry) keep to the right edge */
+#pg-chart .ck-r span:last-child{text-align:right}
+/* pop-up fits the visible screen on phones, so the top bar stays in view */
+#hm-chart-ov{bottom:auto;height:100vh;height:100dvh;box-sizing:border-box;padding:max(8px,env(safe-area-inset-top,0px)) 0 max(8px,env(safe-area-inset-bottom,0px))}
+.hm-chartwin{display:flex;flex-direction:column;box-sizing:border-box;max-height:100%}
+.hm-chartwin .econ-modal-header{flex:0 0 auto}
+.hm-chartwin .hm-chartbody{flex:0 1 auto;min-height:0;height:860px}
+/* recenter button above the TradingView logo */
+#pg-chart .ck-rc{position:absolute;left:10px;z-index:6;width:24px;height:24px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:var(--panel);color:var(--muted);cursor:pointer}
+#pg-chart .ck-rc::before{content:"";position:absolute;inset:-6px}
+#pg-chart .ck-rc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+
+/* ===== v39: 52wH / ATR% / ATRx each fit their own values with equal padding; 52wH title centred ===== */
+#pg-watch.wl4 .tablewrap :is(th[data-key="h52"],th[data-key="atr"],th[data-key="atrx"],td[data-k="h52"],td[data-k="atr"],td[data-k="atrx"]){width:1px;white-space:nowrap;padding-left:12px!important;padding-right:12px!important}
+#pg-watch.wl4 .tablewrap th[data-key="h52"]{text-align:center!important}
+#pg-watch.wl4 .tablewrap th[data-key="atr"]{width:67px!important}
+#pg-watch.wl4 .tablewrap th[data-key="atrx"]{width:70px!important}
+#pg-watch.wl4 .tablewrap th[data-key="h52"]{width:82px!important}
+
+/* ===== v40: phone portrait - Chart tab page = pop-up background; price block under the logo; Add/edit block at the right edge ===== */
+@media(max-width:700px) and (orientation:portrait){
+  .app:has(#pg-chart:not([hidden])),.content:has(#pg-chart:not([hidden])),main#pg-chart{background:var(--bg)}
+  #pg-chart .ck-rt{flex:0 0 100%;margin-left:0;align-items:flex-start}
+  #pg-chart .ck-twin{justify-content:flex-start}
+  main#pg-watch .tablewrap>.tablehead .wadd{margin-right:-9px}
+}
+#pg-chart .ck-rc{width:26px;height:26px}
+#pg-chart .ck-rc svg{width:16px;height:16px;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== v41: chart pop-up - header search (same look as the main header search), more room under logo/title ===== */
+.hm-chartwin .hm-search{width:auto;flex:0 1 190px;min-width:0;height:23.1px;min-height:0;max-height:none;margin:0 8px 0 auto;padding:0 7px;gap:5px;border-radius:6px;font-weight:400}
+.hm-chartwin .hm-search .ic{width:12px;height:12px}
+.hm-chartwin .hm-search input{font-size:11.5px;height:100%;padding:0;line-height:1;text-transform:uppercase}
+.hm-chartwin .hm-search input::placeholder{text-transform:none}
+.hm-chartwin .hm-search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+.hm-chartwin .econ-modal-header{padding:3px 0 7px}
+@media(max-width:700px) and (orientation:portrait){
+  html.pop-embed #pg-chart .ck-top{row-gap:22px}
+}
+
+/* ===== v42: chart pop-up - menu button, wider frame and bigger price block on phones ===== */
+.hm-chartwin .hm-menu{display:none;background:none;border:0;padding:0;width:30px;height:30px;font-size:20px;line-height:1;color:var(--text);cursor:pointer}
+@media(max-width:700px){.hm-chartwin .hm-menu{display:block}
+  body.hm-menu-open aside.side{z-index:100002}
+  body.hm-menu-open .side.open+.scrim{z-index:100001}
+}
+@media(max-width:700px) and (orientation:portrait){
+  #hm-chart-ov .hm-chartwin{width:calc(100vw - 8px);max-width:none;padding-left:6px;padding-right:6px}
+  html.pop-embed main#pg-chart{padding:14px 10px!important}
+  html.pop-embed #pg-chart .ck-px b{font-size:25px}
+  html.pop-embed #pg-chart .ck-pc small{font-size:13px}
+  html.pop-embed #pg-chart .ck-pc>span{font-size:14.5px}
+}
+
+/* ===== v43: pop-up header centered, even spacing, shorter chart (phone portrait) ===== */
+@media(max-width:700px) and (orientation:portrait){
+  #hm-chart-ov .hm-chartwin{padding-top:0}
+  #hm-chart-ov .hm-chartwin .econ-modal-header{display:flex;align-items:center;justify-content:space-between;min-height:0;height:48px;margin:0;padding:0 4px}
+  #hm-chart-ov .hm-menu,#hm-chart-ov .econ-modal-close{position:static;display:flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;min-width:0;min-height:0;margin:0;padding:0;transform:none}
+  #hm-chart-ov .hm-menu svg,#hm-chart-ov .econ-modal-close svg{display:block;margin:0}
+  #hm-chart-ov .hm-search{flex:0 1 158px;width:158px;height:28px;margin:0 auto}
+  html.pop-embed #pg-chart .ck-top{margin-bottom:12px}
+  html.pop-embed #pg-chart .ck-chart{height:373px!important}
+}
+
+/* ===== v44: search next to X, chart +20px, side menu above the top bar ===== */
+@media(max-width:700px){
+  aside.side{transition:transform .18s,z-index 0s linear .18s}
+  aside.side.open{z-index:100002;transition:transform .18s}
+  .side.open+.scrim{z-index:100001}
+}
+@media(max-width:700px) and (orientation:portrait){
+  #hm-chart-ov .hm-search{margin:0 8px 0 auto}
+  html.pop-embed #pg-chart .ck-chart{height:393px!important}
+}
+input[placeholder^="Search ticker"]{text-decoration:none}
+
+/* ===== v45: phone portrait - "+" add buttons; theme and reload after the header search ===== */
+header .hbtns{display:none}
+@media(max-width:700px) and (orientation:portrait){
+  #vwadd-btn,#madd-btn,#wadd-btn{font-size:0!important;min-width:30px;padding-left:0!important;padding-right:0!important}
+  #vwadd-btn::after,#madd-btn::after,#wadd-btn::after{content:"+";font-size:18px;line-height:1}
+  header .hsbox{margin-right:62px}
+  header .hsbox{max-width:150px}
+  header .pgttl{white-space:nowrap}
+  header .hbtns{display:flex;grid-column:3/5;grid-row:1;justify-self:end;align-self:center;gap:6px}
+  header .hbtns button{width:26px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:none;color:var(--text);font-size:15px;line-height:1;cursor:pointer}
+}
+
+/* ===== v46: Chart tab chart 45px shorter (phone portrait) ===== */
+@media(max-width:700px) and (orientation:portrait){
+  html:not(.pop-embed) #pg-chart .ck-chart{height:515px!important}
+}
+
+/* ===== v47: Chart tab - no page scroll thumb showing by the side menu (phones) ===== */
+@media(max-width:700px){
+  html:not(.pop-embed) main#pg-chart{scrollbar-width:none}
+  html:not(.pop-embed) main#pg-chart::-webkit-scrollbar{display:none}
+}
+
+/* ===== v48: version number ===== */
+.bld{font-size:10px;color:var(--muted);margin:0 6px;flex:0 0 auto}
+#side .bld{margin:8px 12px}
+
+/* v49: version sits beside the side menu logo */
+#side .bld{margin:0;align-self:center}
+
+/* ===== v50: lighter extended-hours price with moon / sunrise; Chart tab header matches the pop-up ===== */
+.bld{font-size:8px}
+#pg-chart .ck-twin{align-items:center}
+#pg-chart .ck-ah b{font-weight:400}
+#pg-chart .ck-ah .ck-pc>span{font-weight:300}
+#pg-chart .ck-ah :is(.ah-p,.ah-d)::before{content:"";display:inline-block;width:12px;height:12px;margin-right:3px;vertical-align:-2px;background:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke=%22%235b9dff%22><path d=%22M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z%22/></svg>") center/contain no-repeat}
+#pg-chart .ck-ah.pre :is(.ah-p,.ah-d)::before{background-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke=%22%23f6b43c%22><path d=%22M7 18a5 5 0 0 1 10 0M2 18h2M20 18h2M12 4v5M9 7l3-3 3 3M5 11l1.5 1.5M19 11l-1.5 1.5M3 22h18%22/></svg>")}
+@media(max-width:700px) and (orientation:portrait){
+  html:not(.pop-embed) main#pg-chart{padding:14px 10px!important}
+  html #pg-chart .ck-top{row-gap:22px;margin-bottom:12px}
+  html #pg-chart .ck-px b{font-size:25px}
+  html #pg-chart .ck-pc small{font-size:13px}
+  html #pg-chart .ck-pc>span{font-size:14.5px}
+  html body #pg-chart .ck-ah b{font-size:19px}
+  html body #pg-chart .ck-ah .ck-pc small{font-size:12px}
+  html body #pg-chart .ck-ah .ck-pc>span{font-size:12px}
+}
