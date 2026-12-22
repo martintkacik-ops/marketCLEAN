@@ -2012,3 +2012,14 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
   html.pop-embed #pg-chart .ck-top{margin-bottom:12px}
   html.pop-embed #pg-chart .ck-chart{height:373px!important}
 }
+
+/* ===== v44: search next to X, chart +20px, side menu above the top bar ===== */
+@media(max-width:700px){
+  aside.side.open{z-index:60;height:100vh;height:100dvh}
+  .side.open+.scrim{z-index:55}
+}
+@media(max-width:700px) and (orientation:portrait){
+  #hm-chart-ov .hm-search{margin:0 8px 0 auto}
+  html.pop-embed #pg-chart .ck-chart{height:393px!important}
+}
+input[placeholder^="Search ticker"]{text-decoration:none}
