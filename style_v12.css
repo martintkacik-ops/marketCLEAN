@@ -2015,8 +2015,9 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
 
 /* ===== v44: search next to X, chart +20px, side menu above the top bar ===== */
 @media(max-width:700px){
-  aside.side.open{z-index:60;height:100vh;height:100dvh}
-  .side.open+.scrim{z-index:55}
+  aside.side{transition:transform .18s,z-index 0s linear .18s}
+  aside.side.open{z-index:70;transition:transform .18s}
+  .side.open+.scrim{z-index:65}
 }
 @media(max-width:700px) and (orientation:portrait){
   #hm-chart-ov .hm-search{margin:0 8px 0 auto}
@@ -2034,4 +2035,9 @@ header .hbtns{display:none}
   header .pgttl{white-space:nowrap}
   header .hbtns{display:flex;grid-column:3/5;grid-row:1;justify-self:end;align-self:center;gap:6px}
   header .hbtns button{width:26px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:none;color:var(--text);font-size:15px;line-height:1;cursor:pointer}
+}
+
+/* ===== v46: Chart tab chart 45px shorter (phone portrait) ===== */
+@media(max-width:700px) and (orientation:portrait){
+  html:not(.pop-embed) #pg-chart .ck-chart{height:515px!important}
 }
