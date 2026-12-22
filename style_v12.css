@@ -2016,8 +2016,8 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
 /* ===== v44: search next to X, chart +20px, side menu above the top bar ===== */
 @media(max-width:700px){
   aside.side{transition:transform .18s,z-index 0s linear .18s}
-  aside.side.open{z-index:70;transition:transform .18s}
-  .side.open+.scrim{z-index:65}
+  aside.side.open{z-index:100002;transition:transform .18s}
+  .side.open+.scrim{z-index:100001}
 }
 @media(max-width:700px) and (orientation:portrait){
   #hm-chart-ov .hm-search{margin:0 8px 0 auto}
@@ -2041,3 +2041,13 @@ header .hbtns{display:none}
 @media(max-width:700px) and (orientation:portrait){
   html:not(.pop-embed) #pg-chart .ck-chart{height:515px!important}
 }
+
+/* ===== v47: Chart tab - no page scroll thumb showing by the side menu (phones) ===== */
+@media(max-width:700px){
+  html:not(.pop-embed) main#pg-chart{scrollbar-width:none}
+  html:not(.pop-embed) main#pg-chart::-webkit-scrollbar{display:none}
+}
+
+/* ===== v48: version number ===== */
+.bld{font-size:10px;color:var(--muted);margin:0 6px;flex:0 0 auto}
+#side .bld{margin:8px 12px}
