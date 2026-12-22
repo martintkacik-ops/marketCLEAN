@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: write                  # needed so the robot can commit the refreshed files
+  pages: write                     # lets the robot ask GitHub Pages to republish
 
 concurrency:
   group: refresh-data              # never run two refreshes at once
@@ -115,3 +116,9 @@ jobs:
             sleep 5
           done
           exit 1
+
+      # Commits made with GITHUB_TOKEN don't trigger a Pages build, so ask for one.
+      - name: Publish site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
