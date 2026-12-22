@@ -2001,3 +2001,14 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
   html.pop-embed #pg-chart .ck-pc small{font-size:13px}
   html.pop-embed #pg-chart .ck-pc>span{font-size:14.5px}
 }
+
+/* ===== v43: pop-up header centered, even spacing, shorter chart (phone portrait) ===== */
+@media(max-width:700px) and (orientation:portrait){
+  #hm-chart-ov .hm-chartwin{padding-top:0}
+  #hm-chart-ov .hm-chartwin .econ-modal-header{display:flex;align-items:center;justify-content:space-between;min-height:0;height:48px;margin:0;padding:0 4px}
+  #hm-chart-ov .hm-menu,#hm-chart-ov .econ-modal-close{position:static;display:flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;min-width:0;min-height:0;margin:0;padding:0;transform:none}
+  #hm-chart-ov .hm-menu svg,#hm-chart-ov .econ-modal-close svg{display:block;margin:0}
+  #hm-chart-ov .hm-search{flex:0 1 158px;width:158px;height:28px;margin:0 auto}
+  html.pop-embed #pg-chart .ck-top{margin-bottom:12px}
+  html.pop-embed #pg-chart .ck-chart{height:373px!important}
+}
