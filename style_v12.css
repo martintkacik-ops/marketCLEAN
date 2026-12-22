@@ -2051,3 +2051,6 @@ header .hbtns{display:none}
 /* ===== v48: version number ===== */
 .bld{font-size:10px;color:var(--muted);margin:0 6px;flex:0 0 auto}
 #side .bld{margin:8px 12px}
+
+/* v49: version sits beside the side menu logo */
+#side .bld{margin:0;align-self:center}
