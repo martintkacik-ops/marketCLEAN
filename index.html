@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><script>if(/[?&]pop=/.test(location.search)){document.documentElement.className+=' pop-embed pop-wait';try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mp-theme')||'dark')}catch(e){}}</script>
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=44"></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=45"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -320,38 +320,18 @@ const hdrC=c=>'<b>'+c[0]+'</b><span>1D &middot; 15m</span><span class="'+(c[4]<0
    (5-min = ~78 points, or 1-min = ~390), otherwise falls back to the last 26 daily closes (no time axis then). */
 const INTRA=(window.MARKET_DATA||{}).intra||{};
 const spk=(S,i)=>{const raw=INTRA[IN[i][0]];let v,slots,ti=false;
- if(raw&&raw.length>=2){v=raw.map(x=>Array.isArray(x)?+x[x.length-1]:(x&&typeof x==='object'?+x.c:x==null?NaN:+x));slots=v.length>100?390:78;ti=true}
+ if(raw&&raw.length>=20){v=raw.map(x=>Array.isArray(x)?+x[x.length-1]:(x&&typeof x==='object'?+x.c:+x)).filter(isFinite);slots=v.length>100?390:78;ti=true}
  else{v=S.d.slice(-26).map(x=>x.c);slots=v.length}
- let P=Array.from(v,(y,k)=>[k,y]).filter(p=>isFinite(p[1]));if(P.length===1)P.push([P[0][0]+.5,P[0][1]]);const Q=P.map(p=>p[1]),x0=(P[0][0]/(slots-1)*100).toFixed(2),mn=Math.min(...Q),mx=Math.max(...Q),Y=y=>40-(y-mn)/((mx-mn)||1)*37,d=P.map(([k,y],n)=>(n?'L':'M')+(k/(slots-1)*100).toFixed(2)+' '+Y(y).toFixed(1)).join(' '),xe=(P[P.length-1][0]/(slots-1)*100).toFixed(2);
+ const mn=Math.min(...v),mx=Math.max(...v),Y=y=>40-(y-mn)/((mx-mn)||1)*37,d=v.map((y,k)=>(k?'L':'M')+(k/(slots-1)*100).toFixed(2)+' '+Y(y).toFixed(1)).join(' '),xe=((v.length-1)/(slots-1)*100).toFixed(2);
  const ax=ti?[['10',.5],['12',2.5],['2',4.5],['4',6.5]].map(([t,hr],j)=>'<span style="left:'+(hr*60/390*100)+'%"'+(j===3?' class="e"':'')+'>'+t+'</span>').join(''):'';
- return'<svg class="sp" viewBox="0 0 100 43" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".5"/><stop offset=".15" stop-color="currentColor" stop-opacity=".33"/><stop offset=".3" stop-color="currentColor" stop-opacity=".19"/><stop offset=".5" stop-color="currentColor" stop-opacity=".08"/><stop offset=".72" stop-color="currentColor" stop-opacity=".025"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L'+xe+' 43 L'+x0+' 43Z" fill="url(#sg'+i+')"/><line x1="0" x2="100" y1="42.5" y2="42.5" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="ax">'+ax+'</div>'};
+ return'<svg class="sp" viewBox="0 0 100 43" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".5"/><stop offset=".15" stop-color="currentColor" stop-opacity=".33"/><stop offset=".3" stop-color="currentColor" stop-opacity=".19"/><stop offset=".5" stop-color="currentColor" stop-opacity=".08"/><stop offset=".72" stop-color="currentColor" stop-opacity=".025"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L'+xe+' 43 L0 43Z" fill="url(#sg'+i+')"/><line x1="0" x2="100" y1="42.5" y2="42.5" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="ax">'+ax+'</div>'};
 function paintH(){document.getElementById('hcharts').innerHTML=CH.map((c,i)=>{const cl=c[4]<0?'neg':'pos';return'<div class="hcell ch" data-i="'+i+'"><div class="tx"><div class="tk">'+c[0]+' <i class="tri '+cl+'">'+(c[4]<0?'\u25BC':'\u25B2')+'</i></div><div class="pri">'+c[3].toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</div><div class="pcg '+cl+'">'+(c[5]<0?'-':'+')+Math.abs(c[5]).toFixed(2)+'%</div></div><div class="cv '+cl+'">'+spk(SER[i],i)+'</div></div>'}).join('');}
 paintH();
-/* live sparklines: real 5-minute bars from the Chart tab feed, last point moved by live ticks */
-(function(){
- var day={},wait=0,F=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
- function later(){if(!wait)wait=setTimeout(function(){wait=0;paintH()},1000)}
- function load(){if(!window.ckBarsIV||document.hidden)return;
-  CH.forEach(function(c){var s=c[0];window.ckBarsIV(s,'5m',30).then(function(b){
-   b=b.filter(function(x){var m=x.date%86400/60;return m>=570&&m<960});if(!b.length)return;
-   var d=Math.floor(b[b.length-1].date/86400);if(day[s]>d)return;
-   var v=[];b.forEach(function(x){if(Math.floor(x.date/86400)===d)v[Math.floor((x.date%86400/60-570)/5)]=x.close});
-   for(var k=0;k<v.length;k++)if(v[k]==null)v[k]=k?v[k-1]:b[b.length-1].close;
-   if(v.length<2)v.unshift(v[0]);
-   day[s]=d;INTRA[s]=v;later()}).catch(function(){})})}
- CH.forEach(function(c){try{var x=JSON.parse(localStorage.getItem('spk_'+c[0]));if(x&&x.d===Math.floor(Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}))/864e5)){INTRA[c[0]]=x.v;day[c[0]]=x.d;later()}}catch(e){}});
- window.sparkLive=function(m){
-  var t={};F.formatToParts(new Date()).forEach(function(x){t[x.type]=+x.value});
-  var d=Date.UTC(t.year,t.month-1,t.day)/864e5,k=Math.floor((t.hour*60+t.minute-570)/5),hit=false;
+/* live prices on the index cards; the sparkline itself is built from data.js only */
+window.sparkLive=function(m){var hit=false;
   CH.forEach(function(c){var u=m.get(c[0]);if(!u||!(u.p>0))return;hit=true;
-   c[3]=u.p;if(u.cp!=null){c[5]=u.cp;c[4]=u.p-u.p/(1+u.cp/100);c[2]=u.p-c[4]}
-   var wd=new Date(d*864e5).getUTCDay();if(!wd||wd===6||k<0||k>=78)return;
-   if(day[c[0]]!==d){INTRA[c[0]]=[];day[c[0]]=d} // first price of a new day: drop the old line
-   var v=INTRA[c[0]],n=v.length;if(n&&n<k)for(var j=n;j<k;j++)v[j]=v[n-1];v[k]=u.p;
-   try{localStorage.setItem('spk_'+c[0],JSON.stringify({d:d,v:v}))}catch(e){}});
-  if(hit)later()};
- setTimeout(load,1500);setInterval(load,300000);
-})();
+   c[3]=u.p;if(u.cp!=null){c[5]=u.cp;c[4]=u.p-u.p/(1+u.cp/100);c[2]=u.p-c[4]}});
+  if(hit)paintH()};
 let cur=-1;const fN=v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),fV=v=>v>=1e9?(v/1e9).toFixed(2)+'B':(v/1e6).toFixed(2)+'M',sg=v=>(v>0?'+':'')+v.toFixed(2)+'%';
 function openDet(i){cur=i;const c=CH[i],S=SER[i],n=S.d.length,q=S.d[n-1],box=document.getElementById('hdet'),dy=S.d.slice(-26),av=dy.reduce((a,x)=>a+x.v,0)/26,atr=S.d.slice(-14).reduce((a,x)=>a+(x.h-x.l),0)/14/q.c*100,e=S.e21[n-1],m5=S.m50[n-1],m2=S.m200[n-1],p5=(q.c/m5-1)*100,p2=(q.c/m2-1)*100;
 const R=[['Open',fN(dy[0].o)],['High',fN(Math.max(...dy.map(x=>x.h)))],['Low',fN(Math.min(...dy.map(x=>x.l)))],['Close',fN(q.c)],['Prev Close',fN(c[2])],['Change',(c[4]>0?'+':'')+c[4].toFixed(2)+' ('+sg(c[5])+')',c[4]],['Volume',fV(dy.reduce((a,x)=>a+x.v,0))],['Avg Volume (15m)',fV(av)],['Day Range',fN(Math.max(...dy.map(x=>x.h))-Math.min(...dy.map(x=>x.l)))],['Bars','26 x 15m'],['21 EMA',fN(e)],['50 SMA',fN(m5)],['200 SMA',fN(m2)],['vs 50 SMA',sg(p5),p5],['vs 200 SMA',sg(p2),p2],['ATR (14)',atr.toFixed(2)+'%']];
@@ -587,7 +567,7 @@ loadMap();
     <div class="cal-pane" id="cal-ern" hidden></div>
   </div>
 </div>
-<div id="vw-hold-overlay" class="econ-modal-overlay" onclick="closeHoldings(event)">
+<div id="vw-hold-overlay" class="econ-modal-overlay">
   <div class="econ-modal vw-holdwin" onclick="event.stopPropagation()">
     <div class="econ-modal-header"><span id="vw-hold-title">Top 10 holdings</span><button type="button" class="econ-modal-close" onclick="closeHoldings(event)">×</button></div>
     <div class="vw-holdbody" id="vw-hold-body"></div>
@@ -2030,7 +2010,8 @@ load();setInterval(load,30*60*1000);
 document.addEventListener('click',function(e){
   var el=e.target.closest&&e.target.closest('.tkp');if(!el)return;
   var t=el.getAttribute('data-t');if(!t||!window.chartPop)return;
-  e.preventDefault();e.stopPropagation();chartPop.toggle(t);
+  e.preventDefault();e.stopPropagation();
+  if(el.closest('#vw-hold-overlay')&&window.hmChartOpen)window.hmChartOpen(t);else chartPop.toggle(t);
 },true);
 function pair(a,b){
   if(!a||!b)return;
@@ -2486,7 +2467,7 @@ document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.targ
     if(t.closest('.hm-menu')){e.preventDefault();e.stopPropagation();document.body.classList.add('hm-menu-open');side.classList.add('open');return}
     if(!document.body.classList.contains('hm-menu-open'))return;
     if(t.closest('#scrim')){side.classList.remove('open');document.body.classList.remove('hm-menu-open')}
-    else if(t.closest('#side .item,#side .subitem'))setTimeout(function(){document.body.classList.remove('hm-menu-open');side.classList.remove('open');var x=$('hm-chart-x');if(x)x.click()},0)},true);
+    else if(t.closest('#side .item,#side .subitem'))setTimeout(function(){document.body.classList.remove('hm-menu-open');side.classList.remove('open');var x=$('hm-chart-x');if(x)x.click();if(window.closeHoldings)window.closeHoldings()},0)},true);
   document.addEventListener('keydown',function(e){var t=e.target;if(e.key!=='Enter'||!t||t.id!=='hm-search')return;
     e.preventDefault();var q=t.value.trim().toUpperCase().replace(/^\$/,'').replace(/[^A-Z0-9.\-^=]/g,'');if(!q)return;t.value='';t.blur();window.hmChartOpen(q)});
   document.addEventListener('keydown',function(e){var ov=$('hm-chart-ov');if(e.key==='Escape'&&ov&&ov.style.display==='flex')close()});
@@ -2544,5 +2525,12 @@ s.addEventListener('transitionend',u)})();
   setInterval(function(){if(!drag)upd(false)},500);
   setTimeout(function(){upd(true)},400);
 })();
+</script>
+<script>
+(function(){var mq=matchMedia('(max-width:700px) and (orientation:portrait)'),hd=document.querySelector('header'),st=hd&&hd.querySelector('.status');
+ var r=document.getElementById('refBtn'),t=document.getElementById('themeBtn');if(!st||!r||!t)return;
+ var box=document.createElement('div');box.className='hbtns';hd.appendChild(box);
+ function place(){var to=mq.matches?box:st;to.appendChild(t);to.appendChild(r)}
+ mq.addEventListener('change',place);place()})();
 </script>
 </body></html>

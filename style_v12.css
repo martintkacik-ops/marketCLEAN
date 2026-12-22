@@ -2023,3 +2023,15 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
   html.pop-embed #pg-chart .ck-chart{height:393px!important}
 }
 input[placeholder^="Search ticker"]{text-decoration:none}
+
+/* ===== v45: phone portrait - "+" add buttons; theme and reload after the header search ===== */
+header .hbtns{display:none}
+@media(max-width:700px) and (orientation:portrait){
+  #vwadd-btn,#madd-btn,#wadd-btn{font-size:0!important;min-width:30px;padding-left:0!important;padding-right:0!important}
+  #vwadd-btn::after,#madd-btn::after,#wadd-btn::after{content:"+";font-size:18px;line-height:1}
+  header .hsbox{margin-right:62px}
+  header .hsbox{max-width:150px}
+  header .pgttl{white-space:nowrap}
+  header .hbtns{display:flex;grid-column:3/5;grid-row:1;justify-self:end;align-self:center;gap:6px}
+  header .hbtns button{width:26px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:none;color:var(--text);font-size:15px;line-height:1;cursor:pointer}
+}
