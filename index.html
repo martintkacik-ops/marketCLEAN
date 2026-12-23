@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><script>if(/[?&]pop=/.test(location.search)){document.documentElement.className+=' pop-embed pop-wait';try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mp-theme')||'dark')}catch(e){}}</script>
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}</style>
-<script>var BUILD=56;
+<script>var BUILD=57;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -8,7 +8,7 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=61"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=62"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2136,9 +2136,9 @@ function applyMA(i){var st=MSET[i],x=MSER[i],lg=document.querySelector('.ck-lg [
  if(lg){lg.style.display=st.show?'':'none';var sw=lg.querySelector('i');sw.style.background=st.c;sw.style.opacity=st.op}}
 function buildSet(el){var g=document.createElement('button');g.type='button';g.className='ck-gear';g.id='ck-gear';g.title='Moving average settings';g.setAttribute('aria-label','Moving average settings');g.innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
  var pn=document.createElement('div');pn.className='ck-set';pn.style.display='none';
- var COL=['#2dd4bf','#facc15','#fb923c','#ef4444','#60a5fa','#c084fc','#e6e6e6'];
+ var COL=[['#99f6e4','#5eead4','#2dd4bf','#14b8a6','#0d9488','#0f766e'],['#fef08a','#fde047','#facc15','#eab308','#ca8a04','#a16207'],['#fed7aa','#fdba74','#fb923c','#f97316','#ea580c','#c2410c'],['#fecaca','#fca5a5','#ef4444','#dc2626','#b91c1c','#991b1b']];
  var sw=function(at){return '<input type="checkbox" class="ck-sw" '+at+'>'};
- pn.innerHTML=MAS.map(function(m,i){return '<div class="ck-row" data-r="'+i+'"><button type="button" class="ck-nmb" aria-expanded="false"><i class="'+(m.d?'x':'')+'"></i>'+m.n+'</button>'+sw('data-k="show" data-i="'+i+'" aria-label="Show '+m.n+'"')+'</div><div class="ck-more" hidden>'+COL.map(function(v){return '<button type="button" class="ck-dot" data-i="'+i+'" data-c="'+v+'" style="background:'+v+'" aria-label="Color '+v+'"></button>'}).join('')+[50,100].map(function(v){return '<button type="button" class="ck-seg" data-i="'+i+'" data-op="'+v+'">'+v+'%</button>'}).join('')+'</div>'}).join('')+'<div class="ck-row"><span>Pre/after-hours line</span>'+sw('data-ex="1" aria-label="Pre/after-hours line"')+'</div><div class="ck-row"><span>Volume average</span><span><button type="button" class="ck-seg" data-vn="50">50</button><button type="button" class="ck-seg" data-vn="20">20</button></span></div><div class="ck-row ck-ft"><button type="button" class="ck-rs">Reset</button><button type="button" class="ck-rs ck-def">Save as default</button></div>';
+ pn.innerHTML=MAS.map(function(m,i){return '<div class="ck-row" data-r="'+i+'"><button type="button" class="ck-nmb" aria-expanded="false"><i class="'+(m.d?'x':'')+'"></i>'+m.n+'</button>'+sw('data-k="show" data-i="'+i+'" aria-label="Show '+m.n+'"')+'</div><div class="ck-more" hidden>'+COL[i].map(function(v){return '<button type="button" class="ck-dot" data-i="'+i+'" data-c="'+v+'" style="background:'+v+'" aria-label="Color '+v+'"></button>'}).join('')+'<span class="ck-br"></span>'+[50,75,100].map(function(v){return '<button type="button" class="ck-seg" data-i="'+i+'" data-op="'+v+'">'+v+'%</button>'}).join('')+'</div>'}).join('')+'<div class="ck-row"><span>Pre/after-hours line</span>'+sw('data-ex="1" aria-label="Pre/after-hours line"')+'</div><div class="ck-row"><span>Volume average</span><span><button type="button" class="ck-seg" data-vn="50">50</button><button type="button" class="ck-seg" data-vn="20">20</button></span></div><div class="ck-row ck-ft"><button type="button" class="ck-rs">Reset</button><button type="button" class="ck-rs ck-def">Save as default</button></div>';
  function sync(){pn.querySelector('[data-ex]').checked=EXTON;MAS.forEach(function(m,i){var st=MSET[i];pn.querySelector('[data-k="show"][data-i="'+i+'"]').checked=st.show;pn.querySelector('[data-r="'+i+'"] i').style.borderColor=st.c;pn.querySelectorAll('.ck-dot[data-i="'+i+'"]').forEach(function(b){b.classList.toggle('on',b.dataset.c===st.c.toLowerCase())});pn.querySelectorAll('[data-op][data-i="'+i+'"]').forEach(function(b){b.classList.toggle('on',+b.dataset.op===Math.round(st.op*100))})});pn.querySelectorAll('[data-vn]').forEach(function(b){b.classList.toggle('on',+b.dataset.vn===VN)})}
  sync();
  g.onclick=function(e){e.stopPropagation();pn.style.display=pn.style.display==='none'?'block':'none'};
@@ -2151,7 +2151,12 @@ function buildSet(el){var g=document.createElement('button');g.type='button';g.c
  pn.querySelector('.ck-rs').onclick=function(){var d=getDef();MAS.forEach(function(m,i){MSET[i]=Object.assign({},d.ma[i]);applyMA(i)});EXTON=d.ext!==false;try{localStorage.setItem('ckext',EXTON?'1':'0')}catch(e){}applyExt();sync();saveMA()};
  var df=pn.querySelector('.ck-def');df.onclick=function(){var ok=true;try{localStorage.setItem('ckmadef',JSON.stringify({ma:MSET,ext:EXTON,w:MAW}))}catch(e){ok=false}df.textContent=ok?'Saved':'Could not save';setTimeout(function(){df.textContent='Save as default'},1500)};
  var og=$('ck-gear');if(og)og.remove();($('ck-ttlw')||el).appendChild(g);el.appendChild(pn);
- if(!window.__ckDoc){window.__ckDoc=1;document.addEventListener('click',function(){var q=document.querySelector('.ck-set');if(q)q.style.display='none'})}}
+ if(!window.__ckDoc){window.__ckDoc=1;
+  var shut=function(e){var t=e.target,hit=function(s){return !!(t&&t.closest&&t.closest(s))},q=document.querySelector('.ck-set'),m=document.querySelector('.ck-tfm');
+   if(q&&!hit('.ck-set,#ck-gear'))q.style.display='none';if(m&&!hit('.ck-tfdd'))m.hidden=true};
+  document.addEventListener('pointerdown',shut,true);
+  /* inside the pop-up, taps on its top bar or backdrop close the menus too */
+  if(window.parent!==window)try{var pd=window.parent.document;pd.addEventListener('pointerdown',shut,true);window.addEventListener('pagehide',function(){pd.removeEventListener('pointerdown',shut,true)})}catch(e){}}}
 var STY='candles';try{STY=localStorage.getItem('ckstyle')==='bars'?'bars':'candles'}catch(e){}
 var TF='1d',DAILY=null,TFS=['1w','1d','4h','1h','30m','15m','5m'],IVMAP={'5m':['5m',30],'15m':['15m',55],'30m':['30m',55],'1h':['1h',180],'4h':['1h',360]};
 var NYF=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
@@ -2185,9 +2190,12 @@ function buildSty(){var d=$('ck-sty');if(!d)return;d.textContent='';
  [['candles','Candlesticks'],['bars','OHLC bars']].forEach(function(o){var b=document.createElement('button');b.type='button';b.title=o[1];b.setAttribute('aria-label',o[1]);b.innerHTML=IC[o[0]];if(STY===o[0])b.className='on';
   b.onclick=function(e){e.stopPropagation();if(STY===o[0])return;STY=o[0];try{localStorage.setItem('ckstyle',STY)}catch(x){}chart(cur);drawTF()};d.appendChild(b)})}
 function buildTF(){buildSty();var d=$('ck-tf');if(!d)return;d.textContent='';
- var sl=document.createElement('select');sl.setAttribute('aria-label','Time frame');
- TFS.forEach(function(t){var o=document.createElement('option');o.value=o.textContent=t;sl.appendChild(o)});sl.value=TF;
- sl.onclick=function(e){e.stopPropagation()};sl.onchange=function(){TF=sl.value;chart(cur);drawTF()};d.appendChild(sl);
+ var dd=document.createElement('span');dd.className='ck-tfdd';
+ var cb=document.createElement('button');cb.type='button';cb.className='ck-tfcur';cb.textContent=TF+' \u25BE';cb.setAttribute('aria-label','Time frame');cb.setAttribute('aria-expanded','false');
+ var mn=document.createElement('span');mn.className='ck-tfm';mn.hidden=true;
+ TFS.forEach(function(t){var o=document.createElement('button');o.type='button';o.textContent=t;if(t===TF)o.className='on';o.onclick=function(e){e.stopPropagation();mn.hidden=true;if(t===TF)return;TF=t;chart(cur);drawTF()};mn.appendChild(o)});
+ cb.onclick=function(e){e.stopPropagation();mn.hidden=!mn.hidden;cb.setAttribute('aria-expanded',String(!mn.hidden))};
+ dd.appendChild(cb);dd.appendChild(mn);d.appendChild(dd);
  TFS.forEach(function(t){var q=document.createElement('button');q.type='button';q.className='ck-tfb'+(t===TF?' on':'');q.textContent=t;q.onclick=function(e){e.stopPropagation();if(t===TF)return;TF=t;chart(cur);drawTF()};d.appendChild(q)})}
 function maSeries(b,m){var o=[],k=2/(m.p+1),e=null,sum=0;for(var i=0;i<b.length;i++){var c=b[i].close,v=null;
  if(m.t==='s'){sum+=c;if(i>=m.p)sum-=b[i-m.p].close;if(i>=m.p-1)v=sum/m.p}
