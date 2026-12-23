@@ -2084,3 +2084,10 @@ html.pop-embed #pg-chart{--green:#10b981;--red:#ef5350}
   #hm-chart-ov .hm-chartwin .econ-modal-header{display:flex;align-items:center;padding-top:7px;padding-bottom:7px;margin-bottom:6px}
   #hm-chart-ov .hm-search{flex:0 0 152px;width:152px;height:27px;margin:0 8px 0 auto;align-self:center}
 }
+
+/* TradingView button; compact pop-up header with equal space above and below the search bar */
+#pg-chart .ck-pop{width:24px;height:22px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#pg-chart .ck-pop img{width:14px;height:14px;display:block;filter:grayscale(1) brightness(.75);opacity:.65}
+#hm-chart-ov .hm-chartwin{padding-top:0}
+#hm-chart-ov .hm-chartwin .econ-modal-header{display:flex;align-items:center;box-sizing:border-box;height:auto;min-height:0;margin:0;padding-top:5px;padding-bottom:5px}
+#hm-chart-ov .hm-search{height:28px;align-self:center;margin-top:0;margin-bottom:0}
