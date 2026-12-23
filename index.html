@@ -2201,7 +2201,7 @@ function chart(s){if(W){try{W.remove()}catch(e){}W=null}var el=$('ck-chart');el.
   rightPriceScale:{borderColor:bd,scaleMargins:{top:.03,bottom:.19}},timeScale:{borderColor:bd,rightOffset:6,timeVisible:false}});
  buildTF();buildSet(el)}
 function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=LightweightCharts;
- var UP='#1c9e35',DN=(getComputedStyle(document.documentElement).getPropertyValue('--red')||'').trim();DN='#d3302f';
+ var UP='#4fa66d',DN=(getComputedStyle(document.documentElement).getPropertyValue('--red')||'').trim();DN='#c2303c';
  var intr=typeof b[0].date==='number';W.applyOptions({timeScale:{timeVisible:intr,secondsVisible:false}});
  if(intr){var sh=W.addSeries(L.HistogramSeries,{priceScaleId:'ext',color:'rgba(160,160,170,.09)',lastValueVisible:false,priceLineVisible:false,autoscaleInfoProvider:function(){return {priceRange:{minValue:0,maxValue:1}}}});
   W.priceScale('ext').applyOptions({scaleMargins:{top:0,bottom:0}});
@@ -2220,7 +2220,7 @@ function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=Ligh
  var vs=W.addSeries(L.HistogramSeries,{priceScaleId:'vol',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
  W.priceScale('vol').applyOptions({scaleMargins:{top:.82,bottom:0}});
  var vb=b.filter(function(x){return x.volume!=null&&+x.volume>0});
- vs.setData(vb.map(function(x){return {time:x.date,value:+x.volume,color:hexA(x.close>=x.open?UP:DN,.45)}}));
+ vs.setData(vb.map(function(x){return {time:x.date,value:+x.volume,color:x.close>=x.open?'rgba(38,166,154,.5)':'rgba(239,83,80,.5)'}}));
  if(pop&&TF==='1d'){var va=[],sm=0;vb.forEach(function(x,i){sm+=+x.volume;if(i>=50)sm-=+vb[i-50].volume;if(i>=49)va.push({time:x.date,value:sm/50})});
   W.addSeries(L.LineSeries,{priceScaleId:'vol',color:'#ff9800',lineWidth:1,priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:false}).setData(va)}
  MSER=MAS.map(function(m){var ls=W.addSeries(L.LineSeries,{color:m.c,lineWidth:m.w,lineStyle:m.d?L.LineStyle.LargeDashed:L.LineStyle.Solid,lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:true,crosshairMarkerRadius:4});var d=maSeries(b,m);ls.setData(d);return {s:ls,last:d.length?d[d.length-1].value:null,pl:null}});
