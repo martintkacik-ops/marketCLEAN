@@ -2072,3 +2072,9 @@ header .hbtns{display:none}
   html body #pg-chart .ck-ah .ck-pc small{font-size:12px}
   html body #pg-chart .ck-ah .ck-pc>span{font-size:12px}
 }
+
+/* pop-up chart update */
+#pg-chart{--green:#26a69a;--red:#ef5350}
+#pg-chart #ck-chart{background:#0b0b0d;--panel:#141417;--text:#e6e6e6;--muted:#a6a6a6;--border:#2a2a2e}
+#pg-chart .ck-tf select{border:0;background:var(--panel);color:var(--text);font-family:inherit;font-size:12px;font-weight:500;line-height:16px;padding:2px 4px;border-radius:4px;cursor:pointer}
+#pg-chart .ck-ext label{display:flex;align-items:center;gap:6px;margin-top:4px;cursor:pointer}
