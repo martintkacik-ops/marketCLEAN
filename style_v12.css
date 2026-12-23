@@ -2078,3 +2078,15 @@ header .hbtns{display:none}
 #pg-chart #ck-chart{background:#0b0b0d;--panel:#141417;--text:#e6e6e6;--muted:#a6a6a6;--border:#2a2a2e}
 #pg-chart .ck-tf select{border:0;background:var(--panel);color:var(--text);font-family:inherit;font-size:12px;font-weight:500;line-height:16px;padding:2px 4px;border-radius:4px;cursor:pointer}
 #pg-chart .ck-ext label{display:flex;align-items:center;gap:6px;margin-top:4px;cursor:pointer}
+
+/* candle colors, pop-up spacing, small TradingView button */
+#pg-chart{--green:#08a704;--red:#fd0100}
+#pg-chart .ck-pop{width:24px;height:22px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+#pg-chart .ck-pop img{width:14px;height:14px;display:block}
+html.pop-embed main#pg-chart{padding:4px 0 14px!important}
+html.pop-embed #pg-chart .ck-top,html.pop-embed #pg-chart .ck-tabs{padding-left:8px;padding-right:8px}
+html.pop-embed #pg-chart .ck-card{border-left:0;border-right:0;border-radius:0}
+html.pop-embed #pg-chart .ck-card:first-child>:not(h3){margin-left:0;margin-right:0}
+html.pop-embed #pg-chart .ck-card:first-child>h3+*{margin-top:0}
+#hm-chart-ov .hm-chartwin{padding-left:0;padding-right:0}
+#hm-chart-ov .hm-chartwin .econ-modal-header{padding-left:8px;padding-right:8px}
