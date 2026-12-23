@@ -2091,3 +2091,5 @@ html.pop-embed #pg-chart{--green:#10b981;--red:#ef5350}
 #hm-chart-ov .hm-chartwin{padding-top:0}
 #hm-chart-ov .hm-chartwin .econ-modal-header{display:flex;align-items:center;box-sizing:border-box;height:auto;min-height:0;margin:0;padding-top:5px;padding-bottom:5px}
 #hm-chart-ov .hm-search{height:28px;align-self:center;margin-top:0;margin-bottom:0}
+
+#pg-chart .ck-maw{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:5px;font-size:11px;padding:2px 4px}

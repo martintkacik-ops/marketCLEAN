@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><script>if(/[?&]pop=/.test(location.search)){document.documentElement.className+=' pop-embed pop-wait';try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mp-theme')||'dark')}catch(e){}}</script>
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}</style>
-<script>var BUILD=55;
+<script>var BUILD=56;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -8,7 +8,7 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=55"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=56"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2123,27 +2123,29 @@ var MSER=[];
 var FACT=MAS.map(function(m){return {show:true,c:m.c,op:1}}),EXTON=true,EXTQ=null;
 function getDef(){try{var x=JSON.parse(localStorage.getItem('ckmadef'));if(x&&x.ma&&x.ma.length===MAS.length)return x}catch(e){}return {ma:FACT,ext:true}}
 (function(){var d=getDef(),v=null,s=null;try{v=localStorage.getItem('ckext');s=localStorage.getItem('ckma')}catch(e){}EXTON=v==null?d.ext!==false:v==='1';if(!s)MSET=JSON.parse(JSON.stringify(d.ma))})();
+var MAW=1;(function(){var v=null;try{v=localStorage.getItem('ckmaw')}catch(e){}MAW=+(v||getDef().w)||1})();
+function setMAW(v){MAW=+v||1;try{localStorage.setItem('ckmaw',MAW)}catch(e){}MAS.forEach(function(m,i){applyMA(i)})}
 function applyExt(){if(!W||!W.__cs)return;if(W.__ext){try{W.__cs.removePriceLine(W.__ext)}catch(e){}W.__ext=null}
  if(!EXTON||!EXTQ||EXTQ.s!==cur||W.__sym!==cur||regularNow())return;
  W.__ext=W.__cs.createPriceLine({price:EXTQ.p,color:'#9ca3af',lineWidth:1,lineStyle:LightweightCharts.LineStyle.Dotted,lineVisible:true,axisLabelVisible:true,title:EXTQ.lab})}
 function hexA(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
 function saveMA(){try{localStorage.setItem('ckma',JSON.stringify(MSET))}catch(e){}}
 function applyMA(i){var st=MSET[i],x=MSER[i],lg=document.querySelector('.ck-lg [data-i="'+i+'"]');
- if(x){x.s.applyOptions({visible:st.show,color:hexA(st.c,st.op)});if(x.pl){try{x.s.removePriceLine(x.pl)}catch(e){}x.pl=null}
+ if(x){x.s.applyOptions({lineWidth:MAW,visible:st.show,color:hexA(st.c,st.op)});if(x.pl){try{x.s.removePriceLine(x.pl)}catch(e){}x.pl=null}
   if(st.show&&x.last!=null)x.pl=x.s.createPriceLine({price:x.last,color:st.c,lineVisible:false,axisLabelVisible:true,title:''})}
  if(lg){lg.style.display=st.show?'':'none';var sw=lg.querySelector('i');sw.style.background=st.c;sw.style.opacity=st.op}}
 function buildSet(el){var g=document.createElement('button');g.type='button';g.className='ck-gear';g.id='ck-gear';g.title='Moving average settings';g.setAttribute('aria-label','Moving average settings');g.innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
  var pn=document.createElement('div');pn.className='ck-set';pn.style.display='none';
- pn.innerHTML='<div class="ck-sh">Moving averages</div>'+MAS.map(function(m,i){return '<div class="ck-sr"><input type="checkbox" data-k="show" data-i="'+i+'"><span>'+m.n+'</span><input type="color" data-k="c" data-i="'+i+'"><input type="range" min="10" max="100" step="5" data-k="op" data-i="'+i+'"><b data-o="'+i+'"></b></div>'}).join('')+'<div class="ck-sr ck-ext"><label><input type="checkbox" class="ck-exon"> Pre/After-hours level and label</label></div><button type="button" class="ck-rs">Reset</button> <button type="button" class="ck-rs ck-def">Save as defaults</button>';
- function sync(){pn.querySelector('.ck-exon').checked=EXTON;MAS.forEach(function(m,i){var st=MSET[i],q=function(k){return pn.querySelector('[data-k="'+k+'"][data-i="'+i+'"]')};q('show').checked=st.show;q('c').value=st.c;q('op').value=Math.round(st.op*100);pn.querySelector('[data-o="'+i+'"]').textContent=Math.round(st.op*100)+'%'})}
+ pn.innerHTML='<div class="ck-sh">Moving averages</div>'+MAS.map(function(m,i){return '<div class="ck-sr"><input type="checkbox" data-k="show" data-i="'+i+'"><span>'+m.n+'</span><input type="color" data-k="c" data-i="'+i+'"><input type="range" min="10" max="100" step="5" data-k="op" data-i="'+i+'"><b data-o="'+i+'"></b></div>'}).join('')+'<div class="ck-sr ck-ext"><label>Line thickness <select class="ck-maw"><option value="0.5">Thin</option><option value="1">Regular</option><option value="2">Thick</option></select></label></div><div class="ck-sr ck-ext"><label><input type="checkbox" class="ck-exon"> Pre/After-hours level and label</label></div><button type="button" class="ck-rs">Reset</button> <button type="button" class="ck-rs ck-def">Save as defaults</button>';
+ function sync(){pn.querySelector('.ck-maw').value=String(MAW);pn.querySelector('.ck-exon').checked=EXTON;MAS.forEach(function(m,i){var st=MSET[i],q=function(k){return pn.querySelector('[data-k="'+k+'"][data-i="'+i+'"]')};q('show').checked=st.show;q('c').value=st.c;q('op').value=Math.round(st.op*100);pn.querySelector('[data-o="'+i+'"]').textContent=Math.round(st.op*100)+'%'})}
  sync();
  g.onclick=function(e){e.stopPropagation();pn.style.display=pn.style.display==='none'?'block':'none'};
  pn.onclick=function(e){e.stopPropagation()};
- pn.addEventListener('input',function(e){var t=e.target;if(t.classList.contains('ck-exon')){EXTON=t.checked;try{localStorage.setItem('ckext',EXTON?'1':'0')}catch(x){}applyExt();return}var i=+t.getAttribute('data-i'),k=t.getAttribute('data-k');if(!k)return;
+ pn.addEventListener('input',function(e){var t=e.target;if(t.classList.contains('ck-maw')){setMAW(t.value);return}if(t.classList.contains('ck-exon')){EXTON=t.checked;try{localStorage.setItem('ckext',EXTON?'1':'0')}catch(x){}applyExt();return}var i=+t.getAttribute('data-i'),k=t.getAttribute('data-k');if(!k)return;
   if(k==='show')MSET[i].show=t.checked;else if(k==='c')MSET[i].c=t.value;else{MSET[i].op=t.value/100;pn.querySelector('[data-o="'+i+'"]').textContent=t.value+'%'}
   applyMA(i);saveMA()});
- pn.querySelector('.ck-rs').onclick=function(){var d=getDef();MAS.forEach(function(m,i){MSET[i]=Object.assign({},d.ma[i]);applyMA(i)});EXTON=d.ext!==false;try{localStorage.setItem('ckext',EXTON?'1':'0')}catch(e){}applyExt();sync();saveMA()};
- var df=pn.querySelector('.ck-def');df.onclick=function(){var ok=true;try{localStorage.setItem('ckmadef',JSON.stringify({ma:MSET,ext:EXTON}))}catch(e){ok=false}df.textContent=ok?'Saved':'Could not save';setTimeout(function(){df.textContent='Save as defaults'},1500)};
+ pn.querySelector('.ck-rs').onclick=function(){var d=getDef();setMAW(d.w||1);MAS.forEach(function(m,i){MSET[i]=Object.assign({},d.ma[i]);applyMA(i)});EXTON=d.ext!==false;try{localStorage.setItem('ckext',EXTON?'1':'0')}catch(e){}applyExt();sync();saveMA()};
+ var df=pn.querySelector('.ck-def');df.onclick=function(){var ok=true;try{localStorage.setItem('ckmadef',JSON.stringify({ma:MSET,ext:EXTON,w:MAW}))}catch(e){ok=false}df.textContent=ok?'Saved':'Could not save';setTimeout(function(){df.textContent='Save as defaults'},1500)};
  var og=$('ck-gear');if(og)og.remove();($('ck-ttlw')||el).appendChild(g);el.appendChild(pn);
  if(!window.__ckDoc){window.__ckDoc=1;document.addEventListener('click',function(){var q=document.querySelector('.ck-set');if(q)q.style.display='none'})}}
 var STY='candles';try{STY=localStorage.getItem('ckstyle')==='bars'?'bars':'candles'}catch(e){}
@@ -2199,7 +2201,7 @@ function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=Ligh
  if(intr){var sh=W.addSeries(L.HistogramSeries,{priceScaleId:'ext',color:'rgba(160,160,170,.09)',lastValueVisible:false,priceLineVisible:false,autoscaleInfoProvider:function(){return {priceRange:{minValue:0,maxValue:1}}}});
   W.priceScale('ext').applyOptions({scaleMargins:{top:0,bottom:0}});
   sh.setData(b.map(function(x){var m=x.date%86400;return m<34200||m>=57600?{time:x.date,value:1}:{time:x.date}}))}
- var pop=document.documentElement.classList.contains('pop-embed'),CU=pop?hexA(UP,.45):UP,CD=pop?hexA(DN,.45):DN;
+ var pop=document.documentElement.classList.contains('pop-embed'),CU=pop?'#0f8861':UP,CD=pop?'#af3f3d':DN;
  var cs=STY==='bars'?W.addSeries(L.BarSeries,{upColor:CU,downColor:CD,thinBars:false}):W.addSeries(L.CandlestickSeries,{upColor:CU,downColor:CD,borderVisible:false,wickUpColor:CU,wickDownColor:CD});
  cs.setData(b.map(function(x){return {time:x.date,open:x.open,high:x.high,low:x.low,close:x.close}}));
  W.__cs=cs;W.__tf=TF;W.__sym=cur;
