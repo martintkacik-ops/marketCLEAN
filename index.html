@@ -8,7 +8,7 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=56"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=57"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2092,7 +2092,7 @@ function fill(d){
  var fk=false;if(!(ahp!=null&&isFinite(ahp))&&window.FAKE_AH){ahp=l.close*0.9947;fk=true}
  if(ahp!=null&&isFinite(ahp)){var ac=ahp-l.close,ap=ac/l.close*100,tm=d.postMarketTime!=null?+d.postMarketTime:null,lab='Aftermarket',ph='After Hr',tail='';
   if(tm){if(tm>1e11)tm=tm/1000;tail=' \u00b7 '+new Date(tm*1000).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})+' ET';try{var pp=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date(tm*1000)),hh=0,mm=0;pp.forEach(function(q){if(q.type==='hour')hh=+q.value;if(q.type==='minute')mm=+q.value});if(hh*60+mm<570)ph='Pre-Mkt'}catch(e){}}
-  if(!fk)EXTQ={s:cur,p:ahp,lab:ph==='Pre-Mkt'?'Pre':'AH'};if(fk)tail=' \u00b7 7:58 PM ET';ahx.textContent=ahp.toFixed(2);ahs.innerHTML='<span class="ah-d">Aftermarket</span><span class="ah-p">'+ph+'</span><span class="ph-x">'+tail+'</span>';ahc.textContent=(ac>0?'+':'')+ac.toFixed(2)+' ('+Math.abs(ap).toFixed(2)+'%)';ahc.className=cls(ac)}
+  if(!fk)EXTQ={s:cur,p:ahp,lab:ph==='Pre-Mkt'?'Pre':'AH'};if(fk)tail=' \u00b7 7:58 PM ET';ahx.textContent=ahp.toFixed(2);ph=ahPhase();ahs.innerHTML='<span class="ah-d">'+(ph==='Pre-Mkt'?'Pre-market':'Aftermarket')+'</span><span class="ah-p">'+ph+'</span><span class="ph-x">'+tail+'</span>';ahc.textContent=(ac>0?'+':'')+ac.toFixed(2)+' ('+Math.abs(ap).toFixed(2)+'%)';ahc.className=cls(ac)}
  else{ahx.textContent='\u2014';ahs.innerHTML='<span class="ah-d">Aftermarket</span><span class="ah-p">After Hr</span>';ahc.textContent='';ahc.className=''}
  $('ck-nm').textContent=nameFor(cur,d.name);
  var hi=Math.max.apply(null,b.slice(-252).map(function(x){return x.high})),lo=Math.min.apply(null,b.slice(-252).map(function(x){return x.low}));
@@ -2190,18 +2190,18 @@ function maSeries(b,m){var o=[],k=2/(m.p+1),e=null,sum=0;for(var i=0;i<b.length;
  if(v!=null)o.push({time:b[i].date,value:v})}return o}
 function chart(s){if(W){try{W.remove()}catch(e){}W=null}var el=$('ck-chart');el.innerHTML='';
  if(typeof LightweightCharts==='undefined'){$('ck-note').textContent='Chart library failed to load';return}
- var L=LightweightCharts,bg='#0b0b0d',tx='#a6a6a6',gr='rgba(255,255,255,.05)',bd='#26262a';
+ var L=LightweightCharts,bg='#0f0f0f',tx='#a6a6a6',gr='rgba(255,255,255,.05)',bd='#26262a';
  W=L.createChart(el,{autoSize:true,handleScroll:{mouseWheel:false},handleScale:{mouseWheel:false},layout:{background:{type:'solid',color:bg},textColor:tx,attributionLogo:true},grid:{vertLines:{color:gr},horzLines:{color:gr}},
   crosshair:{mode:L.CrosshairMode.Normal,vertLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:'#2a2a2a'},horzLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:'#2a2a2a'}},
   rightPriceScale:{borderColor:bd,scaleMargins:{top:.03,bottom:.19}},timeScale:{borderColor:bd,rightOffset:6,timeVisible:false}});
  buildTF();buildSet(el)}
 function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=LightweightCharts;
- var UP='#10b981',DN=(getComputedStyle(document.documentElement).getPropertyValue('--red')||'').trim();if(document.documentElement.classList.contains('pop-embed')||!/^#[0-9a-f]{6}$/i.test(DN))DN='#ef5350';
+ var UP='#4fa66d',DN=(getComputedStyle(document.documentElement).getPropertyValue('--red')||'').trim();DN='#c2303c';
  var intr=typeof b[0].date==='number';W.applyOptions({timeScale:{timeVisible:intr,secondsVisible:false}});
  if(intr){var sh=W.addSeries(L.HistogramSeries,{priceScaleId:'ext',color:'rgba(160,160,170,.09)',lastValueVisible:false,priceLineVisible:false,autoscaleInfoProvider:function(){return {priceRange:{minValue:0,maxValue:1}}}});
   W.priceScale('ext').applyOptions({scaleMargins:{top:0,bottom:0}});
   sh.setData(b.map(function(x){var m=x.date%86400;return m<34200||m>=57600?{time:x.date,value:1}:{time:x.date}}))}
- var pop=document.documentElement.classList.contains('pop-embed'),CU=pop?'#0f8861':UP,CD=pop?'#af3f3d':DN;
+ var pop=document.documentElement.classList.contains('pop-embed'),CU=UP,CD=DN;
  var cs=STY==='bars'?W.addSeries(L.BarSeries,{upColor:CU,downColor:CD,thinBars:false}):W.addSeries(L.CandlestickSeries,{upColor:CU,downColor:CD,borderVisible:false,wickUpColor:CU,wickDownColor:CD});
  cs.setData(b.map(function(x){return {time:x.date,open:x.open,high:x.high,low:x.low,close:x.close}}));
  W.__cs=cs;W.__tf=TF;W.__sym=cur;
@@ -2262,11 +2262,40 @@ var LD=null,LS='',lastTick=0,QP='https://marketvibe-quotes.claudevibin.workers.d
 var DF=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
 function today(){return DF.format(new Date())}
 window.regularNow=function(){return regularNow()};
+function ahPhase(){var p={};NYF.formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});var d=new Date(Date.UTC(p.year,p.month-1,p.day)).getUTCDay(),m=(p.hour%24)*60+p.minute;return d>0&&d<6&&m>=240&&m<570?'Pre-Mkt':'After Hr'}
+setInterval(function(){var a=document.querySelector('#ck-ahsub .ah-p'),b=document.querySelector('#ck-ahsub .ah-d'),ph=ahPhase();if(a&&a.textContent!==ph){a.textContent=ph;b.textContent=ph==='Pre-Mkt'?'Pre-market':'Aftermarket'}},30000);
+/* value line, volume boxes, phone ATR drop-down */
+var VN=50;try{VN=localStorage.getItem('ckvn')==='20'?20:50}catch(e){}
+function mean(a){return a.reduce(function(s,v){return s+v},0)/a.length}
+function sh(v){if(v==null||!isFinite(v))return '\u2014';var u=v>=1e9?[1e9,'B']:v>=1e6?[1e6,'M']:v>=1e3?[1e3,'K']:[1,''];return (v/u[0]).toFixed(u[0]>1?1:0)+u[1]}
+function stats(){var el=$('ck-chart'),d=DAILY;if(!el||!d||!W||!W.__cs||W.__sym!==cur)return;
+ var mk=function(id){var x=$(id);if(!x){x=document.createElement('div');x.id=id;el.appendChild(x)}return x},n=d.length,l=d[n-1];
+ var tr=function(i){var x=d[i],p=i?d[i-1].close:x.open;return Math.max(x.high,p)-Math.min(x.low,p)};
+ var atr=n>15?mean(d.slice(n-15,n-1).map(function(x,k){return tr(n-15+k)})):null;
+ var sma=n>=50?mean(d.slice(-50).map(function(x){return x.close})):null;
+ var f=function(k,v,suf,dp,c){return '<span>'+k+' <b class="'+(c||'')+'">'+(v==null?'\u2014':v.toFixed(dp)+suf)+'</b></span>'};
+ var x=atr&&sma!=null?(l.close-sma)/atr:null,lod=atr?(l.close-l.low)/atr*100:null,rg=atr?tr(n-1)/atr*100:null;
+ var html=f('ATR',atr?atr/l.close*100:null,'%',1)+f('ATRx',x,'',1,x==null?'':x<0?'g':x<4?'u':x<7?'a':'d')+f('LoD',lod,'%',0,lod==null?'':lod<=60?'u':lod<=100?'a':'d')+f('Range',rg,'%',0,rg==null?'':rg<70?'u':rg<=100?'a':'d');
+ var set=function(e,s){if(e.innerHTML!==s)e.innerHTML=s};
+ set(mk('ck-vals'),html);var dd=$('ck-atrdd');if(dd)set(dd,html);
+ var past=d.slice(0,-1).filter(function(y){return +y.volume>0}),v=+l.volume>0?+l.volume:null;
+ var avg=function(k,fn){return past.length>=k?mean(past.slice(-k).map(fn)):null},vol=function(y){return +y.volume};
+ var av=avg(VN,vol),a20=avg(20,vol),dv=avg(VN,function(y){return y.volume*y.close}),up=0,dn=0;
+ for(var i=Math.max(1,n-50);i<n;i++){var q=+d[i].volume||0;if(d[i].close>d[i-1].close)up+=q;else if(d[i].close<d[i-1].close)dn+=q}
+ var pc=v&&av?(v/av-1)*100:null,box=mk('ck-vbox');
+ set(box,['Volume: '+sh(v)+(pc==null?'':', '+(pc>0?'+':'')+pc.toFixed(0)+'%'),'Avg Vol('+VN+'): '+sh(av),'Avg $Vol: '+(dv?'$'+sh(dv):'\u2014'),'RVol(20): '+(v&&a20?(v/a20*100).toFixed(0)+'%':'\u2014'),'U/D Ratio: '+(dn?(up/dn).toFixed(2):'\u2014')].map(function(t){return '<span>'+t+'</span>'}).join(''));
+ var top=Math.round((el.clientHeight-(W.timeScale().height()||26))*.82-box.offsetHeight)+'px';if(box.style.top!==top)box.style.top=top;
+ var pn=el.parentNode.querySelector('.ck-set')||document.querySelector('.ck-set');
+ if(pn&&!pn.querySelector('.ck-vn')){var r=document.createElement('div');r.className='ck-sr ck-ext';r.innerHTML='<label>Volume average <select class="ck-vn"><option value="50">50 day</option><option value="20">20 day</option></select></label>';var s=r.querySelector('select');s.value=VN;s.addEventListener('input',function(e){e.stopPropagation();VN=+s.value;try{localStorage.setItem('ckvn',VN)}catch(x){}stats()});pn.insertBefore(r,pn.querySelector('.ck-rs'))}}
+setInterval(function(){if(!document.hidden)stats()},1000);
+(function(){var pop=$('ck-pop');if(!pop)return;var b=document.createElement('button'),dd=document.createElement('div');b.type='button';b.id='ck-atrbtn';b.textContent='ATR \u25be';b.setAttribute('aria-expanded','false');dd.id='ck-atrdd';dd.hidden=true;pop.before(b,dd);
+ var shut=function(){dd.hidden=true;b.setAttribute('aria-expanded','false')};
+ b.onclick=function(e){e.stopPropagation();stats();dd.hidden=!dd.hidden;b.setAttribute('aria-expanded',String(!dd.hidden))};document.addEventListener('click',shut)})();
 function paintAH(p,pc,ph){
  var ac=p*pc/(100+pc);
  EXTQ={s:cur,p:p,lab:ph==='pre'?'Pre':'AH'};applyExt();
  $('ck-ahpx').textContent=p.toFixed(2);
- $('ck-ahsub').innerHTML='<span class="ah-d">Aftermarket</span><span class="ah-p">'+(ph==='pre'?'Pre-Mkt':'After Hr')+'</span><span class="ph-x"> \u00b7 live</span>';
+ $('ck-ahsub').innerHTML='<span class="ah-d">'+(ahPhase()==='Pre-Mkt'?'Pre-market':'Aftermarket')+'</span><span class="ah-p">'+ahPhase()+'</span><span class="ph-x"> \u00b7 live</span>';
  var e=$('ck-ahchg');e.textContent=(ac>0?'+':'')+ac.toFixed(2)+' ('+Math.abs(pc).toFixed(2)+'%)';e.className=cls(pc)}
 function liveBar(p){
  var b=LD.bars,l=b[b.length-1],t=today();
