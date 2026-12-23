@@ -2079,14 +2079,13 @@ header .hbtns{display:none}
 #pg-chart .ck-tf select{border:0;background:var(--panel);color:var(--text);font-family:inherit;font-size:12px;font-weight:500;line-height:16px;padding:2px 4px;border-radius:4px;cursor:pointer}
 #pg-chart .ck-ext label{display:flex;align-items:center;gap:6px;margin-top:4px;cursor:pointer}
 
-/* candle colors, pop-up spacing, small TradingView button */
-#pg-chart{--green:#08a704;--red:#fd0100}
+/* pop-up spacing, TradingView button, tablet search pill */
 #pg-chart .ck-pop{width:24px;height:22px;padding:0;display:inline-flex;align-items:center;justify-content:center}
-#pg-chart .ck-pop img{width:14px;height:14px;display:block}
-html.pop-embed main#pg-chart{padding:4px 0 14px!important}
-html.pop-embed #pg-chart .ck-top,html.pop-embed #pg-chart .ck-tabs{padding-left:8px;padding-right:8px}
-html.pop-embed #pg-chart .ck-card{border-left:0;border-right:0;border-radius:0}
-html.pop-embed #pg-chart .ck-card:first-child>:not(h3){margin-left:0;margin-right:0}
-html.pop-embed #pg-chart .ck-card:first-child>h3+*{margin-top:0}
-#hm-chart-ov .hm-chartwin{padding-left:0;padding-right:0}
-#hm-chart-ov .hm-chartwin .econ-modal-header{padding-left:8px;padding-right:8px}
+#pg-chart .ck-pop img{width:14px;height:14px;display:block;filter:grayscale(1) brightness(.75);opacity:.65}
+html.pop-embed main#pg-chart{padding:8px 8px 14px!important}
+html.pop-embed #pg-chart .ck-card:first-child>:not(h3){margin-left:8px;margin-right:8px}
+html.pop-embed #pg-chart .ck-card:first-child>h3+*{margin-top:6px}
+@media(min-width:701px){
+  #hm-chart-ov .hm-chartwin .econ-modal-header{display:flex;align-items:center;padding-top:7px;padding-bottom:7px;margin-bottom:6px}
+  #hm-chart-ov .hm-search{flex:0 0 152px;width:152px;height:27px;margin:0 8px 0 auto;align-self:center}
+}
