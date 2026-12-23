@@ -2128,3 +2128,15 @@ html.pop-embed #pg-chart{--green:#10b981;--red:#ef5350}
  #ck-atrbtn i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8a8a8a;vertical-align:1px}
  #ck-atrbtn i.u{background:#4fa66d}#ck-atrbtn i.a{background:#e0a33a}#ck-atrbtn i.d{background:#c2303c}
 }
+
+/* v59 */
+#pg-chart #ck-chart>:is(#ck-ohlc,#ck-vals,#ck-vbox,#ck-cx){background:transparent}
+#pg-chart .ck-tf select{text-align:center;text-align-last:center}
+#pg-chart .ck-tfb{display:none;border:0;background:transparent;color:#8a8a8e;font:500 12px/16px inherit;padding:2px 6px;border-radius:4px;cursor:pointer}
+#pg-chart .ck-tfb.on{background:#1f1f22;color:#d0d0d4}
+@media(min-width:600px){#pg-chart .ck-tf select{display:none}#pg-chart .ck-tfb{display:inline-block}}
+@media(max-width:700px) and (orientation:portrait){
+ #ck-vbox:not(.shut) span{pointer-events:auto;cursor:pointer}
+ #pg-chart .ck-card:has(#ck-atrbtn){overflow:visible}
+ #ck-atrbtn i{width:4px;height:4px;margin-right:4px;vertical-align:2px}
+}

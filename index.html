@@ -8,7 +8,7 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=58"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=59"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2183,7 +2183,8 @@ function buildSty(){var d=$('ck-sty');if(!d)return;d.textContent='';
 function buildTF(){buildSty();var d=$('ck-tf');if(!d)return;d.textContent='';
  var sl=document.createElement('select');sl.setAttribute('aria-label','Time frame');
  TFS.forEach(function(t){var o=document.createElement('option');o.value=o.textContent=t;sl.appendChild(o)});sl.value=TF;
- sl.onclick=function(e){e.stopPropagation()};sl.onchange=function(){TF=sl.value;chart(cur);drawTF()};d.appendChild(sl)}
+ sl.onclick=function(e){e.stopPropagation()};sl.onchange=function(){TF=sl.value;chart(cur);drawTF()};d.appendChild(sl);
+ TFS.forEach(function(t){var q=document.createElement('button');q.type='button';q.className='ck-tfb'+(t===TF?' on':'');q.textContent=t;q.onclick=function(e){e.stopPropagation();if(t===TF)return;TF=t;chart(cur);drawTF()};d.appendChild(q)})}
 function maSeries(b,m){var o=[],k=2/(m.p+1),e=null,sum=0;for(var i=0;i<b.length;i++){var c=b[i].close,v=null;
  if(m.t==='s'){sum+=c;if(i>=m.p)sum-=b[i-m.p].close;if(i>=m.p-1)v=sum/m.p}
  else{if(i===m.p-1){var q=0;for(var j=0;j<m.p;j++)q+=b[j].close;e=q/m.p;v=e}else if(i>=m.p){e=c*k+e*(1-k);v=e}}
@@ -2284,8 +2285,8 @@ function stats(){var el=$('ck-chart'),d=DAILY;if(!el||!d||!W||!W.__cs||W.__sym!=
  var av=avg(VN,vol),a20=avg(20,vol),dv=avg(VN,function(y){return y.volume*y.close}),up=0,dn=0;
  for(var i=Math.max(1,n-50);i<n;i++){var q=+d[i].volume||0;if(d[i].close>d[i-1].close)up+=q;else if(d[i].close<d[i-1].close)dn+=q}
  var pc=v&&av?(v/av-1)*100:null,box=mk('ck-vbox');
- set(box,['Vol: '+sh(v)+(pc==null?'':', '+(pc>0?'+':'')+pc.toFixed(0)+'%'),'Avg Vol('+VN+'): '+sh(av),'Avg $Vol: '+(dv?'$'+sh(dv):'\u2014'),'RVol(20): '+(v&&a20?(v/a20*100).toFixed(0)+'%':'\u2014'),'U/D: '+(dn?(up/dn).toFixed(2):'\u2014')].map(function(t){return '<span>'+t+'</span>'}).join('')+'<span class="vt" role="button" tabindex="0">'+(VC0?'Vol \u25b8':'\u25c2')+'</span>');box.classList.toggle('shut',VC0);if(!box.onclick){box.onclick=function(e){if(!e.target.classList.contains('vt'))return;e.stopPropagation();VC0=!VC0;try{localStorage.setItem('ckvc',VC0?'1':'0')}catch(x){}stats()};box.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}}}
- var ab=$('ck-atrbtn'),k=[x==null?'':x<0?'g':x<4?'u':x<7?'a':'d',lod==null?'':lod<=60?'u':lod<=100?'a':'d',rg==null?'':rg<70?'u':rg<=100?'a':'d'],dot=k.indexOf('d')>=0?'d':k.indexOf('')>=0?'g':k.every(function(q){return q==='u'})?'u':'a';if(ab)set(ab,'ATR <i class="'+dot+'"></i> \u25b4');
+ set(box,['Vol: '+sh(v)+(pc==null?'':', '+(pc>0?'+':'')+pc.toFixed(0)+'%'),'Avg Vol('+VN+'): '+sh(av),'Avg $Vol: '+(dv?'$'+sh(dv):'\u2014'),'RVol(20): '+(v&&a20?(v/a20*100).toFixed(0)+'%':'\u2014'),'U/D: '+(dn?(up/dn).toFixed(2):'\u2014')].map(function(t){return '<span>'+t+'</span>'}).join('')+'<span class="vt" role="button" tabindex="0">'+(VC0?'Vol \u25b8':'\u25c2')+'</span>');box.classList.toggle('shut',VC0);if(!box.onclick){box.onclick=function(e){if(!e.target.classList.contains('vt')&&(VC0||!matchMedia('(max-width:700px) and (orientation:portrait)').matches))return;e.stopPropagation();VC0=!VC0;try{localStorage.setItem('ckvc',VC0?'1':'0')}catch(x){}stats()};box.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}}}
+ var ab=$('ck-atrbtn'),k=[x==null?'':x<0?'g':x<4?'u':x<7?'a':'d',lod==null?'':lod<=60?'u':lod<=100?'a':'d',rg==null?'':rg<70?'u':rg<=100?'a':'d'],dot=k.indexOf('d')>=0?'d':k.indexOf('')>=0?'g':k.every(function(q){return q==='u'})?'u':'a';if(ab)set(ab,'<i class="'+dot+'"></i>ATR \u25b4');
  var cx=$('ck-cx');if(document.documentElement.classList.contains('pop-embed')){if(!cx){cx=mk('ck-cx');cx.textContent='\u00d7';cx.setAttribute('role','button');cx.setAttribute('aria-label','Close chart');cx.onclick=function(e){e.stopPropagation();var t=null;try{t=parent.document.getElementById('hm-chart-x')}catch(_){}if(t)t.click();else window.close()}}cx.style.width=(W.priceScale('right').width()||50)+'px';cx.style.height=(W.timeScale().height()||26)+'px'}
  var top=Math.round((el.clientHeight-(W.timeScale().height()||26))*.82-box.offsetHeight)+'px';if(box.style.top!==top)box.style.top=top;
  var pn=el.parentNode.querySelector('.ck-set')||document.querySelector('.ck-set');
@@ -2516,7 +2517,7 @@ document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.targ
     var fr=document.createElement('iframe'),shown=false;fr.id='hm-chart-fr';fr.title='Chart';fr.setAttribute('allowfullscreen','');
     fr.style.cssText='display:block;width:100%;height:100%;border:0;opacity:0;transition:opacity .15s ease';
     function showFr(){if(shown)return;shown=true;fr.style.opacity='1'}
-    fr.addEventListener('load',function(){setTimeout(showFr,450)});setTimeout(showFr,4000);
+    var poll=setInterval(function(){var d=null;try{d=fr.contentDocument}catch(e){}var n=d&&d.getElementById('ck-note');if(shown||!fr.isConnected){clearInterval(poll);return}if(d&&(d.querySelector('#ck-chart .ck-ohlc')||(n&&n.textContent))){clearInterval(poll);setTimeout(showFr,200)}},100);setTimeout(showFr,6000);
     var u=new URL(location.href);u.search='?pop='+encodeURIComponent(s)+'&v='+BUILD;u.hash='';fr.src=u.href;
     if(old&&old.parentNode)old.parentNode.replaceChild(fr,old);else if(body)body.appendChild(fr);
     ov.style.display='flex'};
