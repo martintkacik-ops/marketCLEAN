@@ -2285,3 +2285,17 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
 .ck-dmenu .ck-dclear{color:#f87171;border-top:1px solid #3a3a3f}
 #pg-chart .ck-dlayer{position:absolute;left:0;top:0;z-index:20;touch-action:none;cursor:crosshair}
 #pg-chart .ck-ddel{position:absolute;left:42px;bottom:60px;z-index:21;padding:4px 10px;border:1px solid #3a3a3f;border-radius:6px;background:#18181b;color:#f87171;font-size:12px}
+
+/* v75: drawing layer stays see-through (the pop-up's ".ck-chart>div" rule painted it solid) */
+#pg-chart #ck-chart>.ck-dlayer{background:transparent}
+/* v75: settings and ATR drop-downs get the same glow as the pop-up chart */
+#pg-chart .ck-set,#pg-chart #ck-atrdd{box-shadow:0 0 40px 10px rgba(120,120,128,.34),0 22px 64px 6px rgba(0,0,0,.95)}
+:root[data-theme="light"] #pg-chart .ck-set,:root[data-theme="light"] #pg-chart #ck-atrdd{box-shadow:0 0 18px 2px rgba(0,0,0,.18),0 14px 40px rgba(0,0,0,.25)}
+/* v75: phones and tablets - volume labels can be collapsed (collapsed by default) */
+@media (pointer:coarse),(max-width:700px){
+ #ck-vbox .vt{display:inline-block;pointer-events:auto;cursor:pointer;padding:1px 8px}
+ #ck-vbox.shut span:not(.vt){display:none}
+ #ck-vbox:not(.shut) span{pointer-events:auto;cursor:pointer}
+}
+/* v75: wider grab area for the thin pop-up scroll bar */
+.pop-sbar::before{content:"";position:absolute;top:0;bottom:0;right:-2px;width:18px}
