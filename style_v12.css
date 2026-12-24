@@ -2249,3 +2249,8 @@ header .hsbox.sybox{margin-right:30px}
 @media(max-width:700px) and (orientation:portrait){
   header .hsbox.sybox{max-width:120px;margin-right:90px}
 }
+
+/* v69: pop-up chart floats above the page: rounded, thin light edge, soft white glow */
+#hm-chart-ov .hm-chartwin{border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;box-shadow:0 0 18px 2px rgba(255,255,255,.13),0 14px 40px rgba(0,0,0,.65)}
+:root[data-theme="light"] #hm-chart-ov .hm-chartwin{border-color:rgba(0,0,0,.12);box-shadow:0 0 18px 2px rgba(0,0,0,.18),0 14px 40px rgba(0,0,0,.25)}
+@media(max-width:700px){#hm-chart-ov .hm-chartwin{width:calc(100vw - 20px)}}
