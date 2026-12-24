@@ -2308,3 +2308,13 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
 #pg-chart .ck-set,#pg-chart #ck-atrdd,.ck-dmenu{background:var(--bg)}
 .ck-dmenu{min-width:0;width:max-content;padding:4px 10px}
 .ck-dmenu button{white-space:nowrap}
+
+/* v78: the pop-up's ".ck-chart>div" rule was overriding the settings background */
+#pg-chart #ck-chart>.ck-set{background:var(--bg);width:200px}
+/* v78: short legend strokes; dashed ones show exactly 3 dashes */
+#pg-chart .ck-nmb i{width:16px}
+#pg-chart .ck-nmb i.x{border-top-style:solid;-webkit-mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 6px);mask:repeating-linear-gradient(90deg,#000 0 4px,transparent 4px 6px)}
+/* v78: smaller grey close button on the pop-up chart, slightly larger touch area */
+#hm-chart-ov .hm-chartwin #hm-chart-x{flex:0 0 34px;width:34px;height:34px;color:#8a8a8e}
+#hm-chart-ov .hm-chartwin #hm-chart-x:hover{color:var(--text)}
+#hm-chart-ov .hm-chartwin #hm-chart-x svg{width:13px;height:13px}
