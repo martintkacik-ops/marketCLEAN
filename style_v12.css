@@ -2231,3 +2231,10 @@ html[data-sync="off"] .syb .ar{stroke:#8a8a8e}
 .rtk .rtc.pos{color:var(--green)}.rtk .rtc.neg{color:var(--red)}
 #pg-chart .ck-credit{margin:10px 0 4px;text-align:right;font-size:10px;color:var(--muted)}
 #pg-chart .ck-credit a{color:inherit}
+
+/* v67: two-arrow sync icon; colour shows status, spins while syncing */
+.syb svg{width:17.5px;height:17.5px;fill:none;stroke:#22a06b;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+html[data-sync="saving"] .syb svg{stroke:#e2a400;animation:sybspin 1s linear infinite}
+html[data-sync="err"] .syb svg{stroke:#d64545}
+html[data-sync="off"] .syb svg{stroke:#8a8a8e}
+@keyframes sybspin{to{transform:rotate(360deg)}}
