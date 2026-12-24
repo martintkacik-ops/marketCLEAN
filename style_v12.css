@@ -2288,9 +2288,13 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
 
 /* v75: drawing layer stays see-through (the pop-up's ".ck-chart>div" rule painted it solid) */
 #pg-chart #ck-chart>.ck-dlayer{background:transparent}
-/* v75: settings and ATR drop-downs get the same glow as the pop-up chart */
-#pg-chart .ck-set,#pg-chart #ck-atrdd{box-shadow:0 0 40px 10px rgba(120,120,128,.34),0 22px 64px 6px rgba(0,0,0,.95)}
-:root[data-theme="light"] #pg-chart .ck-set,:root[data-theme="light"] #pg-chart #ck-atrdd{box-shadow:0 0 18px 2px rgba(0,0,0,.18),0 14px 40px rgba(0,0,0,.25)}
+/* v76: settings, ATR and drawing-tool boxes share one soft, short-reach glow */
+#pg-chart .ck-set,#pg-chart #ck-atrdd,.ck-dmenu{box-shadow:0 0 12px 1px rgba(120,120,128,.3),0 6px 18px rgba(0,0,0,.75)}
+:root[data-theme="light"] #pg-chart .ck-set,:root[data-theme="light"] #pg-chart #ck-atrdd,:root[data-theme="light"] .ck-dmenu{box-shadow:0 0 8px rgba(0,0,0,.14),0 5px 14px rgba(0,0,0,.2)}
+/* v76: drawing-tool box matches the settings window */
+.ck-dmenu{background:#141417;border:1px solid #2a2a2e;border-radius:8px;padding:6px 12px;color:#e6e6e6;font-size:12px}
+.ck-dmenu button{padding:0;min-height:30px;color:inherit;font:inherit}
+.ck-dmenu .ck-dclear{color:#f87171;border-top:1px solid #2a2a2e;margin-top:4px}
 /* v75: phones and tablets - volume labels can be collapsed (collapsed by default) */
 @media (pointer:coarse),(max-width:700px){
  #ck-vbox .vt{display:inline-block;pointer-events:auto;cursor:pointer;padding:1px 8px}
