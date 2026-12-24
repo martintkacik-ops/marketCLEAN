@@ -2182,3 +2182,24 @@ html.pop-embed #pg-chart{--green:#10b981;--red:#ef5350}
 #pg-chart .ck-tabs .ck-chips .ck-ind{display:inline-block;line-height:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pg-chart .ck-tabs .ck-starw .ck-star{height:17px;padding:0 5px;font-size:10px}
 #pg-chart .ck-tabs .ck-starw .ck-star .ic{width:10px;height:10px}
+
+/* v64: cloud sync button beside search fields; recent tickers */
+.sybox{position:relative}
+span.sybox{display:inline-flex;align-items:center;margin-right:32px}
+.syb,main .sybox .syb{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:4px;width:26px;height:22px;min-height:0;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted)}
+.syb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.syb i{position:absolute;right:2px;bottom:3px;width:6px;height:6px;border-radius:50%;background:#8a8a8e}
+html[data-sync="saving"] .syb i{background:#e2a400}
+html[data-sync="err"] .syb i{background:#d64545}
+html[data-sync="off"] .syb i{background:none;border:1px solid #8a8a8e;box-sizing:border-box}
+main .controls .sybox input#search,main .controls .sybox input#wsearch,main .controls .sybox input#hsearch{width:78px}
+header .hsbox.sybox{width:110px;margin-right:32px}
+@media(max-width:700px){header .hsbox.sybox{width:auto;max-width:142px;margin-right:30px}}
+.hm-chartwin .hm-search.sybox{flex:0 1 142px;margin-right:38px}
+.side .sbox.sybox{width:75%}
+.side.collapsed .sbox .syb{display:none}
+@media(max-width:700px){.side.collapsed .sbox .syb{display:flex}}
+.rtk{position:fixed;z-index:10001;width:90px;display:flex;flex-direction:column;padding:3px;background:var(--panel);border:1px solid var(--border);border-radius:6px}
+.rtk[hidden]{display:none}
+.rtk button{border:0;border-radius:4px;background:none;color:var(--muted);font:500 12px system-ui,sans-serif;text-align:left;padding:7px 8px;cursor:pointer}
+.rtk button:hover,.rtk button:active{background:#3a3a3f;color:#fff}
