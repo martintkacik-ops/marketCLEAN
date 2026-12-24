@@ -2254,3 +2254,7 @@ header .hsbox.sybox{margin-right:30px}
 #hm-chart-ov .hm-chartwin{border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;box-shadow:0 0 18px 2px rgba(255,255,255,.13),0 14px 40px rgba(0,0,0,.65)}
 :root[data-theme="light"] #hm-chart-ov .hm-chartwin{border-color:rgba(0,0,0,.12);box-shadow:0 0 18px 2px rgba(0,0,0,.18),0 14px 40px rgba(0,0,0,.25)}
 @media(max-width:700px){#hm-chart-ov .hm-chartwin{width:calc(100vw - 20px)}}
+
+/* v70: pop-up page fills its frame, so no side-menu colour strip shows along the bottom */
+html.pop-embed .app,html.pop-embed .content{background:var(--bg)!important;height:100dvh!important;min-height:0;margin:0!important;padding:0!important}
+html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;margin:0!important;box-sizing:border-box}
