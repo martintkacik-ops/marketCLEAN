@@ -2303,3 +2303,8 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
 }
 /* v75: wider grab area for the thin pop-up scroll bar */
 .pop-sbar::before{content:"";position:absolute;top:0;bottom:0;right:-2px;width:18px}
+
+/* v77: page background colour; drawing-tool box only as wide as its longest label */
+#pg-chart .ck-set,#pg-chart #ck-atrdd,.ck-dmenu{background:var(--bg)}
+.ck-dmenu{min-width:0;width:max-content;padding:4px 10px}
+.ck-dmenu button{white-space:nowrap}
