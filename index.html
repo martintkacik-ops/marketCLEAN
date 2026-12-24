@@ -2299,7 +2299,7 @@ function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=Ligh
  var pop=document.documentElement.classList.contains('pop-embed'),CU=UP,CD=DN;
  var cs=curSty()==='bars'?W.addSeries(L.BarSeries,{upColor:CU,downColor:CD,thinBars:false}):W.addSeries(L.CandlestickSeries,{upColor:CU,downColor:CD,borderVisible:false,wickUpColor:CU,wickDownColor:CD});
  cs.setData(b.map(function(x){return {time:x.date,open:x.open,high:x.high,low:x.low,close:x.close}}));
- drawInit(W,cs,b,s,el);
+ drawInit(W,cs,b,cur,$('ck-chart'));
  W.__cs=cs;W.__tf=TF;W.__sym=cur;
  var oh=$('ck-ohlc');if(!oh){oh=document.createElement('div');oh.id='ck-ohlc';oh.className='ck-ohlc';$('ck-chart').appendChild(oh)}
  var ix={};b.forEach(function(x,i){ix[x.date]=i});var f2=function(v){return v==null?'\u2014':v.toFixed(2)};
