@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><script>if(/[?&]pop=/.test(location.search)){document.documentElement.className+=' pop-embed pop-wait';try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mp-theme')||'dark')}catch(e){}}</script>
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}</style>
-<script>var BUILD=57;
+<script>var BUILD=58;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -8,7 +8,7 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=62"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=63"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2265,7 +2265,7 @@ function setLogo(s){var el=$('ck-logo');el.className='ck-logo';el.textContent=s.
  im.src='https://logoapi.sh/ticker/'+encodeURIComponent(s)+'.svg?shape=square'}
 function capLbl(n){n=+n;if(!isFinite(n)||n<=0)return null;return n<5e7?'Nano':n<3e8?'Micro':n<2e9?'Small':n<1e10?'Mid':n<2e11?'Large':'Mega'}
 function info(s,d){prof(s,d).then(function(p){return p?withDesc(s,p):p}).then(function(p){if(cur!==s||!p)return;ABOUT={s:s,p:p};profPanel(p);if(!$('ck-nm').textContent)$('ck-nm').textContent=nameFor(s,p.name);var ch=$('ck-chips');ch.textContent='';
- [p.type,p.sector,p.industry,p.country,capLbl(p.mcap),p.exchange].forEach(function(t){if(!t)return;var c=document.createElement('span');c.className='ck-chip';c.textContent=t;ch.appendChild(c)});
+ [p.type,p.sector,p.industry,p.country,capLbl(p.mcap),p.exchange].forEach(function(t){if(!t)return;var c=document.createElement('span');c.className='ck-chip';c.textContent=t;ch.appendChild(c);if(t===p.industry){c.classList.add('ck-ind');c.title=t;var x=document.createElement('canvas').getContext('2d'),f=getComputedStyle(c);x.font=f.fontWeight+' '+f.fontSize+' '+f.fontFamily;c.style.maxWidth=Math.ceil(x.measureText('Biotechnology: Biological Products').width)+15+'px'}});
 })}
 function go(s){s=(s||tk.textContent).trim().toUpperCase().replace(/^\$/,'')||'QQQ';cur=s;tk.textContent=s;setLogo(s);$('ck-ttltk').textContent=s;$('ck-nm').textContent=nameFor(s);$('ck-prof').innerHTML='';$('ck-chips').textContent='';
  chart(s);starSync();wlClose();if(window.liveResub)window.liveResub();$('ck-asof').textContent='Loading\u2026';$('ck-note').textContent='';
@@ -2412,9 +2412,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')wlClose()});
  hg.addEventListener('keydown',function(e){if(e.key==='Escape'){hg.value='';hg.blur();return}if(e.key!=='Enter')return;var q=hg.value.trim().toUpperCase().replace(/^\$/,'');if(!q)return;
   if(!document.getElementById('pg-chart').hidden){tk.textContent=q;go(q)}else{showPage('market');window.vwSearch&&window.vwSearch(q)}hg.value='';hg.blur()})})();
 function syncH(){var g=document.querySelector('#pg-chart .ck-grid');if(!g)return;var cc=g.children[0],sc=g.children[1],ce=$('ck-chart');if(!cc||!sc||!ce)return;
+ /* tablet landscape: chart and volume end at the bottom of the screen */
+ if(window.matchMedia('(orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px)').matches){
+  if(!ce.offsetHeight)return;var top=ce.getBoundingClientRect().top;for(var p=ce.parentElement;p;p=p.parentElement)top+=p.scrollTop;
+  var nt=$('ck-note'),fit=Math.max(240,Math.floor(window.innerHeight-top-(nt?nt.offsetHeight:0)-8));
+  if(Math.abs(fit-ce.offsetHeight)>1)ce.style.setProperty('height',fit+'px','important');return}
  if(window.innerWidth<=1100){ce.style.height='';return}
+ ce.style.removeProperty('height');
  if(!sc.offsetHeight||!cc.offsetHeight)return;var extra=cc.offsetHeight-ce.offsetHeight,t=sc.offsetHeight-extra;if(t>=240&&Math.abs(t-ce.offsetHeight)>1)ce.style.height=t+'px'}
-(function(){var g=document.querySelector('#pg-chart .ck-grid');if(g&&window.ResizeObserver){var ro=new ResizeObserver(syncH);ro.observe(g.children[1])}window.addEventListener('resize',syncH)})();
+(function(){var g=document.querySelector('#pg-chart .ck-grid');if(g&&window.ResizeObserver){var ro=new ResizeObserver(syncH);ro.observe(g.children[1]);ro.observe(pg)}window.addEventListener('resize',syncH)})();
 var sp=window.showPage;window.showPage=function(p){sp.apply(this,arguments);if(p==='chart')setTimeout(function(){show();starSync()},0);else started=false;closeAbout();wlClose()};
 window.chartGo=function(s){showPage('chart');go(s)};
 new MutationObserver(function(){if(!pg.hidden&&cur)chart(cur)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

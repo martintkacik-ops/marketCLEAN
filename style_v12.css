@@ -2176,3 +2176,9 @@ html.pop-embed #pg-chart{--green:#10b981;--red:#ef5350}
 #pg-chart h3 .ck-tfm button{padding:5px 0;line-height:16px;text-align:center;color:#8a8a8e}
 #pg-chart h3 .ck-tfm button.on{background:#3a3a3f;color:#fff}
 @media(min-width:600px){#pg-chart .ck-tfdd{display:none}}
+
+/* v63: smaller header pills and watchlist star */
+#pg-chart .ck-tabs .ck-chips .ck-chip{height:17px;padding:0 6px;font-size:10px}
+#pg-chart .ck-tabs .ck-chips .ck-ind{display:inline-block;line-height:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pg-chart .ck-tabs .ck-starw .ck-star{height:17px;padding:0 5px;font-size:10px}
+#pg-chart .ck-tabs .ck-starw .ck-star .ic{width:10px;height:10px}
