@@ -2275,3 +2275,13 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
  #pg-chart #ck-sty{order:3}
  #pg-chart #ck-atrbtn{margin:0 0 0 auto}
 }
+
+/* v74: drawing tools */
+#pg-chart #ck-pen{order:9}
+#pg-chart #ck-pen.on{background:#3a3a3f;color:#fff}
+.ck-dmenu{position:fixed;z-index:3000;min-width:140px;padding:4px;background:#18181b;border:1px solid #3a3a3f;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.8)}
+.ck-dmenu[hidden],#pg-chart .ck-ddel[hidden]{display:none}
+.ck-dmenu button{display:block;width:100%;padding:9px 10px;border:0;background:none;color:#e4e4e7;font-size:13px;text-align:left;cursor:pointer}
+.ck-dmenu .ck-dclear{color:#f87171;border-top:1px solid #3a3a3f}
+#pg-chart .ck-dlayer{position:absolute;left:0;top:0;z-index:20;touch-action:none;cursor:crosshair}
+#pg-chart .ck-ddel{position:absolute;left:42px;bottom:60px;z-index:21;padding:4px 10px;border:1px solid #3a3a3f;border-radius:6px;background:#18181b;color:#f87171;font-size:12px}
