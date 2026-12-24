@@ -36,6 +36,7 @@ SAVE_EVERY = 25
 MAX_SENTENCES = 3
 MAX_CHARS = 450
 RETRY_DAYS = 30
+MAX_FAILS = 10         # errors in a row before giving up (Yahoo is blocking or down)
 
 ABBR = re.compile(r"\b(Inc|Corp|Co|Ltd|LLC|Plc|PLC|Mr|Ms|Mrs|Dr|St|No|vs|etc|Jr|Sr)\.")
 ABBR2 = re.compile(r"\b(U\.S|U\.K|U\.N|E\.U|L\.P|S\.A|N\.V|A\.G)\.")
@@ -100,6 +101,8 @@ def tickers():
 
 def fetch_one(sym):
     info = yf.Ticker(sym.replace(".", "-")).info or {}      # Yahoo writes BRK.B as BRK-B
+    if not info.get("quoteType"):                           # empty reply = blocked, not "no text"
+        raise RuntimeError("empty reply from Yahoo")
     return shorten(info.get("longBusinessSummary") or "")
 
 
@@ -109,7 +112,10 @@ def main():
     miss = load_json(MISS, {})
     now = time.time()
     todo = []
-    for t in tickers():
+    every = tickers()
+    if not every:
+        sys.exit(f"no tickers found: check {', '.join(str(p) for p in SOURCES)}")
+    for t in every:
         if t in desc and not REFRESH:
             continue
         if t in miss and now - miss[t] < RETRY_DAYS * 86400 and not REFRESH:
@@ -117,20 +123,27 @@ def main():
         todo.append(t)
     print(f"{len(desc)} stored, {len(todo)} to fetch, doing up to {MAX_PER_RUN}")
 
-    done = 0
+    done = fails = 0
     for sym in todo[:MAX_PER_RUN]:
         try:
             text = fetch_one(sym)
+            fails = 0
         except Exception as e:
             msg = str(e)
-            if "429" in msg or "Too Many" in msg or "rate" in msg.lower():
+            if "429" in msg or "Too Many" in msg or "rate limit" in msg.lower():
                 print(f"rate limited at {sym} - stopping; run again later")
                 break
             if "404" in msg or "Not Found" in msg:
                 print(f"{sym}: not found on Yahoo, skipping")
-            else:
+                text, fails = "", 0
+            else:                                   # temporary error: NOT saved as a miss, retried next run
                 print(f"{sym}: error {msg[:80]}")
-            text = ""
+                fails += 1
+                if fails >= MAX_FAILS:
+                    print("too many errors in a row - stopping")
+                    break
+                time.sleep(DELAY)
+                continue
         if text:
             desc[sym] = text
             miss.pop(sym, None)
@@ -146,6 +159,8 @@ def main():
     save_json(OUT, desc)
     save_json(MISS, miss)
     print(f"finished: {done} fetched this run, {len(desc)} descriptions in {OUT.name}")
+    if todo and not done:
+        sys.exit("nothing was fetched - see the messages above")   # makes a scheduled job show as failed
 
 
 if __name__ == "__main__":
