@@ -2251,10 +2251,17 @@ header .hsbox.sybox{margin-right:30px}
 }
 
 /* v69: pop-up chart floats above the page: rounded, thin light edge, soft white glow */
-#hm-chart-ov .hm-chartwin{border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;box-shadow:0 0 18px 2px rgba(255,255,255,.13),0 14px 40px rgba(0,0,0,.65)}
+#hm-chart-ov .hm-chartwin{border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 0 28px 6px rgba(105,105,112,.22),0 18px 50px rgba(0,0,0,.85)}
 :root[data-theme="light"] #hm-chart-ov .hm-chartwin{border-color:rgba(0,0,0,.12);box-shadow:0 0 18px 2px rgba(0,0,0,.18),0 14px 40px rgba(0,0,0,.25)}
 @media(max-width:700px){#hm-chart-ov .hm-chartwin{width:calc(100vw - 20px)}}
 
 /* v70: pop-up page fills its frame, so no side-menu colour strip shows along the bottom */
 html.pop-embed .app,html.pop-embed .content{background:var(--bg)!important;height:100dvh!important;min-height:0;margin:0!important;padding:0!important}
 html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;margin:0!important;box-sizing:border-box}
+
+/* v71: phone portrait - fixed-width time frame button; single candle/bar button */
+@media(max-width:700px) and (orientation:portrait){
+ #pg-chart .ck-tf .ck-tfcur{width:52px;padding-left:0;padding-right:0;white-space:nowrap;text-align:center}
+ #pg-chart .ck-sty .ck-sty1{gap:2px;padding:2px 5px}
+ #pg-chart .ck-sty .ck-sty1 svg{width:7px;height:14px}
+}

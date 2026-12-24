@@ -8,7 +8,7 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=70"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=71"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2194,8 +2194,15 @@ function drawTF(){if(!DAILY)return;var tf=TF,sym=cur,nt=$('ck-note');
  if(tf==='1w'){nt.textContent='';plot(weekly(DAILY));return}
  nt.textContent='Loading '+tf+'\u2026';var m=IVMAP[tf];
  barsIV(sym,m[0],m[1]).then(function(b){if(cur!==sym||TF!==tf)return;nt.textContent='';if(tf==='4h')b=agg4h(b);IB=b;IBK=sym+'|'+tf;plot(b)}).catch(function(e){if(cur!==sym||TF!==tf)return;nt.textContent=tf+': '+e.message})}
+/* phone portrait: one candle/bar button; bars by default on 1d and 1w */
+var PH=matchMedia('(max-width:700px) and (orientation:portrait)'),OV={};try{OV=JSON.parse(localStorage.getItem('ckstyletf'))||{}}catch(e){}
+function curSty(){return PH.matches?OV[TF]||(TF==='1d'||TF==='1w'?'bars':'candles'):STY}
+if(PH.addEventListener)PH.addEventListener('change',function(){if(DAILY){chart(cur);drawTF()}});
 function buildSty(){var d=$('ck-sty');if(!d)return;d.textContent='';
  var IC={candles:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 1.5v13M11.5 1.5v13" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="4.5" width="4" height="6" fill="currentColor"/><rect x="9.5" y="3.5" width="4" height="7" fill="currentColor"/></svg>',bars:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5v13M4 5H2M4 11h2M12 1.5v13M12 4h-2M12 10h2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'};
+ if(PH.matches){var t=document.createElement('button'),on=curSty()==='bars';t.type='button';t.className='ck-sty1'+(on?' on':'');t.title='OHLC bars';t.setAttribute('aria-label','OHLC bars');t.setAttribute('aria-pressed',String(on));
+  t.innerHTML=IC.candles.replace('viewBox="0 0 16 16"','viewBox="1 0 8 16"').replace(/<path d="M4.5 1.5v13M11.5 1.5v13"/,'<path d="M4.5 1.5v13"').replace(/<rect x="9.5"[^>]*>/,'')+IC.bars.replace('viewBox="0 0 16 16"','viewBox="8 0 8 16"').replace('M4 1.5v13M4 5H2M4 11h2','');
+  t.onclick=function(e){e.stopPropagation();OV[TF]=on?'candles':'bars';try{localStorage.setItem('ckstyletf',JSON.stringify(OV))}catch(x){}chart(cur);drawTF()};d.appendChild(t);return}
  [['candles','Candlesticks'],['bars','OHLC bars']].forEach(function(o){var b=document.createElement('button');b.type='button';b.title=o[1];b.setAttribute('aria-label',o[1]);b.innerHTML=IC[o[0]];if(STY===o[0])b.className='on';
   b.onclick=function(e){e.stopPropagation();if(STY===o[0])return;STY=o[0];try{localStorage.setItem('ckstyle',STY)}catch(x){}chart(cur);drawTF()};d.appendChild(b)})}
 function buildTF(){buildSty();var d=$('ck-tf');if(!d)return;d.textContent='';
@@ -2224,7 +2231,7 @@ function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=Ligh
   W.priceScale('ext').applyOptions({scaleMargins:{top:0,bottom:0}});
   sh.setData(b.map(function(x){var m=x.date%86400;return m<34200||m>=57600?{time:x.date,value:1}:{time:x.date}}))}
  var pop=document.documentElement.classList.contains('pop-embed'),CU=UP,CD=DN;
- var cs=STY==='bars'?W.addSeries(L.BarSeries,{upColor:CU,downColor:CD,thinBars:false}):W.addSeries(L.CandlestickSeries,{upColor:CU,downColor:CD,borderVisible:false,wickUpColor:CU,wickDownColor:CD});
+ var cs=curSty()==='bars'?W.addSeries(L.BarSeries,{upColor:CU,downColor:CD,thinBars:false}):W.addSeries(L.CandlestickSeries,{upColor:CU,downColor:CD,borderVisible:false,wickUpColor:CU,wickDownColor:CD});
  cs.setData(b.map(function(x){return {time:x.date,open:x.open,high:x.high,low:x.low,close:x.close}}));
  W.__cs=cs;W.__tf=TF;W.__sym=cur;
  var oh=$('ck-ohlc');if(!oh){oh=document.createElement('div');oh.id='ck-ohlc';oh.className='ck-ohlc';$('ck-chart').appendChild(oh)}
