@@ -8,7 +8,7 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=71"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=73"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2125,7 +2125,8 @@ function fill(d){
  layoutSt(L_,R_)
 }
 function empty(msg){$('ck-ahpx').textContent='\u2014';$('ck-ahsub').innerHTML='<span class="ah-d">Aftermarket</span><span class="ah-p">After Hr</span>';$('ck-ahchg').textContent='';$('ck-px').textContent='\u2014';$('ck-chg').textContent='';$('ck-sub').textContent='';$('ck-asof').textContent=msg;$('ck-nm').textContent='';
- layoutSt(sec('Size &amp; Volume')+row('Price',null)+row('Volume',null)+row('Avg Vol (50D)',null),sec('Range &amp; Performance')+row('ADR%',null)+row('ATR',null)+row('52W High',null))}
+ var z=function(t,l){return sec(t)+l.split('|').map(function(n){return row(n,null)}).join('')};
+ layoutSt(z('Size &amp; Volume','Price|Volume|Avg Vol (50D)|Avg $ Vol (50D)|Rel Volume'),z('Relative Strength','RS Rating|Industry RS'),z('Performance','1 Week|1 Month|3 Months|6 Months|YTD|1 Year'),z('Range &amp; Volatility','ADR% (20D)|ATR (14)|ATR %|52W High|From 52W High|52W Low'),z('MAs','vs 10D SMA|vs 20D SMA|vs 50D SMA|vs 200D SMA'))}
 var MAS=[{n:'10 EMA',t:'e',p:10,c:'#2dd4bf',d:1,w:1},{n:'21 EMA',t:'e',p:21,c:'#facc15',d:0,w:1},{n:'50 SMA',t:'s',p:50,c:'#fb923c',d:0,w:1},{n:'200 SMA',t:'s',p:200,c:'#ef4444',d:1,w:1}];
 var MSET=(function(){var d=MAS.map(function(m){return {show:true,c:m.c,op:1}});try{var x=JSON.parse(localStorage.getItem('ckma'));if(x&&x.length===d.length&&x.every(function(v){return v&&/^#[0-9a-f]{6}$/i.test(v.c)&&v.op>=.1&&v.op<=1}))d=x}catch(e){}return d})();
 var MSER=[];
@@ -2275,7 +2276,7 @@ function prof(s,d){var p=pickProf(d||{});if(p.sector||p.industry)return Promise.
   try{var c=JSON.parse(localStorage.getItem('ckpf_'+s));if(c&&Date.now()-c.t<864e5){PROF[s]=c.p;return c.p}}catch(e){}
   return fmpProf(s,p)})}
 function bigN(n){n=+n;if(!isFinite(n)||n<=0)return null;var u=[[1e12,'T'],[1e9,'B'],[1e6,'M']];for(var i=0;i<u.length;i++)if(n>=u[i][0])return (n/u[i][0]).toFixed(2)+u[i][1];return n.toLocaleString()}
-function profPanel(p){var h='',r=[['Type',p.type],['Sector',p.sector],['Industry',p.industry],['Exchange',p.exchange],['Country',p.country],['Mkt Cap',bigN(p.mcap)],['Shares',bigN(p.shares)]].filter(function(x){return x[1]});if(r.length)h=sec('Profile')+r.map(function(x){var q=row(x[0],String(x[1]).replace(/&/g,'&amp;').replace(/</g,'&lt;'));return (x[0]==='Sector'||x[0]==='Industry')?q.replace('class="ck-r"','class="ck-r ck-plain"'):q}).join('');$('ck-prof').innerHTML=h}
+function profPanel(p){var h='',r=[['Type',p.type],['Sector',p.sector],['Industry',p.industry],['Exchange',p.exchange],['Country',p.country],['Mkt Cap',bigN(p.mcap)],['Shares',bigN(p.shares)]];h=sec('Profile')+r.map(function(x){var q=row(x[0],!x[1]?null:String(x[1]).replace(/&/g,'&amp;').replace(/</g,'&lt;'));return (x[0]==='Sector'||x[0]==='Industry')?q.replace('class="ck-r"','class="ck-r ck-plain"'):q}).join('');$('ck-prof').innerHTML=h}
 function setLogo(s){var el=$('ck-logo');el.className='ck-logo';el.textContent=s.charAt(0);var im=new Image();im.alt='';
  im.onload=function(){if(cur!==s)return;el.textContent='';el.classList.add('has');el.appendChild(im)};im.onerror=function(){};
  im.src='https://logoapi.sh/ticker/'+encodeURIComponent(s)+'.svg?shape=square'}
@@ -2283,7 +2284,7 @@ function capLbl(n){n=+n;if(!isFinite(n)||n<=0)return null;return n<5e7?'Nano':n<
 function info(s,d){prof(s,d).then(function(p){return p?withDesc(s,p):p}).then(function(p){if(cur!==s||!p)return;ABOUT={s:s,p:p};profPanel(p);if(!$('ck-nm').textContent)$('ck-nm').textContent=nameFor(s,p.name);var ch=$('ck-chips');ch.textContent='';
  [p.type,p.sector,p.industry,p.country,capLbl(p.mcap),p.exchange].forEach(function(t){if(!t)return;var c=document.createElement('span');c.className='ck-chip';c.textContent=t;ch.appendChild(c);if(t===p.industry){c.classList.add('ck-ind');c.title=t;var x=document.createElement('canvas').getContext('2d'),f=getComputedStyle(c);x.font=f.fontWeight+' '+f.fontSize+' '+f.fontFamily;c.style.maxWidth=Math.ceil(x.measureText('Biotechnology: Biological Products').width)+15+'px'}});
 })}
-function go(s){s=(s||tk.textContent).trim().toUpperCase().replace(/^\$/,'')||'QQQ';cur=s;tk.textContent=s;setLogo(s);$('ck-ttltk').textContent=s;$('ck-nm').textContent=nameFor(s);$('ck-prof').innerHTML='';$('ck-chips').textContent='';
+function go(s){s=(s||tk.textContent).trim().toUpperCase().replace(/^\$/,'')||'QQQ';cur=s;tk.textContent=s;setLogo(s);$('ck-ttltk').textContent=s;$('ck-nm').textContent=nameFor(s);profPanel({});$('ck-chips').textContent='';
  chart(s);starSync();wlClose();if(window.liveResub)window.liveResub();$('ck-asof').textContent='Loading\u2026';$('ck-note').textContent='';
  bars(s).then(function(d){if(cur!==s)return;fill(d);LD=d;LS=s;DAILY=d.bars;drawTF();info(s,d)}).catch(function(e){if(cur!==s)return;empty('Stats unavailable');$('ck-note').textContent='Stats unavailable for '+s+' ('+e.message+')'})}
 /* ---- live data for the Chart tab: same stream as the Home heat map ---- */
