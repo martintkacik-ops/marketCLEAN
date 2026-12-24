@@ -2238,3 +2238,14 @@ html[data-sync="saving"] .syb svg{stroke:#e2a400;animation:sybspin 1s linear inf
 html[data-sync="err"] .syb svg{stroke:#d64545}
 html[data-sync="off"] .syb svg{stroke:#8a8a8e}
 @keyframes sybspin{to{transform:rotate(360deg)}}
+
+/* v68: smaller sync arrows, tight beside the pop-up X, room for theme/refresh on phone portrait */
+.syb svg{width:15px;height:15px;stroke-width:1.6}
+.sybox .syb,main .sybox .syb{width:15px;min-width:0;margin-left:9px}
+span.sybox{margin-right:24px}
+header .hsbox.sybox{margin-right:30px}
+.hm-chartwin .hm-search.sybox,#hm-chart-ov .hm-chartwin .hm-search.sybox{flex:0 1 136px;margin:0 24px 0 auto!important}
+#hm-chart-ov .hm-chartwin #hm-chart-x{margin:0}
+@media(max-width:700px) and (orientation:portrait){
+  header .hsbox.sybox{max-width:120px;margin-right:90px}
+}
