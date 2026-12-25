@@ -2313,13 +2313,27 @@ function drawInit(chart,series,b,sym,host){
  drawInit.unedit=function(){up();ev.forEach(function(v){host.removeEventListener(v[0],v[1],opt)})};
  del.onclick=function(e){e.stopPropagation();if(st.sel>=0){st.list.splice(st.sel,1);save()}select(-1)};
 }
+/* price axis: wheel or one-finger swipe stretches / squeezes the price scale (down = squeeze, up = stretch) */
+function axisZoom(el){el.style.touchAction='none';el.style.overscrollBehavior='contain';if(el.__az)return;el.__az=1;var y=null;
+ function onAxis(p){if(!W||p.target.closest&&p.target.closest('button,[role=button]'))return false;var r=el.getBoundingClientRect();
+  return p.clientX>=r.right-W.priceScale('right').width()&&p.clientX<=r.right&&p.clientY<r.bottom-W.timeScale().height()}
+ function scale(dy){var ps=W.priceScale('right'),v=ps.getVisibleRange();if(!v)return;
+  var m=(v.from+v.to)/2,h=(v.to-v.from)/2*Math.exp(Math.max(-120,Math.min(120,dy))*.005);
+  ps.setAutoScale(false);ps.setVisibleRange({from:m-h,to:m+h})}
+ function eat(e){e.stopPropagation();if(e.cancelable)e.preventDefault()}
+ var o={capture:true,passive:false};
+ el.addEventListener('wheel',function(e){if(!onAxis(e))return;eat(e);scale(e.deltaY*(e.deltaMode?16:1))},o);
+ el.addEventListener('touchstart',function(e){y=null;var t=e.touches[0];
+  if(e.touches.length===1&&onAxis({target:e.target,clientX:t.clientX,clientY:t.clientY})){y=t.clientY;eat(e)}},o);
+ el.addEventListener('touchmove',function(e){if(y===null)return;eat(e);var n=e.touches[0].clientY;scale(n-y);y=n},o);
+ ['touchend','touchcancel'].forEach(function(k){el.addEventListener(k,function(e){if(y!==null){eat(e);y=null}},o)})}
 function chart(s){if(W){try{W.remove()}catch(e){}W=null}var el=$('ck-chart');el.innerHTML='';
  if(typeof LightweightCharts==='undefined'){$('ck-note').textContent='Chart library failed to load';return}
  var L=LightweightCharts,bg='#0f0f0f',tx='#a6a6a6',gr='rgba(255,255,255,.05)',bd='#26262a';
- W=L.createChart(el,{autoSize:true,handleScroll:{mouseWheel:false,vertTouchDrag:false},handleScale:{mouseWheel:false},layout:{background:{type:'solid',color:bg},textColor:tx,attributionLogo:false,fontSize:PH.matches?9:12},grid:{vertLines:{color:gr},horzLines:{color:gr}},
+ W=L.createChart(el,{autoSize:true,handleScroll:{mouseWheel:true,vertTouchDrag:true},handleScale:{mouseWheel:true},layout:{background:{type:'solid',color:bg},textColor:tx,attributionLogo:false,fontSize:PH.matches?9:12},grid:{vertLines:{color:gr},horzLines:{color:gr}},
   crosshair:{mode:L.CrosshairMode.Normal,vertLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:'#2a2a2a'},horzLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:'#2a2a2a'}},
   rightPriceScale:{borderColor:bd,scaleMargins:{top:.03,bottom:.19}},timeScale:{borderColor:bd,rightOffset:6,timeVisible:false}});
- buildTF();buildSet(el)}
+ axisZoom(el);buildTF();buildSet(el)}
 function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=LightweightCharts;
  var UP='#37a57a',DN=(getComputedStyle(document.documentElement).getPropertyValue('--red')||'').trim();DN='#c2303c';
  var intr=typeof b[0].date==='number';W.applyOptions({timeScale:{timeVisible:intr,secondsVisible:false}});
