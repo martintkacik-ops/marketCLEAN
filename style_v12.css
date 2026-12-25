@@ -2318,22 +2318,3 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
 #hm-chart-ov .hm-chartwin #hm-chart-x{flex:0 0 34px;width:34px;height:34px;color:#8a8a8e}
 #hm-chart-ov .hm-chartwin #hm-chart-x:hover{color:var(--text)}
 #hm-chart-ov .hm-chartwin #hm-chart-x svg{width:13px;height:13px}
-
-/* v79: phone portrait only - pop-up chart uses nearly the whole screen */
-@media (max-width:700px) and (orientation:portrait){
- #hm-chart-ov{padding:max(3px,env(safe-area-inset-top,0px)) 0 max(3px,env(safe-area-inset-bottom,0px))}
- #hm-chart-ov .hm-chartwin{width:calc(100vw - 6px);padding-left:2px;padding-right:2px}
- html.pop-embed main#pg-chart{padding:10px 5px 10px 3px!important}
- html.pop-embed #pg-chart .ck-card>.ck-chart,html.pop-embed #pg-chart .ck-card>.ck-note{margin-left:2px;margin-right:2px}
-}
-
-/* v80: phone portrait - pop-up chart is a full page (chart size unchanged) */
-#hm-theme{display:none}
-@media (max-width:700px) and (orientation:portrait){
- #hm-chart-ov{padding:0}
- #hm-chart-ov .hm-chartwin{width:100vw!important;height:100dvh;max-height:none;margin:0;box-sizing:border-box;border:0!important;border-radius:0!important;box-shadow:none!important;padding:env(safe-area-inset-top,0px) 6px env(safe-area-inset-bottom,0px)}
- #hm-chart-ov .hm-chartbody{flex:1 1 auto!important;height:auto!important;max-height:none!important}
- #hm-chart-ov .hm-chartwin .hm-search.sybox{margin-right:8px!important}
- #hm-theme{display:flex;flex:0 0 26px;width:26px;height:26px;padding:0;margin-right:6px;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:none;color:var(--text);font-size:15px;cursor:pointer}
- #hm-theme svg{width:15px;height:15px}
-}
