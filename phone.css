@@ -74,3 +74,8 @@ html body div.pop-sbar.tab::before{left:-22px;right:-2px}
 .pop-chart #ck-atrbtn{display:none!important}
 .pop-chart #pg-chart #ck-chart>#ck-atrdd[hidden]{display:flex}
 }
+
+/* portrait phone: black page background on Home, Trade Plan and Breadth, same as horizontal view */
+@media(max-width:700px) and (orientation:portrait){
+  :root:not([data-theme="light"]) .content:has(:is(#pg-home,#pg-trade,#pg-breadth):not([hidden])){background:var(--ec-page)}
+}
