@@ -2221,8 +2221,8 @@ function maSeries(b,m){var o=[],k=2/(m.p+1),e=null,sum=0;for(var i=0;i<b.length;
 /* drawing tools: trend line, rectangle, measure. Saved per ticker in this browser. */
 var DR={list:[],sel:-1,tmp:null};
 function drawInit(chart,series,b,sym,host){
- var key='ckdraw:'+sym,req=function(){},ts=chart.timeScale();
- DR={list:[],sel:-1,tmp:null};try{DR.list=JSON.parse(localStorage.getItem(key))||[]}catch(e){}
+ var key='vw-draw:'+sym,req=function(){},ts=chart.timeScale();
+ DR={list:[],sel:-1,tmp:null};try{DR.list=JSON.parse(localStorage.getItem(key)||localStorage.getItem('ckdraw:'+sym))||[]}catch(e){}
  var st=DR;
  function save(){try{localStorage.setItem(key,JSON.stringify(st.list))}catch(e){}}
  function T(i){var d=b[i].date;return typeof d==='number'?d:Date.parse(d)/1000}
@@ -2235,10 +2235,10 @@ function drawInit(chart,series,b,sym,host){
  function X(t){var i=toIdx(t),f=Math.floor(i),a=ts.logicalToCoordinate(f),c=ts.logicalToCoordinate(f+1);return a==null||c==null?null:a+(c-a)*(i-f)}
  function xy(p){var x=X(p.t),y=series.priceToCoordinate(p.p);return x==null||y==null?null:{x:x,y:y}}
  function paint(c,d,sel){var a=xy(d.a),z=xy(d.b);if(!a||!z)return;
-  var up=d.b.p>=d.a.p,col=d.k==='measure'?(up?'#26a69a':'#ef5350'):d.k==='line'?'rgba(255,152,0,.65)':'#85858d';
-  c.strokeStyle=col;c.fillStyle=col;c.lineWidth=d.k==='line'?(sel?MAW+1:MAW):(sel?2.5:1.5);
-  if(d.k==='line'){c.beginPath();c.setLineDash([6,4]);c.moveTo(a.x,a.y);c.lineTo(z.x,z.y);c.stroke();c.setLineDash([])}
-  else if(d.k==='rect'){c.fillStyle='rgba(110,110,118,.38)';c.fillRect(a.x,a.y,z.x-a.x,z.y-a.y);c.fillStyle=col}
+  var up=d.b.p>=d.a.p,col=d.k==='measure'?(up?'#26a69a':'#ef5350'):/line/.test(d.k)?'rgba(255,152,0,.65)':'#85858d';
+  c.strokeStyle=col;c.fillStyle=col;c.lineWidth=/line/.test(d.k)?(sel?MAW+1:MAW):(sel?2.5:1.5);
+  if(/line/.test(d.k)){c.beginPath();c.setLineDash([6,4]);c.moveTo(a.x,a.y);c.lineTo(z.x,z.y);c.stroke();c.setLineDash([])}
+  else if(d.k==='rect'){c.fillStyle='rgba(255,255,255,.055)';c.fillRect(a.x,a.y,z.x-a.x,z.y-a.y);c.fillStyle=col}
   else{c.globalAlpha=.12;c.fillRect(a.x,a.y,z.x-a.x,z.y-a.y);c.globalAlpha=1;c.strokeRect(a.x,a.y,z.x-a.x,z.y-a.y)}
   if(sel||d===st.tmp)(d.k==='rect'?[a,z,{x:a.x,y:z.y},{x:z.x,y:a.y}]:[a,z]).forEach(function(q){c.beginPath();c.arc(q.x,q.y,4,0,7);c.fill()});
   if(d.k==='measure'){var dp=d.b.p-d.a.p,n=Math.round(toIdx(d.b.t)-toIdx(d.a.t)),
@@ -2261,16 +2261,17 @@ function drawInit(chart,series,b,sym,host){
  function start(kind){stop();select(-1);pen.classList.add('on');
   var l=document.createElement('div'),down=null,first=false;l.className='ck-dlayer';
   l.style.width=ts.width()+'px';l.style.height=(host.clientHeight-ts.height())+'px';host.appendChild(l);
+  function end(v){return kind==='vline'?{t:st.tmp.a.t,p:v.p}:kind==='hline'?{t:v.t,p:st.tmp.a.p}:v}
   function at(e){var r=l.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,i=ts.coordinateToLogical(x),p=series.coordinateToPrice(y);
    return i==null||p==null?null:{x:x,y:y,v:{t:toTime(i),p:p}}}
   ['mousedown','mousemove','touchstart','touchmove','touchend','click'].forEach(function(n){l.addEventListener(n,function(e){e.stopPropagation()})});
   l.onpointerdown=function(e){e.stopPropagation();e.preventDefault();var q=at(e);if(!q)return;down=q;first=!st.tmp;
-   if(first)st.tmp={k:kind,a:q.v,b:q.v};else st.tmp.b=q.v;try{l.setPointerCapture(e.pointerId)}catch(x){}req()};
-  l.onpointermove=function(e){e.stopPropagation();var q=at(e);if(q&&st.tmp){st.tmp.b=q.v;req()}};
+   if(first)st.tmp={k:kind,a:q.v,b:q.v};else st.tmp.b=end(q.v);try{l.setPointerCapture(e.pointerId)}catch(x){}req()};
+  l.onpointermove=function(e){e.stopPropagation();var q=at(e);if(q&&st.tmp){st.tmp.b=end(q.v);req()}};
   l.onpointerup=function(e){e.stopPropagation();var q=at(e);if(!q||!down||!st.tmp)return;
    /* drag, or tap twice */
-   if(!first||Math.hypot(q.x-down.x,q.y-down.y)>8){st.tmp.b=q.v;st.list.push(st.tmp);save();stop()}down=null}}
- [['line','Trend line'],['rect','Rectangle'],['measure','Measure'],['clear','Clear all']].forEach(function(m){
+   if(!first||Math.hypot(kind==='vline'?0:q.x-down.x,kind==='hline'?0:q.y-down.y)>8){st.tmp.b=end(q.v);st.list.push(st.tmp);save();stop()}down=null}}
+ [['line','Trend line'],['hline','Horizontal line'],['vline','Vertical line'],['rect','Rectangle'],['measure','Measure'],['clear','Clear all']].forEach(function(m){
   var o=document.createElement('button');o.type='button';o.textContent=m[1];if(m[0]==='clear')o.className='ck-dclear';
   o.onclick=function(){menu.hidden=true;if(m[0]==='clear'){st.list=[];save();stop();select(-1)}else start(m[0])};menu.appendChild(o)});
  pen.onclick=function(e){e.stopPropagation();if(host.querySelector('.ck-dlayer')){stop();return}
@@ -2285,7 +2286,7 @@ function drawInit(chart,series,b,sym,host){
  function seg(p,a,z){var dx=z.x-a.x,dy=z.y-a.y,u=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p.x-a.x-u*dx,p.y-a.y-u*dy)}
  chart.subscribeClick(function(pr){if(!pr.point)return;var hit=-1;
   st.list.forEach(function(d,i){var a=xy(d.a),z=xy(d.b),p=pr.point;if(!a||!z)return;var c={x:z.x,y:a.y},e={x:a.x,y:z.y};
-   var dist=d.k==='line'?seg(p,a,z):Math.min(seg(p,a,c),seg(p,c,z),seg(p,z,e),seg(p,e,a));if(dist<12||(d.k==='rect'&&p.x>=Math.min(a.x,z.x)&&p.x<=Math.max(a.x,z.x)&&p.y>=Math.min(a.y,z.y)&&p.y<=Math.max(a.y,z.y)))hit=i});select(hit)});
+   var dist=/line/.test(d.k)?seg(p,a,z):Math.min(seg(p,a,c),seg(p,c,z),seg(p,z,e),seg(p,e,a));if(dist<12||(d.k==='rect'&&p.x>=Math.min(a.x,z.x)&&p.x<=Math.max(a.x,z.x)&&p.y>=Math.min(a.y,z.y)&&p.y<=Math.max(a.y,z.y)))hit=i});select(hit)});
 /* edit the selected drawing: drag a dot to reshape it, drag the drawing to move it. Capture phase, so the chart does not pan instead */
  if(drawInit.unedit)drawInit.unedit();
  var drag=null;
@@ -2296,13 +2297,13 @@ function drawInit(chart,series,b,sym,host){
   var hs=d.k==='rect'?[['a','a'],['b','b'],['a','b'],['b','a']]:[['a','a'],['b','b']],best=null,bd=18;
   hs.forEach(function(q){var n=Math.hypot(p.x-(q[0]==='a'?a:z).x,p.y-(q[1]==='a'?a:z).y);if(n<bd){bd=n;best=q}});
   if(best)return {d:d,h:best};
-  var on=d.k==='line'?seg(p,a,z)<14:p.x>=Math.min(a.x,z.x)-6&&p.x<=Math.max(a.x,z.x)+6&&p.y>=Math.min(a.y,z.y)-6&&p.y<=Math.max(a.y,z.y)+6;
+  var on=/line/.test(d.k)?seg(p,a,z)<14:p.x>=Math.min(a.x,z.x)-6&&p.x<=Math.max(a.x,z.x)+6&&p.y>=Math.min(a.y,z.y)-6&&p.y<=Math.max(a.y,z.y)+6;
   return on?{d:d,p:p,a:a,z:z}:null}
  function onDel(e){return e.target===del}
  function down(e){if(onDel(e)||e.button>0)return;var g=grab(local(e));if(!g)return;e.preventDefault();e.stopPropagation();drag=g;
   window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)}
  function move(e){if(!drag)return;var p=local(e),d=drag.d;
-  if(drag.h){var v=val(p.x,p.y);if(!v)return;d[drag.h[0]]={t:v.t,p:d[drag.h[0]].p};d[drag.h[1]]={t:d[drag.h[1]].t,p:v.p}}
+  if(drag.h){var v=val(p.x,p.y);if(!v)return;d[drag.h[0]]={t:v.t,p:d[drag.h[0]].p};d[drag.h[1]]={t:d[drag.h[1]].t,p:v.p};if(d.k==='vline')d.a.t=d.b.t=v.t;if(d.k==='hline')d.a.p=d.b.p=v.p}
   else{var dx=p.x-drag.p.x,dy=p.y-drag.p.y,m=val(drag.a.x+dx,drag.a.y+dy),n=val(drag.z.x+dx,drag.z.y+dy);if(!m||!n)return;d.a=m;d.b=n}
   req()}
  function up(){if(drag)save();drag=null;window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up)}
