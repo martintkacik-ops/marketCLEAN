@@ -2325,3 +2325,12 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
   #pg-chart .ck-card>#ck-chart{margin-left:0;margin-right:0}
   .pop-sbar.tab{opacity:.8}
 }
+
+/* v81: phone portrait Chart tab - header lines up with the hamburger (12px); slim right gutter for a pop-up style scroll bar */
+@media(max-width:700px) and (orientation:portrait){
+  html:not(.pop-embed) body main#pg-chart#pg-chart{padding-right:10px!important}
+  html:not(.pop-embed) #pg-chart .ck-top{padding-left:7px}
+  .pop-sbar.tab{opacity:0}
+  .pop-sbar.tab.show{opacity:1}
+  .pop-sbar.tab::before{left:-5px;right:-2px;width:auto}
+}
