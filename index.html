@@ -1,5 +1,7 @@
-<!doctype html><html lang="en"><head><script>if(/[?&]pop=/.test(location.search)){document.documentElement.className+=' pop-embed pop-wait';try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mp-theme')||'dark')}catch(e){}}</script>
-<style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}</style>
+<!doctype html><html lang="en"><head><script>if(/[?&]pop=/.test(location.search)){document.documentElement.className+=' pop-embed pop-wait';if(/[?&]bare=1/.test(location.search))document.documentElement.className+=' pop-bare';try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mp-theme')||'dark')}catch(e){}}</script>
+<style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
+html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
+#pg-trade .tp-sheet .tp-chart{height:240px}</style>
 <script>var BUILD=69;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
@@ -463,7 +465,8 @@ labels()})();
 <script>(function(){const sd=document.getElementById('side');if(!sd)return;const th=document.createElement('div');th.className='sbar';th.setAttribute('aria-hidden','true');document.body.appendChild(th);let t,drag=null;
 function fade(){clearTimeout(t);t=setTimeout(()=>th.classList.remove('show'),750)}
 function geom(){const r=sd.getBoundingClientRect(),p=sd.querySelector('.pin'),pb=p?p.getBoundingClientRect().bottom:r.top,top=Math.max(r.top,pb)+6,bot=r.bottom-6;return{r:r,top:top,len:Math.max(0,bot-top)}}
-function upd(poke){const g=geom(),r=g.r,ch=sd.clientHeight,sh=sd.scrollHeight;if(sh-ch<3||r.right<=4||r.width<4||g.len<20){th.classList.remove('show');th.style.display='none';return}th.style.display='block';const tr=g.len,h=Math.max(14,Math.min(tr,tr*ch/sh/2)),y=g.top+(sd.scrollTop/(sh-ch))*(tr-h);th.style.height=h+'px';th.style.top=y+'px';th.style.left=(r.right-8)+'px';if(poke){th.classList.add('show');if(!drag)fade()}}
+let hold=0,ht;new MutationObserver(()=>{const c=sd.classList.contains('collapsed')+'|'+sd.classList.contains('open');if(c===last)return;last=c;hold=1;th.classList.remove('show');th.style.display='none';clearTimeout(ht);ht=setTimeout(()=>{hold=0;upd(false)},450)}).observe(sd,{attributes:true,attributeFilter:['class']});let last=sd.classList.contains('collapsed')+'|'+sd.classList.contains('open');
+function upd(poke){if(hold)return;const g=geom(),r=g.r,ch=sd.clientHeight,sh=sd.scrollHeight;if(sh-ch<3||r.right<=4||r.width<4||g.len<20){th.classList.remove('show');th.style.display='none';return}th.style.display='block';const tr=g.len,h=Math.max(14,Math.min(tr,tr*ch/sh/2)),y=g.top+(sd.scrollTop/(sh-ch))*(tr-h);th.style.height=h+'px';th.style.top=y+'px';th.style.left=(r.right-8)+'px';if(poke){th.classList.add('show');if(!drag)fade()}}
 sd.addEventListener('scroll',()=>upd(true),{passive:true});window.addEventListener('resize',()=>upd(false));sd.addEventListener('mouseenter',()=>upd(true));sd.addEventListener('mousemove',()=>{if(sd.scrollHeight>sd.clientHeight+2)upd(true)});sd.addEventListener('touchstart',()=>upd(true),{passive:true});sd.addEventListener('click',()=>{setTimeout(()=>upd(false),60);setTimeout(()=>upd(false),400)});
 th.addEventListener('pointerdown',e=>{e.preventDefault();drag={y:e.clientY,s:sd.scrollTop};th.setPointerCapture(e.pointerId);th.classList.add('show');clearTimeout(t)});
 th.addEventListener('pointermove',e=>{if(!drag)return;const ch=sd.clientHeight,sh=sd.scrollHeight,h=th.offsetHeight,tr=geom().len-h;if(tr>0)sd.scrollTop=drag.s+(e.clientY-drag.y)*(sh-ch)/tr});
@@ -1508,10 +1511,9 @@ function stats(b){if(!b){['tp-atr','tp-atr50','tp-7x','tp-rvol','tp-ud'].forEach
  var ax=a!=null&&m50!=null&&a!==0&&l.close?(l.close/m50-1)/(a/l.close):null;put('tp-atr50',ax!=null?(ax>=0?'+':'')+ax.toFixed(2)+' ATRx':'');
  put('tp-7x',a!=null&&m50!=null?'$'+(m50+7*a).toFixed(2):'');
  put('tp-rvol',r!=null?Math.round(r)+'%':'');put('tp-ud',u!=null?u.toFixed(2):'')}
-function chart(s){if(W){try{W.remove()}catch(e){}W=null}document.getElementById('tp-chart').innerHTML='';
- if(typeof TradingView==='undefined'){note.textContent='Chart library failed to load';return}
- var bg=dark()?'#161616':'#ffffff';
- W=new TradingView.widget({allow_symbol_change:false,calendar:false,details:false,hide_side_toolbar:true,hide_top_toolbar:true,hide_legend:false,hide_volume:true,hotlist:false,interval:'D',locale:'en',save_image:false,style:'1',symbol:s,theme:dark()?'dark':'light',timezone:'America/Toronto',toolbar_bg:bg,backgroundColor:bg,gridColor:'rgba(128,128,128,0.15)',watchlist:[],withdateranges:false,studies:['STD;MA%Ribbon'],autosize:true,enable_publishing:false,container_id:'tp-chart'})}
+function chart(s){var box=document.getElementById('tp-chart');box.innerHTML='';
+ var fr=document.createElement('iframe'),u=new URL(location.href);u.search='?pop='+encodeURIComponent(s)+'&bare=1&t='+(dark()?'d':'l');u.hash='';
+ fr.title=s+' chart';fr.src=u.href;fr.style.cssText='display:block;width:100%;height:100%;border:0';box.appendChild(fr)}
 function go(){var s=box.textContent.trim().toUpperCase()||'AAPL';cur=s;chart(s);note.textContent=s+' \u00b7 loading stats\u2026';
  bars(s).then(function(b){if(cur!==s)return;stats(b);note.textContent=s+' \u00b7 as of '+b[b.length-1].date}).catch(function(e){if(cur!==s)return;stats(null);note.textContent='Stats unavailable for '+s+' ('+e.message+')'})}
 function show(){if(!started){started=true;go()}}
@@ -2572,7 +2574,7 @@ function syncH(){var g=document.querySelector('#pg-chart .ck-grid');if(!g)return
 (function(){var g=document.querySelector('#pg-chart .ck-grid');if(g&&window.ResizeObserver){var ro=new ResizeObserver(syncH);ro.observe(g.children[1]);ro.observe(pg)}window.addEventListener('resize',syncH)})();
 var sp=window.showPage;window.showPage=function(p){if(p==='chart'){var was=null;try{was=localStorage.getItem('last-page')}catch(e){}if(was&&was!=='chart')window.__ckFrom=was}sp.apply(this,arguments);if(p==='chart')setTimeout(function(){show();starSync()},0);else started=false;closeAbout();wlClose()};
 window.chartGo=function(s){showPage('chart');go(s)};
-new MutationObserver(function(){if(!pg.hidden&&cur)chart(cur)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+new MutationObserver(function(){if(pg.hidden){started=false;return}if(!cur)return;if(LS===cur&&DAILY){chart(cur);drawTF()}else go(cur)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();
 </script>
 <!-- ===== TICKER FEED (v22): plain list of the table tickers fetch_yf_v11.py downloads. Nothing on the page reads it. It is a copy of every ticker row found in the page when this was made, so Page B can be removed later without losing any. To add a ticker for the data job, add it here (or in extra_tickers.txt). ===== -->
