@@ -2779,13 +2779,14 @@ window.addEventListener('keydown',function(e){var t=e.target;if(e.key!=='Enter'|
 </script>
 <script>
 /* Key Stats opens and closes from its title */
-(function(){var t=[].slice.call(document.querySelectorAll('#pg-chart .ck-card>h3>span')).filter(function(x){return x.textContent==='Key Stats'})[0];if(!t)return;var h=t.parentNode,card=h.parentNode,shut=false;try{shut=localStorage.getItem('ckks')==='1'}catch(e){}
- /* PC and tablet landscape: always starts open */
- if(matchMedia('(min-width:900px) and (min-height:500px) and (orientation:landscape)').matches)shut=false;
+(function(){var t=[].slice.call(document.querySelectorAll('#pg-chart .ck-card>h3>span')).filter(function(x){return x.textContent==='Key Stats'})[0];if(!t)return;var h=t.parentNode,card=h.parentNode,shut=false;
  h.classList.add('ck-kst');h.tabIndex=0;h.setAttribute('role','button');
  function set(){card.classList.toggle('shut',shut);h.setAttribute('aria-expanded',String(!shut))}set();
- h.onclick=function(){shut=!shut;try{localStorage.setItem('ckks',shut?'1':'0')}catch(e){}set()};
- h.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}}})();
+ h.onclick=function(){shut=!shut;set()};
+ h.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}};
+ /* every visit to the Chart tab: Key Stats open, page at the top */
+ var go=window.showPage;window.showPage=function(p){go.apply(this,arguments);if(p!=='chart')return;shut=false;set();
+  for(var n=document.getElementById('pg-chart');n;n=n.parentElement)n.scrollTop=0;window.scrollTo(0,0)}})();
 </script>
 <script>
 /* recent tickers drop-down under the search fields (kept on this device) */
