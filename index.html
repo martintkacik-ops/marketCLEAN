@@ -2264,13 +2264,29 @@ function drawInit(chart,series,b,sym,host){
   var l=document.createElement('div'),down=null,first=false;l.className='ck-dlayer';
   l.style.width=ts.width()+'px';l.style.height=(host.clientHeight-ts.height())+'px';host.appendChild(l);
   function end(v){return kind==='vline'?{t:st.tmp.a.t,p:v.p}:kind==='hline'?{t:v.t,p:st.tmp.a.p}:v}
-  function at(e){var r=l.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,i=ts.coordinateToLogical(x),p=series.coordinateToPrice(y);
+  /* finger drawing: the crosshair floats LIFT px above the finger and the point is set on lift */
+  var LIFT=60,cross=document.createElement('div');cross.className='ck-aim';cross.style.cssText='position:absolute;inset:0;overflow:hidden;pointer-events:none;display:none';
+  var mk=function(css){var d=document.createElement('div');d.style.cssText='position:absolute;'+css;cross.appendChild(d);return d},
+   col=document.documentElement.getAttribute('data-theme')==='light'?'#111':'#fff',
+   vl=mk('top:0;bottom:0;width:1px;background:'+col+';opacity:.55'),hl=mk('left:0;right:0;height:1px;background:'+col+';opacity:.55'),
+   ring=mk('width:14px;height:14px;margin:-8px 0 0 -8px;border:2px solid #e0a82e;border-radius:50%');l.appendChild(cross);
+  function lifts(e){return e.pointerType==='touch'&&kind!=='vline'}
+  function aim(q){var y=q.y;if(kind==='hline'&&st.tmp){var fy=series.priceToCoordinate(st.tmp.a.p);if(fy!=null)y=fy}
+   cross.style.display='block';vl.style.left=ring.style.left=q.x+'px';hl.style.top=ring.style.top=y+'px'}
+  function unaim(){down=null;cross.style.display='none'}
+  function at(e){var r=l.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(lifts(e))y=Math.max(0,Math.min(r.height,y-LIFT));var i=ts.coordinateToLogical(x),p=series.coordinateToPrice(y);
    return i==null||p==null?null:{x:x,y:y,v:{t:toTime(i),p:p}}}
   ['mousedown','mousemove','touchstart','touchmove','touchend','click'].forEach(function(n){l.addEventListener(n,function(e){e.stopPropagation()})});
   l.onpointerdown=function(e){e.stopPropagation();e.preventDefault();var q=at(e);if(!q)return;down=q;first=!st.tmp;
+   if(lifts(e)){aim(q);if(st.tmp)st.tmp.b=end(q.v);try{l.setPointerCapture(e.pointerId)}catch(x){}req();return}
    if(first)st.tmp={k:kind,a:q.v,b:q.v};else st.tmp.b=end(q.v);try{l.setPointerCapture(e.pointerId)}catch(x){}req()};
-  l.onpointermove=function(e){e.stopPropagation();var q=at(e);if(q&&st.tmp){st.tmp.b=end(q.v);req()}};
-  l.onpointerup=function(e){e.stopPropagation();var q=at(e);if(!q||!down||!st.tmp)return;
+  l.onpointermove=function(e){e.stopPropagation();var q=at(e);if(lifts(e)){if(!down||!q)return;aim(q)}if(q&&st.tmp){st.tmp.b=end(q.v);req()}};
+  l.onpointercancel=unaim;
+  l.onpointerup=function(e){e.stopPropagation();var q=at(e);
+   if(lifts(e)){if(!down)return;unaim();if(!q)return;
+    if(!st.tmp)st.tmp={k:kind,a:q.v,b:q.v};else{st.tmp.b=end(q.v);var a=xy(st.tmp.a);
+     if(!a||Math.hypot(q.x-a.x,kind==='hline'?0:q.y-a.y)>4){st.list.push(st.tmp);save();stop()}}req();return}
+   if(!q||!down||!st.tmp)return;
    /* drag, or tap twice */
    if(!first||Math.hypot(kind==='vline'?0:q.x-down.x,kind==='hline'?0:q.y-down.y)>8){st.tmp.b=end(q.v);st.list.push(st.tmp);save();stop()}down=null}}
  [['line','Trend line'],['hline','Horizontal line'],['vline','Vertical line'],['rect','Rectangle'],['measure','Measure'],['clear','Clear all']].forEach(function(m){
