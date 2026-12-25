@@ -66,4 +66,8 @@ html:not(.pop-embed) #pg-chart .ck-chart{height:471px!important}
 html body div.pop-sbar.tab::before{left:-22px;right:-2px}
 /* bigger tap area for the side menu arrows */
 #side .grp>.item .car{padding:10px 12px;margin:-10px -12px -10px auto}
+/* ATR values: one line under the OHLC line, same font */
+#pg-chart #ck-chart>#ck-atrdd{position:absolute;left:3px;right:auto;bottom:auto;flex-direction:row;gap:6px;padding:0;border:0;box-shadow:none;background:transparent;font-size:9.5px;line-height:1.3;pointer-events:none;z-index:5}
+#pg-chart #ck-chart>#ck-atrdd[hidden]{display:none}
+#pg-chart #ck-chart>#ck-atrdd span{gap:3px}
 }

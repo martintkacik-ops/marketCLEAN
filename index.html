@@ -8,8 +8,8 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=86">
-<link rel="stylesheet" href="phone.css?v=1"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=87">
+<link rel="stylesheet" href="phone.css?v=2"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2433,7 +2433,8 @@ function stats(){var el=$('ck-chart'),d=DAILY;if(!el||!d||!W||!W.__cs||W.__sym!=
 setInterval(function(){if(!document.hidden)stats()},1000);
 (function(){var pop=$('ck-pop');if(!pop)return;var b=document.createElement('button'),dd=document.createElement('div');b.type='button';b.id='ck-atrbtn';b.textContent='ATR \u25b4';b.setAttribute('aria-expanded','false');dd.id='ck-atrdd';dd.hidden=true;pop.before(b,dd);
  var shut=function(){dd.hidden=true;b.setAttribute('aria-expanded','false')};
- b.onclick=function(e){e.stopPropagation();stats();dd.hidden=!dd.hidden;b.setAttribute('aria-expanded',String(!dd.hidden))};document.addEventListener('click',shut)})();
+ b.onclick=function(e){e.stopPropagation();stats();dd.hidden=!dd.hidden;b.setAttribute('aria-expanded',String(!dd.hidden));place()};
+ var place=function(){var c=$('ck-chart'),o=$('ck-ohlc');if(!PH.matches||!c||!o)return;if(dd.parentNode!==c)c.appendChild(dd);dd.style.top=(o.offsetTop+o.offsetHeight+1)+'px'};setInterval(place,500)})();
 function paintAH(p,pc,ph){
  var ac=p*pc/(100+pc);
  EXTQ={s:cur,p:p,lab:ph==='pre'?'Pre':'AH'};applyExt();
@@ -2735,9 +2736,13 @@ s.addEventListener('transitionend',u)})();
   window.addEventListener('scroll',function(){upd(true)},{passive:true,capture:true});
   window.addEventListener('resize',function(){upd(false)});
   window.addEventListener('touchstart',function(){upd(true)},{passive:true});
-  th.addEventListener('pointerdown',function(e){e.preventDefault();var g=geo();drag={y:e.clientY,s:g.e.scrollTop};
+  th.addEventListener('pointerdown',function(e){e.preventDefault();var g=geo();drag={y:e.clientY,s:g.e.scrollTop,done:false};
     try{th.setPointerCapture(e.pointerId)}catch(x){}th.classList.add('show','drag');clearTimeout(t)});
-  th.addEventListener('pointermove',function(e){if(!drag)return;var g=geo(),h=th.offsetHeight,tr=g.tr-h;if(tr>0)g.e.scrollTop=drag.s+(e.clientY-drag.y)*(th.classList.contains('tab')?-2:1)*(g.sh-g.ch)/tr});
+  th.addEventListener('pointermove',function(e){if(!drag)return;var g=geo();
+    if(th.classList.contains('tab')){var dy=e.clientY-drag.y,st=document.querySelector('#pg-chart .ck-grid');st=st&&st.children[1];
+      if(drag.done||Math.abs(dy)<12||!st)return;drag.done=true;
+      var top=dy<0?st.getBoundingClientRect().top-g.top0+g.e.scrollTop:0;g.e.scrollTo({top:Math.min(top,g.sh-g.ch),behavior:'smooth'});return}
+    var h=th.offsetHeight,tr=g.tr-h;if(tr>0)g.e.scrollTop=drag.s+(e.clientY-drag.y)*(g.sh-g.ch)/tr});
   ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){th.addEventListener(n,function(){if(!drag)return;drag=null;th.classList.remove('drag');fade()})});
   setInterval(function(){if(!drag)upd(false)},500);
   setTimeout(function(){upd(true)},400);
@@ -2838,6 +2843,15 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
   var next=[];rows.forEach(function(r){next=next.concat(r.els)});
   if(next.some(function(el,i){return el!==old[i]}))next.forEach(function(el){box.appendChild(el)})}
  new MutationObserver(pack).observe(box,{childList:true});new ResizeObserver(pack).observe(box);
+})();
+</script>
+<script>
+/* chart pop-up = the Chart tab itself, without the ticker strip and page title; X instead of refresh */
+(function(){var root=document.documentElement,r=document.getElementById('refBtn'),old=document.getElementById('hm-chart-x');if(!r||!window.chartGo)return;
+ var x=document.createElement('button');x.type='button';x.id='pc-x';x.setAttribute('aria-label','Close chart');x.innerHTML=old?old.innerHTML:'\u00d7';r.after(x);
+ var sp=window.showPage;window.showPage=function(p){if(p!=='chart')root.classList.remove('pop-chart');return sp.apply(this,arguments)};
+ window.hmChartOpen=function(s){window.chartGo(s);root.classList.add('pop-chart')};
+ x.onclick=function(){window.showPage(window.__ckFrom||'home')};
 })();
 </script>
 </body></html>
