@@ -2318,3 +2318,7 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
 #hm-chart-ov .hm-chartwin #hm-chart-x{flex:0 0 34px;width:34px;height:34px;color:#8a8a8e}
 #hm-chart-ov .hm-chartwin #hm-chart-x:hover{color:var(--text)}
 #hm-chart-ov .hm-chartwin #hm-chart-x svg{width:13px;height:13px}
+
+/* chart sits 5px from both screen edges */
+html body main#pg-chart#pg-chart{padding-left:5px!important;padding-right:5px!important}
+#pg-chart .ck-card>#ck-chart{margin-left:0;margin-right:0}
