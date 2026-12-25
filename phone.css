@@ -70,4 +70,7 @@ html body div.pop-sbar.tab::before{left:-22px;right:-2px}
 #pg-chart #ck-chart>#ck-atrdd{position:absolute;left:3px;right:auto;bottom:auto;flex-direction:row;gap:6px;padding:0;border:0;box-shadow:none;background:transparent;font-size:9.5px;line-height:1.3;pointer-events:none;z-index:5}
 #pg-chart #ck-chart>#ck-atrdd[hidden]{display:none}
 #pg-chart #ck-chart>#ck-atrdd span{gap:3px}
+/* pop-up: no ATR button, values line always shown */
+.pop-chart #ck-atrbtn{display:none!important}
+.pop-chart #pg-chart #ck-chart>#ck-atrdd[hidden]{display:flex}
 }

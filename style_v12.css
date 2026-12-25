@@ -2234,3 +2234,24 @@ header .status #pc-x,header .hbtns #pc-x{order:99;margin:0 0 0 2px;position:rela
 .pop-chart header #liveBadge{display:none!important}
 .pop-chart header .status{display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-end}
 .pop-chart header .status #pc-x{position:static}
+
+/* light theme: chart, Settings box, Edit menu, ATR and scroll bars */
+:root[data-theme="light"] #pg-chart #ck-chart{background:#fff;--panel:#fff;--text:#14171c;--muted:#4b5563;--border:#d9dce1}
+:root[data-theme="light"] #pg-chart #ck-chart>.ck-set{background:#fff;color:#14171c}
+:root[data-theme="light"] #pg-chart .ck-set .ck-seg{color:#4b5563}
+:root[data-theme="light"] #pg-chart .ck-set .ck-seg.on{background:#3a3a3f;color:#fff}
+:root[data-theme="light"] .ck-dmenu{background:#fff;border-color:#c9ced6;color:#14171c}
+:root[data-theme="light"] .ck-dmenu button{color:#14171c}
+:root[data-theme="light"] .ck-dmenu .ck-dclear{color:#c62828;border-top-color:#d9dce1}
+:root[data-theme="light"] :is(#ck-vals,#ck-atrdd){color:#4b5563}
+:root[data-theme="light"] :is(#ck-vals,#ck-atrdd) b{color:#14171c}
+:root[data-theme="light"] :is(#ck-vals,#ck-atrdd) b.u{color:#0a8f4a}
+:root[data-theme="light"] :is(#ck-vals,#ck-atrdd) b.a{color:#a86400}
+:root[data-theme="light"] :is(#ck-vals,#ck-atrdd) b.d{color:#d3302f}
+:root[data-theme="light"] :is(#ck-vals,#ck-atrdd) b.g{color:#6b7280}
+:root[data-theme="light"] #ck-vbox{color:#374151}
+:root[data-theme="light"] #ck-vbox span{background:#e9ecf0}
+:root[data-theme="light"] #ck-cx{background:#fff;color:#4b5563}
+:root[data-theme="light"] #ck-atrbtn{background:#fff;color:#14171c;border-color:#d9dce1}
+:root[data-theme="light"] ::-webkit-scrollbar-thumb{background:#9aa1ab}
+:root[data-theme="light"] .pop-sbar:not(.native),:root[data-theme="light"] .pop-sbar.tab{background:#8b929c}

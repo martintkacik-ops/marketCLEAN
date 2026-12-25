@@ -8,8 +8,8 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=88">
-<link rel="stylesheet" href="phone.css?v=3"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=89">
+<link rel="stylesheet" href="phone.css?v=4"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2330,9 +2330,9 @@ function axisZoom(el){el.style.touchAction='none';el.style.overscrollBehavior='c
  ['touchend','touchcancel'].forEach(function(k){el.addEventListener(k,function(e){if(y!==null){eat(e);y=null}},o)})}
 function chart(s){if(W){try{W.remove()}catch(e){}W=null}var el=$('ck-chart');el.innerHTML='';
  if(typeof LightweightCharts==='undefined'){$('ck-note').textContent='Chart library failed to load';return}
- var L=LightweightCharts,bg='#0f0f0f',tx='#a6a6a6',gr='rgba(255,255,255,.05)',bd='#26262a';
+ var L=LightweightCharts,lt=document.documentElement.getAttribute('data-theme')==='light',bg=lt?'#ffffff':'#0f0f0f',tx=lt?'#4b5563':'#a6a6a6',gr=lt?'rgba(0,0,0,.07)':'rgba(255,255,255,.05)',bd=lt?'#d9dce1':'#26262a',lb=lt?'#4b5563':'#2a2a2a';
  W=L.createChart(el,{autoSize:true,handleScroll:{mouseWheel:true,vertTouchDrag:true},handleScale:{mouseWheel:true},layout:{background:{type:'solid',color:bg},textColor:tx,attributionLogo:false,fontSize:PH.matches?9:12},grid:{vertLines:{color:gr},horzLines:{color:gr}},
-  crosshair:{mode:L.CrosshairMode.Normal,vertLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:'#2a2a2a'},horzLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:'#2a2a2a'}},
+  crosshair:{mode:L.CrosshairMode.Normal,vertLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:lb},horzLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:lb}},
   rightPriceScale:{borderColor:bd,scaleMargins:{top:.03,bottom:.19}},timeScale:{borderColor:bd,rightOffset:6,timeVisible:false}});
  axisZoom(el);buildTF();buildSet(el)}
 function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=LightweightCharts;
