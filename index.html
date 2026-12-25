@@ -8,7 +8,8 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=85"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=86">
+<link rel="stylesheet" href="phone.css?v=1"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2736,7 +2737,7 @@ s.addEventListener('transitionend',u)})();
   window.addEventListener('touchstart',function(){upd(true)},{passive:true});
   th.addEventListener('pointerdown',function(e){e.preventDefault();var g=geo();drag={y:e.clientY,s:g.e.scrollTop};
     try{th.setPointerCapture(e.pointerId)}catch(x){}th.classList.add('show','drag');clearTimeout(t)});
-  th.addEventListener('pointermove',function(e){if(!drag)return;var g=geo(),h=th.offsetHeight,tr=g.tr-h;if(tr>0)g.e.scrollTop=drag.s+(e.clientY-drag.y)*(th.classList.contains('tab')?-1:1)*(g.sh-g.ch)/tr});
+  th.addEventListener('pointermove',function(e){if(!drag)return;var g=geo(),h=th.offsetHeight,tr=g.tr-h;if(tr>0)g.e.scrollTop=drag.s+(e.clientY-drag.y)*(th.classList.contains('tab')?-2:1)*(g.sh-g.ch)/tr});
   ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){th.addEventListener(n,function(){if(!drag)return;drag=null;th.classList.remove('drag');fade()})});
   setInterval(function(){if(!drag)upd(false)},500);
   setTimeout(function(){upd(true)},400);
@@ -2821,5 +2822,22 @@ window.rtkAdd=add;
 function move(){if(!m||m.hidden||!at)return;var r=(at.closest('.sbox')||at).getBoundingClientRect();m.style.left=Math.max(6,Math.min(r.left,window.innerWidth-142))+'px';m.style.top=(r.bottom+4)+'px'}
 window.addEventListener('resize',move);window.addEventListener('scroll',move,{passive:true,capture:true});
 if(window.visualViewport){visualViewport.addEventListener('resize',move);visualViewport.addEventListener('scroll',move)}})();
+</script>
+<script>
+/* phone portrait only */
+(function(){var mq=matchMedia('(max-width:700px) and (orientation:portrait)');
+ /* side menu: the arrow opens/closes a tab without leaving the page */
+ window.addEventListener('click',function(e){if(!mq.matches||!e.target.closest)return;var c=e.target.closest('#side .grp>.item .car');if(!c)return;
+  e.preventDefault();e.stopImmediatePropagation();c.closest('.grp').classList.toggle('open')},true);
+ /* Industries legend: pack the labels into as few rows as possible */
+ var box=document.getElementById('vw-legend');if(!box)return;
+ function pack(){if(!mq.matches||!box.clientWidth)return;var max=box.clientWidth,gap=parseFloat(getComputedStyle(box).columnGap)||0,rows=[];
+  var old=[].slice.call(box.children);
+  old.map(function(el){return[el,el.getBoundingClientRect().width]}).sort(function(a,b){return b[1]-a[1]}).forEach(function(x){
+   var r=rows.filter(function(r){return r.w+gap+x[1]<=max})[0];if(r){r.w+=gap+x[1];r.els.push(x[0])}else rows.push({w:x[1],els:[x[0]]})});
+  var next=[];rows.forEach(function(r){next=next.concat(r.els)});
+  if(next.some(function(el,i){return el!==old[i]}))next.forEach(function(el){box.appendChild(el)})}
+ new MutationObserver(pack).observe(box,{childList:true});new ResizeObserver(pack).observe(box);
+})();
 </script>
 </body></html>

@@ -29,7 +29,7 @@
 #hmap{position:relative;height:460px;overflow:hidden}
 .tile{position:absolute;overflow:hidden;border:1px solid var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text);line-height:1.15;text-align:center}
 .sl{position:absolute;font-size:10px;color:var(--muted);text-transform:uppercase;overflow:hidden;white-space:nowrap;padding:1px 3px}
-.fr{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:6px;padding:3px 2px;font-size:12px;font-variant-numeric:tabular-nums}.fr span:nth-child(n+2){text-align:right}.fr.h{color:var(--muted);font-size:11px}
+.fr{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:6px;padding:3px 2px;font-size:12px;font-variant-numeric:tabular-nums}.fr span:nth-child(n/**/+2){text-align:right}.fr.h{color:var(--muted);font-size:11px}
 .ern div{display:flex;gap:8px;font-size:12px;padding:3px 0;flex-wrap:wrap}.ern b{width:62px;color:var(--muted);font-weight:400}.ern span{color:var(--blue)}
 #pg-breadth{--g:color-mix(in srgb,var(--green) 32%,transparent);--r:color-mix(in srgb,var(--red) 30%,transparent);--a:color-mix(in srgb,var(--amber) 32%,transparent)}
 #pg-breadth section{background:var(--panel);border:1px solid var(--border);border-radius:6px;margin-bottom:12px;padding:10px}
@@ -66,8 +66,8 @@
 #pg-market .tablewrap table{table-layout:fixed;min-width:760px}
 #pg-market .tablewrap td.n{font-family:inherit;font-size:12px;font-weight:400;line-height:1.25;letter-spacing:0;font-variant-numeric:tabular-nums;padding:4px 5px;text-align:right}#pg-market .tablewrap td,#pg-market .tablewrap .ticker{font-size:12px}#pg-market .tablewrap .company{font-size:11px}
 #pg-market .tablewrap th:nth-child(1){width:64px}#pg-market .tablewrap th:nth-child(2){width:270px}
-#pg-market .tablewrap th:nth-child(n+3):nth-child(-n+9){width:64px}
-#pg-market .tablewrap th:nth-child(n+3),#pg-market .tablewrap td:nth-child(n+3){padding-left:5px;padding-right:5px}
+#pg-market .tablewrap th:nth-child(n/**/+3):nth-child(-n/**/+9){width:64px}
+#pg-market .tablewrap th:nth-child(n/**/+3),#pg-market .tablewrap td:nth-child(n/**/+3){padding-left:5px;padding-right:5px}
 #pg-market .tablewrap td:nth-child(2){overflow:hidden;text-overflow:ellipsis}
 #st{font-size:12px;color:var(--amber)}#foot.sim{font-size:12px;color:var(--amber)}
 /* breadth section 3: thin bars like home adv/decl */
@@ -149,10 +149,10 @@ select option{color:var(--text);background:var(--inp)}
 @media(max-width:900px){.hdet{grid-template-columns:1fr}}
 #pg-rs{max-width:1500px;margin:0 auto;padding:22px 24px}#pg-rs .sub{max-width:900px;line-height:1.45}
 .rsw{border:1px solid var(--border);border-radius:5px;overflow:auto;background:var(--panel)}
-#pg-rs table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:820px}#pg-rs th:nth-child(1){width:64px}#pg-rs th:nth-child(2){width:270px}#pg-rs th:nth-child(n+3){width:64px;padding-left:5px;padding-right:5px}#pg-rs th.sec{width:180px;padding-left:12px;padding-right:12px}
+#pg-rs table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:820px}#pg-rs th:nth-child(1){width:64px}#pg-rs th:nth-child(2){width:270px}#pg-rs th:nth-child(n/**/+3){width:64px;padding-left:5px;padding-right:5px}#pg-rs th.sec{width:180px;padding-left:12px;padding-right:12px}
 #pg-rs th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500;text-align:right;padding:8px 12px;background:var(--th);border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap}
 #pg-rs td{font-size:12px;line-height:1.25;padding:4px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-#pg-rs th.l,#pg-rs td.l{text-align:left}#pg-rs td.mu{color:var(--name)}#pg-rs td:nth-child(n+3){padding-left:5px;padding-right:5px}#pg-rs td:nth-child(2){overflow:hidden;text-overflow:ellipsis}#pg-rs td.sec{padding-left:12px;padding-right:12px;font-size:11px;color:var(--name);overflow:hidden;text-overflow:ellipsis}#pg-rs td.rs{font-weight:600}
+#pg-rs th.l,#pg-rs td.l{text-align:left}#pg-rs td.mu{color:var(--name)}#pg-rs td:nth-child(n/**/+3){padding-left:5px;padding-right:5px}#pg-rs td:nth-child(2){overflow:hidden;text-overflow:ellipsis}#pg-rs td.sec{padding-left:12px;padding-right:12px;font-size:11px;color:var(--name);overflow:hidden;text-overflow:ellipsis}#pg-rs td.rs{font-weight:600}
 #pg-rs td.rg{color:var(--green)}#pg-rs td.rb{color:var(--blue)}#pg-rs td.ra{color:var(--amber)}#pg-rs td.rr{color:var(--red)}
 #pg-rs tbody tr:hover{background:var(--hover)}
 #pg-breadth .brow{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
@@ -171,11 +171,11 @@ select option{color:var(--text);background:var(--inp)}
 #pg-watch .tablewrap .company{font-size:11px}
 #pg-watch .tablewrap th:nth-child(1){width:64px}
 #pg-watch .tablewrap th:nth-child(2){width:270px}
-#pg-watch .tablewrap th:nth-child(n+3):nth-child(-n+9){width:64px}
-#pg-watch .tablewrap th:nth-child(n+3),#pg-watch .tablewrap td:nth-child(n+3){padding-left:5px;padding-right:5px}
+#pg-watch .tablewrap th:nth-child(n/**/+3):nth-child(-n/**/+9){width:64px}
+#pg-watch .tablewrap th:nth-child(n/**/+3),#pg-watch .tablewrap td:nth-child(n/**/+3){padding-left:5px;padding-right:5px}
 #pg-watch .tablewrap td:nth-child(2){overflow:hidden;text-overflow:ellipsis}
 #pg-watch .tablewrap th:nth-child(1),#pg-watch .tablewrap th:nth-child(2),#pg-watch .tablewrap td:nth-child(1),#pg-watch .tablewrap td:nth-child(2){text-align:left}
-#pg-watch .tablewrap th:nth-child(n+3):nth-child(-n+9){width:64px}
+#pg-watch .tablewrap th:nth-child(n/**/+3):nth-child(-n/**/+9){width:64px}
 .brand{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .wadd{display:flex;align-items:center;gap:6px}
 .wadd input{width:110px;padding:4px 8px;font-size:12px;text-transform:uppercase;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:4px;outline:none}
@@ -193,7 +193,7 @@ select option{color:var(--text);background:var(--inp)}
 @media(max-width:700px){#pg-watch .tablehead.wl2,#pg-viewer .tablehead.wl2{padding-bottom:46px}.wadd{top:auto;bottom:8px;transform:none}}
 
 /* ===== earningscatalyst design layer (dark) ===== */
-:root{--bg:#0a0a0a;--panel:#161616;--card:#202020;--border:#222222;--line:#222222;--th:#161616;--hover:rgba(255,255,255,.05);--inp:#111111;--hdr:#0a0a0a;--pairline:#222222;--muted:#a3a3a3;--name:#8a8a8a;--tick:#d4d4d4;--blue:#0db1f2;--sidebar:#111111;--ease:cubic-bezier(.4,0,.2,1);font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+:root{--bg:#0a0a0a;--panel:#161616;--card:#202020;--border:#222222;--line:#222222;--th:#161616;--hover:rgba(255,255,255,.05);--inp:#111111;--hdr:#0a0a0a;--pairline:#222222;--muted:#a3a3a3;--name:#8a8a8a;--tick:#d4d4d4;--blue:#0db1f2;--sidebar:#111111;--ease:cubic-bezier(.4,0,.2,1);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 :root[data-theme="light"]{--sidebar:#ffffff}
 body{font-size:13px}
 h1{font-size:30px;font-weight:700;letter-spacing:-.5px;line-height:1.1;margin:0 0 6px}
@@ -281,7 +281,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #pg-rs .sub{line-height:normal}
 @media(max-width:700px){#pg-breadth,#pg-rs{padding-top:17px;padding-bottom:17px}#pg-rs{padding-left:12px;padding-right:12px}}
 .sub{line-height:16px}
-#pg-breadth .topline>div:first-child{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+#pg-breadth .topline>div:first-child{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 @media(max-width:700px){#pg-breadth .hbi{padding-top:4px;padding-bottom:4px}#pg-breadth .hb{row-gap:5px}}
 /* ===== Breadth page insides: keep original look ===== */
 :root:not([data-theme="light"]) #pg-breadth{--bg:#080808;--panel:#101010;--card:#262626;--border:#383838;--line:#242424;--th:#151515;--hover:#191919;--inp:#171717;--muted:#a6a6a6;--name:#8f959c;--tick:#c9c9c9;--blue:#00b7ff;font-family:Roboto,Arial,sans-serif}
@@ -634,7 +634,7 @@ aside.side .top,aside.side nav{margin-left:4px;margin-right:-4px}
 /* ===== v21: Earnings watchlist ===== */
 #earn-sec table{min-width:820px}#earn-sec th.l,#earn-sec td.l{text-align:left}#earn-sec td.ticker{color:var(--text);font-weight:700}#earn-sec td.company{max-width:150px;overflow:hidden;text-overflow:ellipsis;font-size:13px}#earn-sec .pos,#earn-sec .neg{font-weight:600}#earn-sec td.dash{color:var(--muted)}#earn-sec .bar{display:inline-block;width:28px;height:4px;border-radius:2px;vertical-align:middle}#earn-sec .bar.amber{background:var(--amber)}#earn-sec .bar.green{background:var(--ok)}#earn-sec .bar.gray{background:var(--muted)}#earn-sec tr.ph td{opacity:.55}
 /* ===== v21b: Watchlist 4 only - Earnings-style ticker, weight 600 up/down values, 12px column spacing ===== */
-#pg-watch.wl4 .tablewrap td,#pg-watch.wl4 .tablewrap td.n,#pg-watch.wl4 .tablewrap td:nth-child(n+3),#pg-watch.wl4 .tablewrap th,#pg-watch.wl4 .tablewrap th:nth-child(n+3){padding-left:12px;padding-right:12px}
+#pg-watch.wl4 .tablewrap td,#pg-watch.wl4 .tablewrap td.n,#pg-watch.wl4 .tablewrap td:nth-child(n/**/+3),#pg-watch.wl4 .tablewrap th,#pg-watch.wl4 .tablewrap th:nth-child(n/**/+3){padding-left:12px;padding-right:12px}
 #pg-watch.wl4 .tablewrap td{padding-top:4px;padding-bottom:4px}
 #pg-watch.wl4 .tablewrap td.ticker{color:#e6e6e6;font-weight:700}
 :root[data-theme="light"] #pg-watch.wl4 .tablewrap td.ticker{color:var(--text)}
@@ -652,7 +652,7 @@ aside.side .top,aside.side nav{margin-left:4px;margin-right:-4px}
 #pg-watch.wl4 .tablewrap table th:nth-child(2){width:207px}
 #pg-watch.wl4 .tablewrap table th.xrs:nth-child(n){width:44px}
 #pg-watch.wl4 .tablewrap table th:last-child{width:33px}
-#pg-watch.wl4 .tablewrap td:nth-child(n+3),#pg-watch.wl4 .tablewrap th:nth-child(n+3){padding-left:5px;padding-right:5px}
+#pg-watch.wl4 .tablewrap td:nth-child(n/**/+3),#pg-watch.wl4 .tablewrap th:nth-child(n/**/+3){padding-left:5px;padding-right:5px}
 #pg-watch.wl4 .tablewrap td.n.pos,#pg-watch.wl4 .tablewrap td.n.neg{font-weight:400}
 #pg-watch.wl4 .tablewrap .wdel{display:block;height:15px;line-height:15px;padding:0 4px;margin:0}
 #pg-watch .tab{user-select:none;-webkit-user-select:none;cursor:grab}
@@ -975,7 +975,7 @@ main#pg-viewer .tab{font-size:13px}
 #pg-viewer tbody tr{height:27px}
 #pg-viewer th:first-child,#pg-viewer td:first-child{padding-left:12px}
 #pg-viewer th:nth-child(2),#pg-viewer td:nth-child(2),#pg-viewer th:nth-child(3),#pg-viewer td:nth-child(3){text-align:left}
-#pg-viewer th:nth-child(n+4),#pg-viewer td:nth-child(n+4){text-align:center}
+#pg-viewer th:nth-child(n/**/+4),#pg-viewer td:nth-child(n/**/+4){text-align:center}
 #pg-viewer .ticker-row{cursor:pointer}
 #pg-viewer .ticker-row.active,#pg-viewer .ticker-row.active:hover{background:var(--hover)}   /* same as the Watchlist selected row */
 #pg-viewer td.price-up{color:var(--green);font-weight:500}
@@ -1105,7 +1105,7 @@ main#pg-breadth .topline>div:first-child,main#pg-rs .topline>div:first-child,mai
 }
 
 /* ===== v15: calendar popup - follows app theme; Economic / Earnings toggle ===== */
-.econ-modal{--ce-hover:color-mix(in srgb,var(--text) 8%,transparent);--ce-line:color-mix(in srgb,var(--text) 13%,transparent);width:440px;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.econ-modal{--ce-hover:color-mix(in srgb,var(--text) 8%,transparent);--ce-line:color-mix(in srgb,var(--text) 13%,transparent);width:440px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .econ-modal-header{margin:0 0 8px;padding:0;border-bottom:1px solid var(--border)}
 .cal-tabs{margin:0;border-bottom:0}
 .cal-tab{padding:8px 14px}
@@ -1528,7 +1528,7 @@ main#pg-home .topline{padding-bottom:12px;margin-bottom:12px;border-bottom:1px s
 @media(max-width:700px){
   #hcharts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hcell:nth-child(3)::before{display:none}
-  .hcell:nth-child(n+3){border-top:1px solid var(--border)}
+  .hcell:nth-child(n/**/+3){border-top:1px solid var(--border)}
   .hcell:first-child{border-radius:8px 0 0 0}.hcell:nth-child(2){border-radius:0 8px 0 0}.hcell:nth-child(3){border-radius:0 0 0 8px}.hcell:nth-child(4){border-radius:0 0 8px 0}
 }
 /* old-style card grid, used only to measure the size the detail popup should keep */
@@ -1838,32 +1838,7 @@ html.pop-embed #pg-chart .ck-chart,html.pop-embed #pg-chart .ck-chart>div{backgr
 .ah-p{display:none}
 
 /* ===== v32: PHONE, PORTRAIT ONLY (<=700px wide). Tablets (>700px) and desktop are untouched. ===== */
-@media(max-width:700px) and (orientation:portrait){
-  /* header: no logo, page icon + title sit right after the menu button (all pages); home page has no in-page logo either */
-  header{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand ttl ttl" "tick tick stat"}
-  header .brand .lw,header .brand .pico{display:none}
-  header .brand{margin:0}
-  header .pgttl{justify-self:start}
-  main#pg-home .topline{display:none}
-  /* Chart page */
-  #pg-chart .ck-px{display:grid;grid-template-columns:auto auto;column-gap:7px;row-gap:3px;align-items:baseline;justify-items:start}
-  #pg-chart .ck-pc{display:contents}
-  #pg-chart .ck-px b{grid-column:1;grid-row:1}
-  #pg-chart .ck-pc small{grid-column:2;grid-row:1}
-  #pg-chart .ck-pc span{grid-column:1/-1;grid-row:2}
-  .ph-x,.ah-d{display:none}
-  .ah-p{display:inline}
-  #pg-chart .ck-chips{display:none}
-  /* Market Pulse (viewer): no MultiChart, title left like every other page */
-  #vw-multi{display:none}
-  main#pg-viewer .topline{align-items:flex-start;justify-content:flex-start}
-  main#pg-viewer .topline>div:first-child{align-self:flex-start;text-align:left}
-  /* tables: no Columns/Export icons; Add ticker + edit sit in the title row, right aligned */
-  .tablehead .wtools{display:none}
-  main#pg-watch .tablewrap>.tablehead.wl2,main#pg-market .tablewrap>.tablehead.wl2,main#pg-viewer .tablehead.wl2,.tablehead.wl2{padding-bottom:9px;height:auto;min-height:0;flex-wrap:nowrap;align-items:center}
-  .tablehead .wadd,#pg-watch .tablehead .wadd,#pg-market .tablehead .wadd,#pg-viewer .tablehead .wadd,main#pg-watch .tablewrap>.tablehead .wadd{position:static;top:auto;bottom:auto;left:auto;right:auto!important;transform:none;order:0;flex:0 0 auto;margin:0 0 0 auto;justify-content:flex-end}
-  .tablehead .wadd input{width:112px;min-width:0}
-}
+@media(max-width:700px) and (orientation:portrait){header{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand ttl ttl" "tick tick stat"}header .brand .lw,header .brand .pico{display:none}header .brand{margin:0}header .pgttl{justify-self:start}main#pg-home .topline{display:none}#pg-chart .ck-px{display:grid;grid-template-columns:auto auto;column-gap:7px;row-gap:3px;align-items:baseline;justify-items:start}#pg-chart .ck-pc{display:contents}.ph-x,.ah-d{display:none}.ah-p{display:inline}#pg-chart .ck-chips{display:none}main#pg-viewer .topline{align-items:flex-start;justify-content:flex-start}.tablehead .wtools{display:none}main#pg-watch .tablewrap>.tablehead.wl2,main#pg-market .tablewrap>.tablehead.wl2,main#pg-viewer .tablehead.wl2,.tablehead.wl2{padding-bottom:9px;height:auto;min-height:0;flex-wrap:nowrap;align-items:center}.tablehead .wadd,#pg-watch .tablehead .wadd,#pg-market .tablehead .wadd,#pg-viewer .tablehead .wadd,main#pg-watch .tablewrap>.tablehead .wadd{position:static;top:auto;bottom:auto;left:auto;right:auto!important;transform:none;order:0;flex:0 0 auto;margin:0 0 0 auto;justify-content:flex-end}.tablehead .wadd input{width:112px;min-width:0}}
 
 /* ===== v33: Watchlist header line = single line like Indices; phone Watchlist/RS page background = page black; label spans keep label size; pop-up price block left in portrait ===== */
 main#pg-watch .tablewrap th{border-bottom:0}
@@ -1968,12 +1943,7 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
 #pg-watch.wl4 .tablewrap th[data-key="h52"]{width:82px!important}
 
 /* ===== v40: phone portrait - Chart tab page = pop-up background; price block under the logo; Add/edit block at the right edge ===== */
-@media(max-width:700px) and (orientation:portrait){
-  .app:has(#pg-chart:not([hidden])),.content:has(#pg-chart:not([hidden])),main#pg-chart{background:var(--bg)}
-  #pg-chart .ck-rt{flex:0 0 100%;margin-left:0;align-items:flex-start}
-  #pg-chart .ck-twin{justify-content:flex-start}
-  main#pg-watch .tablewrap>.tablehead .wadd{margin-right:-9px}
-}
+@media(max-width:700px) and (orientation:portrait){.app:has(#pg-chart:not([hidden])),.content:has(#pg-chart:not([hidden])),main#pg-chart{background:var(--bg)}#pg-chart .ck-rt{flex:0 0 100%;margin-left:0;align-items:flex-start}#pg-chart .ck-twin{justify-content:flex-start}}
 #pg-chart .ck-rc{width:26px;height:26px}
 #pg-chart .ck-rc svg{width:16px;height:16px;stroke-linecap:round;stroke-linejoin:round}
 
@@ -1984,9 +1954,7 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
 .hm-chartwin .hm-search input::placeholder{text-transform:none}
 .hm-chartwin .hm-search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
 .hm-chartwin .econ-modal-header{padding:3px 0 7px}
-@media(max-width:700px) and (orientation:portrait){
-  html.pop-embed #pg-chart .ck-top{row-gap:22px}
-}
+
 
 /* ===== v42: chart pop-up - menu button, wider frame and bigger price block on phones ===== */
 .hm-chartwin .hm-menu{display:none;background:none;border:0;padding:0;width:30px;height:30px;font-size:20px;line-height:1;color:var(--text);cursor:pointer}
@@ -1994,24 +1962,10 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
   body.hm-menu-open aside.side{z-index:100002}
   body.hm-menu-open .side.open+.scrim{z-index:100001}
 }
-@media(max-width:700px) and (orientation:portrait){
-  #hm-chart-ov .hm-chartwin{width:calc(100vw - 8px);max-width:none;padding-left:6px;padding-right:6px}
-  html.pop-embed main#pg-chart{padding:14px 10px!important}
-  html.pop-embed #pg-chart .ck-px b{font-size:25px}
-  html.pop-embed #pg-chart .ck-pc small{font-size:13px}
-  html.pop-embed #pg-chart .ck-pc>span{font-size:14.5px}
-}
+@media(max-width:700px) and (orientation:portrait){#hm-chart-ov .hm-chartwin{width:calc(100vw - 8px);max-width:none;padding-left:6px;padding-right:6px}}
 
 /* ===== v43: pop-up header centered, even spacing, shorter chart (phone portrait) ===== */
-@media(max-width:700px) and (orientation:portrait){
-  #hm-chart-ov .hm-chartwin{padding-top:0}
-  #hm-chart-ov .hm-chartwin .econ-modal-header{display:flex;align-items:center;justify-content:space-between;min-height:0;height:48px;margin:0;padding:0 4px}
-  #hm-chart-ov .hm-menu,#hm-chart-ov .econ-modal-close{position:static;display:flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;min-width:0;min-height:0;margin:0;padding:0;transform:none}
-  #hm-chart-ov .hm-menu svg,#hm-chart-ov .econ-modal-close svg{display:block;margin:0}
-  #hm-chart-ov .hm-search{flex:0 1 158px;width:158px;height:28px;margin:0 auto}
-  html.pop-embed #pg-chart .ck-top{margin-bottom:12px}
-  html.pop-embed #pg-chart .ck-chart{height:373px!important}
-}
+@media(max-width:700px) and (orientation:portrait){#hm-chart-ov .hm-chartwin{padding-top:0}#hm-chart-ov .hm-chartwin .econ-modal-header{display:flex;align-items:center;justify-content:space-between;min-height:0;height:48px;margin:0;padding:0 4px}#hm-chart-ov .hm-menu,#hm-chart-ov .econ-modal-close{position:static;display:flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;min-width:0;min-height:0;margin:0;padding:0;transform:none}#hm-chart-ov .hm-menu svg,#hm-chart-ov .econ-modal-close svg{display:block;margin:0}#hm-chart-ov .hm-search{flex:0 1 158px;width:158px;height:28px;margin:0 auto}}
 
 /* ===== v44: search next to X, chart +20px, side menu above the top bar ===== */
 @media(max-width:700px){
@@ -2019,28 +1973,15 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
   aside.side.open{z-index:100002;transition:transform .18s}
   .side.open+.scrim{z-index:100001}
 }
-@media(max-width:700px) and (orientation:portrait){
-  #hm-chart-ov .hm-search{margin:0 8px 0 auto}
-  html.pop-embed #pg-chart .ck-chart{height:393px!important}
-}
+@media(max-width:700px) and (orientation:portrait){#hm-chart-ov .hm-search{margin:0 8px 0 auto}}
 input[placeholder^="Search ticker"]{text-decoration:none}
 
 /* ===== v45: phone portrait - "+" add buttons; theme and reload after the header search ===== */
 header .hbtns{display:none}
-@media(max-width:700px) and (orientation:portrait){
-  #vwadd-btn,#madd-btn,#wadd-btn{font-size:0!important;min-width:30px;padding-left:0!important;padding-right:0!important}
-  #vwadd-btn::after,#madd-btn::after,#wadd-btn::after{content:"+";font-size:18px;line-height:1}
-  header .hsbox{margin-right:62px}
-  header .hsbox{max-width:150px}
-  header .pgttl{white-space:nowrap}
-  header .hbtns{display:flex;grid-column:3/5;grid-row:1;justify-self:end;align-self:center;gap:6px}
-  header .hbtns button{width:26px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:none;color:var(--text);font-size:15px;line-height:1;cursor:pointer}
-}
+@media(max-width:700px) and (orientation:portrait){header .hsbox{margin-right:62px}header .pgttl{white-space:nowrap}header .hbtns{display:flex;grid-column:3/5;grid-row:1;justify-self:end;align-self:center;gap:6px}}
 
 /* ===== v46: Chart tab chart 45px shorter (phone portrait) ===== */
-@media(max-width:700px) and (orientation:portrait){
-  html:not(.pop-embed) #pg-chart .ck-chart{height:515px!important}
-}
+
 
 /* ===== v47: Chart tab - no page scroll thumb showing by the side menu (phones) ===== */
 @media(max-width:700px){
@@ -2062,16 +2003,7 @@ header .hbtns{display:none}
 #pg-chart .ck-ah .ck-pc>span{font-weight:300}
 #pg-chart .ck-ah :is(.ah-p,.ah-d)::before{content:"";display:inline-block;width:12px;height:12px;margin-right:3px;vertical-align:-2px;background:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke=%22%235b9dff%22><path d=%22M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z%22/></svg>") center/contain no-repeat}
 #pg-chart .ck-ah.pre :is(.ah-p,.ah-d)::before{background-image:url("data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke=%22%23f6b43c%22><path d=%22M7 18a5 5 0 0 1 10 0M2 18h2M20 18h2M7 9.3l1 1.8M17 9.3l-1 1.8M3 22h18%22/></svg>")}
-@media(max-width:700px) and (orientation:portrait){
-  html:not(.pop-embed) main#pg-chart{padding:14px 10px!important}
-  html #pg-chart .ck-top{row-gap:22px;margin-bottom:12px}
-  html #pg-chart .ck-px b{font-size:25px}
-  html #pg-chart .ck-pc small{font-size:13px}
-  html #pg-chart .ck-pc>span{font-size:14.5px}
-  html body #pg-chart .ck-ah b{font-size:19px}
-  html body #pg-chart .ck-ah .ck-pc small{font-size:12px}
-  html body #pg-chart .ck-ah .ck-pc>span{font-size:12px}
-}
+@media(max-width:700px) and (orientation:portrait){html #pg-chart .ck-top{row-gap:22px;margin-bottom:12px}}
 
 /* pop-up chart update */
 html.pop-embed #pg-chart{--green:#10b981;--red:#ef5350}
@@ -2104,30 +2036,14 @@ html.pop-embed #pg-chart{--green:#10b981;--red:#ef5350}
 #ck-vbox{position:absolute;left:4px;right:60px;z-index:4;display:flex;flex-wrap:wrap;gap:2px;pointer-events:none;font-size:9.5px;color:#a6a6a6}
 #ck-vbox span{background:rgba(70,70,74,.75);padding:2px 5px}
 #ck-atrbtn,#ck-atrdd{display:none}
-@media(max-width:700px) and (orientation:portrait){
- #pg-chart .ck-ohlc{top:1px;left:3px}
- #ck-vals{display:none}
- #pg-chart h3{position:relative}
- #ck-atrbtn{display:inline-block;height:22px;margin-right:4px;padding:0 7px;font:500 11px inherit;background:#141417;color:#e6e6e6;border:1px solid #2a2a2e;border-radius:4px}
- #ck-atrdd{display:flex;flex-direction:column;gap:6px;position:absolute;right:0;top:100%;z-index:20;padding:8px 12px;background:#141417;border:1px solid #2a2a2e;border-radius:6px;font-size:12px;text-transform:none}
- #ck-atrdd[hidden]{display:none}
- #ck-atrdd span{display:flex;justify-content:space-between;gap:18px}
-}
+@media(max-width:700px) and (orientation:portrait){#pg-chart .ck-ohlc{top:1px;left:3px}#ck-atrdd[hidden]{display:none}}
 
 /* v58 */
 #pg-chart h3,#pg-chart h3 :is(#ck-ttltk,select,button,.ck-sty){color:#8a8a8e}
 #ck-vbox span{background:#3a3a3d}
 #ck-vbox .vt{display:none}
 #ck-cx{position:absolute;right:0;bottom:0;z-index:8;display:flex;align-items:center;justify-content:center;color:#8a8a8e;background:#0f0f0f;font-size:18px;line-height:1;cursor:pointer}
-@media(max-width:700px) and (orientation:portrait){
- #ck-vbox{font-size:8.5px}
- #ck-vbox span{padding:1px 4px}
- #ck-vbox .vt{display:inline-block;pointer-events:auto;cursor:pointer;padding:1px 8px}
- #ck-vbox.shut span:not(.vt){display:none}
- #pg-chart #ck-atrdd{top:auto;bottom:100%;font-size:10px;gap:2px;padding:5px 8px}
- #ck-atrbtn i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8a8a8a;vertical-align:1px}
- #ck-atrbtn i.u{background:#10b981}#ck-atrbtn i.a{background:#e0a33a}#ck-atrbtn i.d{background:#ef5350}
-}
+@media(max-width:700px) and (orientation:portrait){#ck-vbox .vt{display:inline-block;pointer-events:auto;cursor:pointer;padding:1px 8px}#ck-vbox.shut span:not(.vt){display:none}}
 
 /* v59 */
 #pg-chart #ck-chart>:is(#ck-ohlc,#ck-vals,#ck-vbox,#ck-cx){background:transparent}
@@ -2135,11 +2051,7 @@ html.pop-embed #pg-chart{--green:#10b981;--red:#ef5350}
 #pg-chart .ck-tfb{display:none;border:0;background:transparent;color:#8a8a8e;font:500 12px/16px inherit;padding:2px 6px;border-radius:4px;cursor:pointer}
 #pg-chart .ck-tfb.on{background:#1f1f22;color:#d0d0d4}
 @media(min-width:600px){#pg-chart .ck-tf select{display:none}#pg-chart .ck-tfb{display:inline-block}}
-@media(max-width:700px) and (orientation:portrait){
- #ck-vbox:not(.shut) span{pointer-events:auto;cursor:pointer}
- #pg-chart .ck-card:has(#ck-atrbtn){overflow:visible}
- #ck-atrbtn i{width:4px;height:4px;margin-right:4px;vertical-align:2px}
-}
+@media(max-width:700px) and (orientation:portrait){#ck-vbox:not(.shut) span{pointer-events:auto;cursor:pointer}}
 
 /* v60: settings window, Key Stats toggle, taller phone chart */
 #pg-chart .ck-set{width:230px;padding:6px 12px}
@@ -2154,13 +2066,10 @@ html.pop-embed #pg-chart{--green:#10b981;--red:#ef5350}
 #pg-chart .ck-set .ck-dot{width:13px;height:13px;border-radius:50%}#pg-chart .ck-set .ck-dot.on{outline:1px solid #fff;outline-offset:1px}
 #pg-chart .ck-set .ck-seg{padding:1px 6px;border-radius:4px;color:#8a8a8e}#pg-chart .ck-set .ck-seg.on{background:#3a3a3f;color:#fff}
 #pg-chart .ck-ft{border-top:1px solid #2a2a2e;margin-top:4px;color:#8a8a8e}
-#pg-chart .ck-kst{cursor:pointer}#pg-chart .ck-kst::after{content:"\25BE";margin-left:auto;padding:0 10px;color:#8a8a8e}
-#pg-chart .ck-card.shut .ck-kst::after{content:"\25B8"}
+#pg-chart .ck-kst{cursor:pointer}#pg-chart .ck-kst::after{content:"▾";margin-left:auto;padding:0 10px;color:#8a8a8e}
+#pg-chart .ck-card.shut .ck-kst::after{content:"▸"}
 #pg-chart .ck-card.shut>:not(h3){display:none}
-@media(max-width:700px) and (orientation:portrait){
- html.pop-embed #pg-chart .ck-chart{height:433px!important}
- html:not(.pop-embed) #pg-chart .ck-chart{height:555px!important}
-}
+
 
 /* v62: white chart ticker, rounded title bar, grey switches, time frame drop-down */
 #pg-chart h3 #ck-ttltk{color:var(--text)}
@@ -2246,9 +2155,7 @@ span.sybox{margin-right:24px}
 header .hsbox.sybox{margin-right:30px}
 .hm-chartwin .hm-search.sybox,#hm-chart-ov .hm-chartwin .hm-search.sybox{flex:0 1 136px;margin:0 24px 0 auto!important}
 #hm-chart-ov .hm-chartwin #hm-chart-x{margin:0}
-@media(max-width:700px) and (orientation:portrait){
-  header .hsbox.sybox{max-width:120px;margin-right:90px}
-}
+
 
 /* v69: pop-up chart floats above the page: rounded, thin light edge, soft white glow */
 #hm-chart-ov .hm-chartwin{border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 0 40px 10px rgba(120,120,128,.34),0 22px 64px 6px rgba(0,0,0,.95)}
@@ -2260,21 +2167,10 @@ html.pop-embed .app,html.pop-embed .content{background:var(--bg)!important;heigh
 html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;margin:0!important;box-sizing:border-box}
 
 /* v71: phone portrait - fixed-width time frame button; single candle/bar button */
-@media(max-width:700px) and (orientation:portrait){
- #pg-chart .ck-tf .ck-tfcur{width:45px;padding-left:0;padding-right:0;white-space:nowrap;text-align:center}
- #pg-chart .ck-sty .ck-sty1{gap:2px;padding:2px 5px}
- #pg-chart .ck-sty .ck-sty1 svg{width:7px;height:14px}
-}
+
 
 /* v72: phone portrait - header order: ticker, time frame, settings, candle/bar; tighter gaps; ATR beside the TradingView button */
-@media(max-width:700px) and (orientation:portrait){
- #pg-chart .ck-card h3{gap:4px;padding:0 8px}
- #pg-chart .ck-ttl{gap:5px}
- #pg-chart #ck-tf{order:1}
- #pg-chart .ck-ttl .ck-gear{order:2}
- #pg-chart #ck-sty{order:3}
- #pg-chart #ck-atrbtn{margin:0 0 0 auto}
-}
+
 
 /* v74: drawing tools */
 #pg-chart #ck-pen{order:9}
@@ -2320,25 +2216,10 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
 #hm-chart-ov .hm-chartwin #hm-chart-x svg{width:13px;height:13px}
 
 /* phone portrait: chart sits 5px from both screen edges; Chart tab scroll thumb stays visible */
-@media(max-width:700px) and (orientation:portrait){
-  html body main#pg-chart#pg-chart{padding-left:5px!important;padding-right:5px!important}
-  #pg-chart .ck-card>#ck-chart{margin-left:0;margin-right:0}
-  .pop-sbar.tab{opacity:.8}
-}
+
 
 /* v81: phone portrait Chart tab - header lines up with the hamburger (12px); slim right gutter for a pop-up style scroll bar */
-@media(max-width:700px) and (orientation:portrait){
-  html:not(.pop-embed) body main#pg-chart#pg-chart{padding-right:12px!important}
-  html:not(.pop-embed) #pg-chart .ck-top{padding-left:7px}
-  .pop-sbar.tab{opacity:0}
-  .pop-sbar.tab.show{opacity:1}
-  div.pop-sbar.tab,div.pop-sbar.tab.show{width:5px!important;min-width:0!important;padding:0!important;margin:0!important}
-  .pop-sbar.tab{right:2px;background:var(--side-active)}
-  .pop-sbar.tab::before{left:-9px;right:-2px;width:auto}
-  html:not(.pop-embed) #pg-chart .ck-chart{height:471px!important}
-}
+
 
 /* phone portrait Chart tab: skinny thumb bar, wider touch area that reaches further into the price axis */
-@media(max-width:700px) and (orientation:portrait){
-  html body div.pop-sbar.tab::before{left:-22px;right:-2px}
-}
+
