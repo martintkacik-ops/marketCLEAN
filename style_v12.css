@@ -2338,8 +2338,7 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
   html:not(.pop-embed) #pg-chart .ck-chart{height:471px!important}
 }
 
-/* phone portrait Chart tab: wider thumb bar, touch area reaches further into the price axis */
+/* phone portrait Chart tab: skinny thumb bar, wider touch area that reaches further into the price axis */
 @media(max-width:700px) and (orientation:portrait){
-  html body div.pop-sbar.tab,html body div.pop-sbar.tab.show{width:9px!important}
-  html body div.pop-sbar.tab::before{left:-18px;right:-2px}
+  html body div.pop-sbar.tab::before{left:-22px;right:-2px}
 }
