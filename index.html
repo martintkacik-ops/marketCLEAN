@@ -8,7 +8,7 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=79"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%23fff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=80"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2712,7 +2712,7 @@ s.addEventListener('transitionend',u)})();
 <script>
 /* pop-up chart: touch-friendly draggable scroll thumb (the TradingView chart swallows finger drags, so the page could not be scrolled on tablets) */
 (function(){
-  if(!/[?&]pop=/.test(location.search))return;
+  var POP=/[?&]pop=/.test(location.search),PM=matchMedia('(max-width:700px) and (orientation:portrait)');
   var th=document.createElement('div');th.className='pop-sbar';th.setAttribute('aria-hidden','true');
   document.body.appendChild(th);
   var t,drag=null,PAD=8;
@@ -2724,7 +2724,9 @@ s.addEventListener('transitionend',u)})();
       nat=(d?window.innerWidth-document.documentElement.clientWidth:e.offsetWidth-e.clientWidth)>0;PAD=nat?0:8;
     return {e:e,ch:ch,sh:sh,top0:top0,nat:nat,tr:ch-PAD*2}}
   function fade(){clearTimeout(t);t=setTimeout(function(){th.classList.remove('show')},900)}
-  function upd(poke){var g=geo();
+  function upd(poke){var pg=document.getElementById('pg-chart'),tab=!POP&&PM.matches&&!!pg&&!pg.hidden;th.classList.toggle('tab',tab);
+    if(!POP&&!tab){th.style.display='none';return}
+    var g=geo();
     if(g.sh-g.ch<3||g.tr<40){th.style.display='none';return}
     th.classList.toggle('native',g.nat);var h=Math.max(g.nat?24:40,Math.min(g.tr,g.tr*g.ch/g.sh)),y; if(document.documentElement.classList.contains('pop-embed')&&window.innerHeight>window.innerWidth)h=Math.max(h,g.tr*.5); y=g.top0+PAD+(g.e.scrollTop/(g.sh-g.ch))*(g.tr-h);
     th.style.display='block';th.style.height=h+'px';th.style.top=y+'px';
@@ -2778,6 +2780,8 @@ window.addEventListener('keydown',function(e){var t=e.target;if(e.key!=='Enter'|
 <script>
 /* Key Stats opens and closes from its title */
 (function(){var t=[].slice.call(document.querySelectorAll('#pg-chart .ck-card>h3>span')).filter(function(x){return x.textContent==='Key Stats'})[0];if(!t)return;var h=t.parentNode,card=h.parentNode,shut=false;try{shut=localStorage.getItem('ckks')==='1'}catch(e){}
+ /* PC and tablet landscape: always starts open */
+ if(matchMedia('(min-width:900px) and (min-height:500px) and (orientation:landscape)').matches)shut=false;
  h.classList.add('ck-kst');h.tabIndex=0;h.setAttribute('role','button');
  function set(){card.classList.toggle('shut',shut);h.setAttribute('aria-expanded',String(!shut))}set();
  h.onclick=function(){shut=!shut;try{localStorage.setItem('ckks',shut?'1':'0')}catch(e){}set()};
