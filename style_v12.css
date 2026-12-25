@@ -2332,8 +2332,8 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
   html:not(.pop-embed) #pg-chart .ck-top{padding-left:7px}
   .pop-sbar.tab{opacity:0}
   .pop-sbar.tab.show{opacity:1}
-  div.pop-sbar.tab,div.pop-sbar.tab.show{width:4px!important;min-width:0!important;padding:0!important;margin:0!important}
-  .pop-sbar.tab{right:3px;background:#6b6b72}
-  :root[data-theme="light"] .pop-sbar.tab{background:#a8a8ae}
-  .pop-sbar.tab::before{left:-5px;right:-2px;width:auto}
+  div.pop-sbar.tab,div.pop-sbar.tab.show{width:5px!important;min-width:0!important;padding:0!important;margin:0!important}
+  .pop-sbar.tab{right:2px;background:var(--side-active)}
+  .pop-sbar.tab::before{left:-9px;right:-2px;width:auto}
+  html:not(.pop-embed) #pg-chart .ck-chart{height:471px!important}
 }
