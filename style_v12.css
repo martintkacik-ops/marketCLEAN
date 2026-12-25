@@ -2227,3 +2227,10 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
 #pc-x{display:none;width:30px;height:30px;padding:0;border:0;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;align-items:center;justify-content:center}
 .pop-chart #pc-x{display:flex}
 .pop-chart header .topbar,.pop-chart header .pgttl,.pop-chart #refBtn{display:none!important}
+.pop-chart header .status .dot,.pop-chart header #st{display:none!important}
+header .hbtns{align-items:center}
+header .hbtns #themeBtn,header .status #themeBtn{margin-top:0;margin-bottom:0;align-self:center}
+header .status #pc-x,header .hbtns #pc-x{order:99;margin:0 0 0 2px;position:relative}
+.pop-chart header #liveBadge{display:none!important}
+.pop-chart header .status{display:flex!important;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-end}
+.pop-chart header .status #pc-x{position:static}

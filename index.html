@@ -8,8 +8,8 @@
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=87">
-<link rel="stylesheet" href="phone.css?v=2"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=88">
+<link rel="stylesheet" href="phone.css?v=3"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2733,6 +2733,13 @@ s.addEventListener('transitionend',u)})();
     th.classList.toggle('native',g.nat);var h=Math.max(g.nat?24:40,Math.min(g.tr,g.tr*g.ch/g.sh)),y; if(document.documentElement.classList.contains('pop-embed')&&window.innerHeight>window.innerWidth)h=Math.max(h,g.tr*.5); if(tab)h=g.tr*.5; var f=Math.max(0,Math.min(1,g.e.scrollTop/(g.sh-g.ch)));if(tab)f=1-f; y=g.top0+PAD+f*(g.tr-h);
     th.style.display='block';th.style.height=h+'px';th.style.top=y+'px';
     if(poke){th.classList.add('show');if(!drag)fade()}}
+  var sw=null;
+  window.addEventListener('touchstart',function(e){sw=null;var m=document.getElementById('pg-chart');if(!PM.matches||!m||m.hidden||e.touches.length>1||!m.contains(e.target))return;
+    var g=geo(),k=m.querySelector('.ck-grid');k=k&&k.children[1];if(k)sw={y:e.touches[0].clientY,s:g.e.scrollTop,k:k.getBoundingClientRect().top-g.top0+g.e.scrollTop}},{passive:true,capture:true});
+  window.addEventListener('touchend',function(e){var a=sw;sw=null;if(!a)return;var dy=e.changedTouches[0].clientY-a.y;if(Math.abs(dy)<30)return;
+    setTimeout(function(){var g=geo(),now=g.e.scrollTop,down=dy<0;if(Math.abs(now-a.s)<8)return;
+      /* from the chart go to the bottom; back above the stats go to the top; inside the stats scroll freely */
+      if(down&&a.s<a.k-20)g.e.scrollTo({top:g.sh-g.ch,behavior:'smooth'});else if(!down&&now<a.k-20)g.e.scrollTo({top:0,behavior:'smooth'})},60)},{passive:true,capture:true});
   window.addEventListener('scroll',function(){upd(true)},{passive:true,capture:true});
   window.addEventListener('resize',function(){upd(false)});
   window.addEventListener('touchstart',function(){upd(true)},{passive:true});
@@ -2741,7 +2748,7 @@ s.addEventListener('transitionend',u)})();
   th.addEventListener('pointermove',function(e){if(!drag)return;var g=geo();
     if(th.classList.contains('tab')){var dy=e.clientY-drag.y,st=document.querySelector('#pg-chart .ck-grid');st=st&&st.children[1];
       if(drag.done||Math.abs(dy)<12||!st)return;drag.done=true;
-      var top=dy<0?st.getBoundingClientRect().top-g.top0+g.e.scrollTop:0;g.e.scrollTo({top:Math.min(top,g.sh-g.ch),behavior:'smooth'});return}
+      g.e.scrollTo({top:dy<0?g.sh-g.ch:0,behavior:'smooth'});return}
     var h=th.offsetHeight,tr=g.tr-h;if(tr>0)g.e.scrollTop=drag.s+(e.clientY-drag.y)*(g.sh-g.ch)/tr});
   ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){th.addEventListener(n,function(){if(!drag)return;drag=null;th.classList.remove('drag');fade()})});
   setInterval(function(){if(!drag)upd(false)},500);
@@ -2848,10 +2855,12 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
 <script>
 /* chart pop-up = the Chart tab itself, without the ticker strip and page title; X instead of refresh */
 (function(){var root=document.documentElement,r=document.getElementById('refBtn'),old=document.getElementById('hm-chart-x');if(!r||!window.chartGo)return;
- var x=document.createElement('button');x.type='button';x.id='pc-x';x.setAttribute('aria-label','Close chart');x.innerHTML=old?old.innerHTML:'\u00d7';r.after(x);
- var sp=window.showPage;window.showPage=function(p){if(p!=='chart')root.classList.remove('pop-chart');return sp.apply(this,arguments)};
- window.hmChartOpen=function(s){window.chartGo(s);root.classList.add('pop-chart')};
+ var x=document.createElement('button');x.type='button';x.id='pc-x';x.setAttribute('aria-label','Close chart');x.innerHTML=old?old.innerHTML:'\u00d7';document.getElementById('themeBtn').after(x);
+ function hideTip(){var t=document.getElementById('hmtip');if(t)t.style.display='none'}
+ var sp=window.showPage;window.showPage=function(p){hideTip();if(p!=='chart')root.classList.remove('pop-chart');return sp.apply(this,arguments)};
+ window.hmChartOpen=function(s){hideTip();window.chartGo(s);setTimeout(hideTip,400);root.classList.add('pop-chart')};
  x.onclick=function(){window.showPage(window.__ckFrom||'home')};
+ matchMedia('(max-width:700px) and (orientation:portrait)').addEventListener('change',function(){document.getElementById('themeBtn').after(x)});
 })();
 </script>
 </body></html>
