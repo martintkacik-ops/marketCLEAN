@@ -27,7 +27,8 @@
   html:not(.pop-embed) #ks-sel{display:block;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:none;color:var(--amber);font-size:12px}
   html:not(.pop-embed) body main#pg-chart .ck-card.ks-on{position:relative}
   html:not(.pop-embed) body main#pg-chart .ck-card.ks-on>#ck-chart{width:auto!important;margin-right:58px!important}
-  html:not(.pop-embed) .ks-on #ks-col{display:block;position:absolute;margin:0!important;width:42px;overflow-y:auto;border-left:1px solid var(--border);overscroll-behavior:contain}
+  html:not(.pop-embed) .ks-on #ks-col{display:block;position:absolute;margin:0!important;width:44px;overflow-y:auto;border-left:1px solid var(--border);overscroll-behavior:contain}
+  html:not(.pop-embed) .ks-on #ks-col{scrollbar-width:none}html:not(.pop-embed) .ks-on #ks-col::-webkit-scrollbar{display:none}
   html:not(.pop-embed) #ks-col button{display:block;width:100%;height:23px;padding:0 3px 0 0;text-align:right;border:0;background:none;color:var(--text);font-size:10px}
   html:not(.pop-embed) #ks-col button.on{color:var(--amber);background:var(--hover)}
   html:not(.pop-embed) #ks-menu.on{display:block;position:fixed;z-index:26;min-width:130px;max-height:50vh;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.6)}
@@ -37,7 +38,7 @@
 
 /* Tablet portrait: tighter margins, shorter time axis, scroll thumb that takes no width */
 @media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
-  html:not(.pop-embed) body main#pg-chart#pg-chart{padding:8px 6px!important}
+  html:not(.pop-embed) body main#pg-chart#pg-chart{padding:8px 6px 8px 15px!important}
   html:not(.pop-embed) body main#pg-chart .ck-grid{gap:8px}
   html:not(.pop-embed) body main#pg-chart .ck-card>:not(h3){margin-left:8px;margin-right:8px}
   html:not(.pop-embed) body main#pg-chart .ck-card>#ck-chart{margin-left:0;margin-right:0}
@@ -46,7 +47,8 @@
   #pg-chart #ck-chart.ck-cut>.tv-lightweight-charts{position:absolute;top:0;left:0}
   html:not(.pop-embed):has(#pg-chart:not([hidden])),html:not(.pop-embed):has(#pg-chart:not([hidden])) :is(body,.content,main#pg-chart){scrollbar-width:none}
   html:not(.pop-embed):has(#pg-chart:not([hidden]))::-webkit-scrollbar,html:not(.pop-embed):has(#pg-chart:not([hidden])) :is(body,.content,main#pg-chart)::-webkit-scrollbar{display:none;width:0}
-  html:not(.pop-embed) .pop-sbar.tp{right:1px;width:4px;opacity:.6}
-  html:not(.pop-embed) .pop-sbar.tp.show{opacity:1}
-  html:not(.pop-embed) .pop-sbar.tp::before{left:-13px;right:-1px;width:auto}
+  /* same scroll thumb as the phone: swipe it up to roll down to Key Stats */
+  html:not(.pop-embed) div.pop-sbar.tab{right:2px;width:5px;background:var(--side-active);opacity:0}
+  html:not(.pop-embed) div.pop-sbar.tab.show{opacity:1}
+  html:not(.pop-embed) div.pop-sbar.tab::before{left:-15px;right:-2px;width:auto}
 }
