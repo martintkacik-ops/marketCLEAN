@@ -4,7 +4,7 @@
   /* collapsed menu: more room between icons; tap area a bit larger than the button outline */
   html body aside.side.collapsed .item:not(#collapse){position:relative;height:36px;margin-top:0;margin-bottom:12px}
   html body aside.side.collapsed .item:not(#collapse)::after{content:"";position:absolute;inset:-5px -4px}
-  html body header .status .bld{grid-area:2 / 4;margin:0;align-self:center;justify-self:end}
+  html body aside.side nav .bld{display:block;margin:2px 0 0;font-size:8px;text-align:center}
   /* collapse and search icons on the same centre line as the tab icons */
   html body aside.side.collapsed .pin-top{justify-content:center}
   html body aside.side.collapsed .sbox{align-self:center;justify-content:center;width:36px;min-width:36px;margin-left:0;margin-right:0}

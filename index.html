@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=71;
+<script>var BUILD=73;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=91">
-<link rel="stylesheet" href="phone.css?v=8"><link rel="stylesheet" href="tablet.css?v=1"></head><body>
+<link rel="stylesheet" href="phone.css?v=8"><link rel="stylesheet" href="tablet.css?v=2"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2446,7 +2446,7 @@ function stats(){var el=$('ck-chart'),d=DAILY;if(!el||!d||!W||!W.__cs||W.__sym!=
  var pc=v&&av?(v/av-1)*100:null,box=mk('ck-vbox');
  set(box,['Vol: '+sh(v)+(pc==null?'':', '+(pc>0?'+':'')+pc.toFixed(0)+'%'),'Avg Vol('+VN+'): '+sh(av),'Avg $Vol: '+(dv?'$'+sh(dv):'\u2014'),'RVol(20): '+(v&&a20?(v/a20*100).toFixed(0)+'%':'\u2014'),'U/D: '+(dn?(up/dn).toFixed(2):'\u2014')].map(function(t){return '<span>'+t+'</span>'}).join('')+'<span class="vt" role="button" tabindex="0">'+(VC0?'Vol \u25b8':'\u25c2')+'</span>');box.classList.toggle('shut',VC0);if(!box.onclick){box.onclick=function(e){if(!e.target.classList.contains('vt')&&(VC0||!matchMedia(VCMQ).matches))return;e.stopPropagation();VC0=!VC0;try{localStorage.setItem('ckvc2',VC0?'1':'0')}catch(x){}stats()};box.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}}}
  var ab=$('ck-atrbtn'),k=[x==null?'':x<0?'g':x<4?'u':x<7?'a':'d',lod==null?'':lod<=60?'u':lod<=100?'a':'d',rg==null?'':rg<70?'u':rg<=100?'a':'d'],dot=k.indexOf('d')>=0?'d':k.indexOf('')>=0?'g':k.every(function(q){return q==='u'})?'u':'a';if(ab)set(ab,'<i class="'+dot+'"></i>ATR \u25b4');
- var cx=$('ck-cx'),emb=document.documentElement.classList.contains('pop-embed');if(emb||PH.matches){if(!cx){cx=mk('ck-cx');cx.textContent='\u00d7';cx.setAttribute('role','button');cx.setAttribute('aria-label','Close chart');cx.onclick=function(e){e.stopPropagation();var t=null;try{t=parent.document.getElementById('hm-chart-x')}catch(_){}if(!emb){showPage(window.__ckFrom||'home');return}if(t)t.click();else window.close()}}cx.style.width=(W.priceScale('right').width()||50)+'px';cx.style.height=(W.timeScale().height()||26)+'px'}else if(cx)cx.remove();
+ var cx=$('ck-cx'),emb=document.documentElement.classList.contains('pop-embed');if(emb||PH.matches||matchMedia('(min-width:701px) and (max-width:1100px) and (orientation:portrait)').matches){if(!cx){cx=mk('ck-cx');cx.textContent='\u00d7';cx.setAttribute('role','button');cx.setAttribute('aria-label','Close chart');cx.onclick=function(e){e.stopPropagation();var t=null;try{t=parent.document.getElementById('hm-chart-x')}catch(_){}if(!emb){showPage(window.__ckFrom||'home');return}if(t)t.click();else window.close()}}cx.style.width=(W.priceScale('right').width()||50)+'px';cx.style.height=(W.timeScale().height()||26)+'px'}else if(cx)cx.remove();
  var top=Math.round((el.clientHeight-(W.timeScale().height()||26))*.82-box.offsetHeight)+'px';if(box.style.top!==top)box.style.top=top;
 }
 setInterval(function(){if(!document.hidden)stats()},1000);
@@ -2913,7 +2913,23 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
  s.addEventListener('touchend',end);s.addEventListener('touchcancel',end)})();
 </script>
 <script>
-/* tablet portrait only: swipe on the side menu (right = open, left = close); version number sits at the end of the LIVE row */
+/* phone portrait: swipe in from the left edge of the screen to slide the side menu open (not on the chart itself) */
+(function(){var s=document.getElementById('side'),mq=matchMedia('(max-width:700px) and (orientation:portrait)'),g=null,EDGE=30;if(!s)return;
+ function move(e){if(!g)return;var t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+  if(!g.on){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(dx<=0||Math.abs(dy)>Math.abs(dx)){stop();return}g.on=true;s.style.transition='none';s.classList.add('open');g.w=s.offsetWidth}
+  if(e.cancelable)e.preventDefault();g.dx=Math.max(0,Math.min(dx,g.w));s.style.transform='translateX('+(g.dx-g.w)+'px)'}
+ function stop(){g=null;window.removeEventListener('touchmove',move,true)}
+ function end(e){var a=g;stop();if(!a||!a.on)return;s.style.transition='';s.offsetWidth;
+  if(!(e.type==='touchend'&&(a.dx>70||(a.dx>30&&Date.now()-a.at<250))))s.classList.remove('open');
+  s.style.transform=''}
+ window.addEventListener('touchstart',function(e){stop();var t=e.touches[0];
+  if(!mq.matches||e.touches.length>1||s.classList.contains('open')||t.clientX>EDGE)return;
+  if(e.target.closest&&e.target.closest('.ck-card,canvas,.tv-lightweight-charts,#vw-hold-overlay'))return;
+  g={x:t.clientX,y:t.clientY,dx:0,on:false,at:Date.now()};window.addEventListener('touchmove',move,{capture:true,passive:false})},{capture:true,passive:true});
+ window.addEventListener('touchend',end,true);window.addEventListener('touchcancel',end,true)})();
+</script>
+<script>
+/* tablet portrait only: swipe on the side menu (right = open, left = close); version number sits under Trade Plan */
 (function(){var s=document.getElementById('side'),mq=matchMedia('(min-width:701px) and (max-width:1100px) and (orientation:portrait)'),g=null;if(!s)return;
  s.addEventListener('touchstart',function(e){g=mq.matches&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
  s.addEventListener('touchend',function(e){var a=g;g=null;if(!a)return;var t=e.changedTouches[0],dx=t.clientX-a.x,dy=t.clientY-a.y;
@@ -2921,7 +2937,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
   /* closing only counts if the finger started in the right third of the menu */
   var box=s.getBoundingClientRect();if(dx<0&&a.x<box.left+box.width*2/3)return;s.classList.toggle('collapsed',dx<0)},{passive:true});
  s.addEventListener('touchcancel',function(){g=null},{passive:true});
- var b=s.querySelector('.bld'),st=document.querySelector('header .status'),l=document.getElementById('sideLogo');if(!b||!st||!l)return;
+ var b=s.querySelector('.bld'),st=s.querySelector('nav'),l=document.getElementById('sideLogo');if(!b||!st||!l)return;
  function place(){if(mq.matches)st.appendChild(b);else l.after(b)}
  mq.addEventListener('change',place);place()})();
 </script>
