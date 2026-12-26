@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=75;
+<script>var BUILD=76;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=91">
-<link rel="stylesheet" href="phone.css?v=9"><link rel="stylesheet" href="tablet.css?v=3"></head><body>
+<link rel="stylesheet" href="phone.css?v=10"><link rel="stylesheet" href="tablet.css?v=4"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -446,7 +446,7 @@ if(sc)try{const r0=tb.querySelector('tbody tr');if(r0){const a=r0.children[0],b=
 tb.onclick=e=>{const xb=e.target.closest('.rsx,.rsy');if(xb){const k=xb.dataset.s.replace(/&amp;/g,'&');if(OPEN.has(k))OPEN.delete(k);else{OPEN.add(k);FADE=k}render();return}const h=e.target.closest('th');if(!h)return;const k=h.dataset.k;if(sk===k)asc=!asc;else{sk=k;asc=k==='n'||k==='s'||k==='r'}render()};
 document.querySelectorAll('#rstabs .rtab').forEach(b=>b.onclick=()=>{if(b.dataset.t==='Sectors'&&tab==='Sectors')OPEN.clear();tab=b.dataset.t;sk='rs';asc=false;render()});
 sel.onchange=()=>{flt=sel.value;render()};window.rsSet=t=>{if(t==='Sectors'&&tab==='Sectors'&&!document.getElementById('pg-rs').hidden)OPEN.clear();tab=t;sk='rs';asc=false;render()};document.querySelectorAll('#rsubs .subitem').forEach(b=>b.onclick=()=>{window.rsSet(b.dataset.t);showPage('rs');document.getElementById('grpR').classList.add('open')});document.getElementById('rsb').onclick=()=>grpTap('grpR');render()})();
-try{var _lp=localStorage.getItem('last-page')||'home';if(!pages[_lp])_lp='home';if(_lp==='breadth')showBreadth(localStorage.getItem('last-b')||'momentum');else showPage(_lp)}catch(e){showPage('home')}
+showPage('home'); /* every load starts on Home */
 (function(){const gs=document.getElementById('gsearch'),sd=document.getElementById('side'),sb=document.getElementById('sbox');
 function focusSearch(){sd.classList.remove('collapsed');setTimeout(()=>gs.focus(),0)}
 sb.addEventListener('click',e=>{if(e.target!==gs)focusSearch()});
@@ -2945,6 +2945,8 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
 #pg-chart .ck-kst{cursor:default}#pg-chart .ck-card .ck-kst::after,#pg-chart .ck-card.shut .ck-kst::after{content:none}
 #ks-ar{width:44px;height:32px;margin:-6px -8px -6px 0;border:0;background:none;color:#8a8a8e;font-size:15px;cursor:pointer}
 #ks-eye,#ks-sel,#ks-col,#ks-pill,#ks-menu{display:none}
+#ks-eye.on .sl{display:none}
+#ks-letf{margin-bottom:12px}#ks-letf button{margin:0 6px 6px 0;padding:3px 9px;border:1px solid var(--border);border-radius:6px;background:var(--panel);font-size:12px;cursor:pointer}#ks-letf .pos{color:var(--green)}#ks-letf .neg{color:var(--red)}#ks-letf .none{color:var(--muted);font-size:12px}
 </style>
 <script>
 /* Chart tab, portrait (phone + tablet): watchlist column, list picker, floating < > arrows */
@@ -2956,7 +2958,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
  var card=ch.parentNode;
  var eye=el('button','ks-eye',ar.parentNode),sel=el('button','ks-sel',ar.parentNode),eyeOn=false;ar.before(eye,sel);
  eye.setAttribute('aria-label','Show ticker list and arrows');eye.setAttribute('aria-pressed','false');
- eye.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+ eye.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg>';
  var col=el('div','ks-col',card),menu=el('div','ks-menu',document.body),pill=el('div','ks-pill',document.body);
  function keys(){return Object.keys(wdata).filter(function(k){return k!=='Earnings'})}
  function name(k){return (window.WN&&WN[k])||k}
@@ -2988,5 +2990,24 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
  new MutationObserver(function(){if(!pg.hidden)draw()}).observe(tt,{childList:true,characterData:true,subtree:true});
  if(window.ResizeObserver)new ResizeObserver(function(){if(!pg.hidden)draw()}).observe(ch);
  window.addEventListener('resize',function(){menu.classList.remove('on');if(!pg.hidden){draw();place()}});vis()})();
+</script>
+<script>
+/* Key Stats: leveraged ETFs for the charted ticker (LETF column data first, then fund names in us-etfs.json) */
+(function(){var prof=document.getElementById('ck-prof'),tt=document.getElementById('ck-ttltk');if(!prof||!tt)return;
+ var box=document.createElement('div');box.id='ks-letf';prof.parentNode.before(box);var data=null;
+ function get(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.text():'null'}).then(function(t){return JSON.parse(t.replace(/\bNaN\b/g,'null'))}).catch(function(){return null})}
+ function load(){return data||(data=Promise.all([get('data/snapshot.json'),get('data/us-etfs.json')]).then(function(a){var col={},names={};
+  (function walk(o){if(!o||typeof o!=='object')return;if(o.ticker&&((o.long&&o.long.length)||(o.short&&o.short.length)))col[o.ticker]=o;Object.keys(o).forEach(function(k){walk(o[k])})})(a[0]);
+  (a[1]||[]).forEach(function(x){names[x.s]=x.n});return{col:col,names:names}}))}
+ function find(d,t){var out=[],seen={},esc=t.replace(/[.^$*+?()|[\]\\{}-]/g,'\\$&'),re=new RegExp('(^| )'+esc+'( |$)');
+  function add(s,side){if(seen[s])return;seen[s]=1;var m=(d.names[s]||'').match(/(\d(?:\.\d+)?)[Xx]\b/);out.push({s:s,side:side,x:m?m[1]+'x':''})}
+  var c=d.col[t]||{};(c.long||[]).forEach(function(s){add(s,'pos')});(c.short||[]).forEach(function(s){add(s,'neg')});
+  Object.keys(d.names).forEach(function(s){var n=d.names[s];if(!re.test(n)||!/\d(\.\d+)?X\b/i.test(n))return;var m=n.match(/\b(Long|Bull|Short|Bear|Inverse)\b/i);if(m)add(s,/long|bull/i.test(m[1])?'pos':'neg')});
+  return out.sort(function(a,b){return (a.side==='neg')-(b.side==='neg')})}
+ function draw(){var t=tt.textContent.trim().toUpperCase();load().then(function(d){if(t!==tt.textContent.trim().toUpperCase())return;
+  box.innerHTML='<div class="ck-sec">Leveraged ETF</div>';var l=find(d,t);if(!l.length){box.insertAdjacentHTML('beforeend','<span class="none">None found</span>');return}
+  l.forEach(function(e){var b=document.createElement('button');b.type='button';b.className=e.side;b.textContent=e.s+(e.x?' ('+e.x+')':'');b.onclick=function(){window.chartGo(e.s)};box.appendChild(b)})})}
+ new MutationObserver(draw).observe(tt,{childList:true,characterData:true,subtree:true});
+ new MutationObserver(function(){if(!document.getElementById('pg-chart').hidden)draw()}).observe(document.getElementById('pg-chart'),{attributes:true,attributeFilter:['hidden']})})();
 </script>
 </body></html>

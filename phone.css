@@ -88,15 +88,15 @@ html body div.pop-sbar.tab::before{left:-22px;right:-2px}
 @media (max-width:700px) and (orientation:portrait){
   html:not(.pop-embed) #ks-eye{display:flex;align-items:center;margin-left:auto;padding:4px 6px;border:0;background:none;color:#8a8a8e}
   html:not(.pop-embed) #ks-eye.on{color:#f6b43a}
-  html:not(.pop-embed) #ks-sel{display:block;padding:4px 10px;border:1px solid var(--border);border-radius:99px;background:none;color:var(--amber);font-size:12px}
+  html:not(.pop-embed) #ks-sel{display:block;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:none;color:var(--amber);font-size:12px}
   html:not(.pop-embed) body main#pg-chart .ck-card.ks-on{position:relative}
   html:not(.pop-embed) body main#pg-chart .ck-card.ks-on>#ck-chart{width:auto!important;margin-right:58px!important}
   html:not(.pop-embed) .ks-on #ks-col{display:block;position:absolute;margin:0!important;width:42px;overflow-y:auto;border-left:1px solid var(--border);overscroll-behavior:contain}
   html:not(.pop-embed) #ks-col button{display:block;width:100%;height:23px;padding:0 3px 0 0;text-align:right;border:0;background:none;color:var(--text);font-size:10px}
   html:not(.pop-embed) #ks-col button.on{color:var(--amber);background:var(--hover)}
-  html:not(.pop-embed) #ks-pill.on{display:flex;position:fixed;z-index:24;align-items:center;gap:0px;background:var(--panel);border:1px solid var(--border);border-radius:99px;padding:1px 3px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
-  html:not(.pop-embed) #ks-pill button{height:30px;min-width:32px;padding:0;border:0;background:none;color:var(--text);font-size:16px}
-  html:not(.pop-embed) #ks-pill .gr{min-width:22px;color:var(--muted);touch-action:none;cursor:grab}
+  html:not(.pop-embed) #ks-pill.on{display:flex;position:fixed;z-index:24;align-items:center;gap:0px;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:1px 3px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+  html:not(.pop-embed) #ks-pill button{height:30px;min-width:28px;padding:0;border:0;background:none;color:var(--text);font-size:16px}
+  html:not(.pop-embed) #ks-pill .gr{min-width:16px;margin-right:-4px;color:var(--muted);touch-action:none;cursor:grab}
   html:not(.pop-embed) #ks-menu.on{display:block;position:fixed;z-index:26;min-width:130px;max-height:50vh;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.6)}
   html:not(.pop-embed) #ks-menu button{display:block;width:100%;height:34px;padding:0 12px;text-align:left;border:0;background:none;color:var(--text);font-size:12px}
   html:not(.pop-embed) #ks-menu button.on{color:var(--amber)}
