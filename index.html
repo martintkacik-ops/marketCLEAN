@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=74;
+<script>var BUILD=75;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=91">
-<link rel="stylesheet" href="phone.css?v=8"><link rel="stylesheet" href="tablet.css?v=2"></head><body>
+<link rel="stylesheet" href="phone.css?v=9"><link rel="stylesheet" href="tablet.css?v=3"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2941,26 +2941,10 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
  mq.addEventListener('change',place);place()})();
 </script>
 <style>
+/* base only: everything portrait-specific lives in phone.css and tablet.css */
 #pg-chart .ck-kst{cursor:default}#pg-chart .ck-card .ck-kst::after,#pg-chart .ck-card.shut .ck-kst::after{content:none}
 #ks-ar{width:44px;height:32px;margin:-6px -8px -6px 0;border:0;background:none;color:#8a8a8e;font-size:15px;cursor:pointer}
-#ks-sel,#ks-col,#ks-pill,#ks-show,#ks-menu{display:none}
-@media (max-width:700px) and (orientation:portrait),(min-width:701px) and (max-width:1100px) and (orientation:portrait){
- html:not(.pop-embed) #ks-sel{display:block;margin-left:auto;padding:4px 10px;border:1px solid var(--border);border-radius:99px;background:none;color:var(--amber);font-size:12px;font-weight:500}
- html:not(.pop-embed) body main#pg-chart .ck-card.ks-on{position:relative}
- html:not(.pop-embed) body main#pg-chart .ck-card.ks-on>#ck-chart{margin-right:56px!important}
- html:not(.pop-embed) body main#pg-chart .ck-card.ks-on.ks-hide>#ck-chart{margin-right:0!important}
- html:not(.pop-embed) #ks-col{display:block;position:absolute;width:54px;overflow-y:auto;border-left:1px solid var(--border);overscroll-behavior:contain}
- #ks-col button{display:block;width:100%;height:32px;padding:0 2px;border:0;background:none;color:var(--text);font-size:11px;font-weight:500}
- #ks-col button.on{color:var(--amber);background:var(--hover)}
- .ks-hide #ks-col{display:none!important}
- html:not(.pop-embed) .ks-hide #ks-show{display:block;position:absolute;right:0;z-index:9;width:22px;height:40px;border:1px solid var(--border);border-radius:6px 0 0 6px;background:var(--panel);color:var(--muted)}
- #ks-pill.on{display:flex;position:fixed;z-index:24;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:99px;padding:2px 4px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
- #ks-pill button{height:40px;min-width:44px;border:0;background:none;color:var(--text);font-size:20px}
- #ks-pill .gr{min-width:28px;color:var(--muted);touch-action:none;cursor:grab}
- #ks-menu.on{display:block;position:fixed;z-index:26;min-width:140px;max-height:45vh;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.6)}
- #ks-menu button{display:block;width:100%;height:40px;padding:0 14px;text-align:left;border:0;background:none;color:var(--text);font-size:13px}
- #ks-menu button.on{color:var(--amber)}
-}
+#ks-eye,#ks-sel,#ks-col,#ks-pill,#ks-menu{display:none}
 </style>
 <script>
 /* Chart tab, portrait (phone + tablet): watchlist column, list picker, floating < > arrows */
@@ -2969,10 +2953,12 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
  function el(tag,id,par){var e=document.createElement(tag);if(id)e.id=id;if(tag==='button')e.type='button';par.appendChild(e);return e}
  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
  function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
- var card=ch.parentNode;card.classList.add('ks-on');
- var sel=el('button','ks-sel',ar.parentNode);ar.before(sel);
- var col=el('div','ks-col',card),show=el('button','ks-show',card),menu=el('div','ks-menu',document.body),pill=el('div','ks-pill',document.body);
- function keys(){return Object.keys(wdata).filter(function(k){return k!=='Earnings'&&!HITL[k]})}
+ var card=ch.parentNode;
+ var eye=el('button','ks-eye',ar.parentNode),sel=el('button','ks-sel',ar.parentNode),eyeOn=false;ar.before(eye,sel);
+ eye.setAttribute('aria-label','Show ticker list and arrows');eye.setAttribute('aria-pressed','false');
+ eye.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+ var col=el('div','ks-col',card),menu=el('div','ks-menu',document.body),pill=el('div','ks-pill',document.body);
+ function keys(){return Object.keys(wdata).filter(function(k){return k!=='Earnings'})}
  function name(k){return (window.WN&&WN[k])||k}
  function list(){var k=get('ks-list'),a=keys();return a.indexOf(k)>-1?k:a.filter(function(x){return wdata[x].length})[0]||a[0]}
  function ticks(){return (wdata[list()]||[]).map(function(r){return r&&r[0]}).filter(Boolean)}
@@ -2980,14 +2966,13 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
  var sig='';
  function draw(){sel.textContent=name(list()||'');var t=ticks(),c=cur(),n=list()+'|'+c+'|'+t.join();
   if(n!==sig){sig=n;col.textContent='';t.forEach(function(x){var b=el('button','',col);b.textContent=x;if(x===c)b.className='on';b.onclick=function(){pick(x)}});
-   var h=el('button','',col);h.textContent='hide ›';h.onclick=function(){hide(true)};
    var on=col.querySelector('.on');if(on)col.scrollTop=on.offsetTop-col.clientHeight/2}
-  col.style.top=ch.offsetTop+'px';col.style.height=ch.offsetHeight+'px';col.style.right='4px';show.style.top=(ch.offsetTop+8)+'px'}
+  col.style.top=ch.offsetTop+'px';col.style.height=ch.offsetHeight+'px';col.style.left=(ch.getBoundingClientRect().right-card.getBoundingClientRect().left-card.clientLeft)+'px'}
  function pick(x){window.chartGo(x);setTimeout(draw,0)}
  function step(d){var t=ticks();if(!t.length)return;var i=t.indexOf(cur());pick(t[i<0?0:(i+d+t.length)%t.length])}
- function hide(v){card.classList.toggle('ks-hide',v);put('ks-hide',v?'1':'0');window.dispatchEvent(new Event('resize'));draw()}
- show.textContent='‹';show.onclick=function(){hide(false)};card.classList.toggle('ks-hide',get('ks-hide')==='1');
- sel.onclick=function(e){e.stopPropagation();if(menu.classList.toggle('on')){menu.textContent='';keys().forEach(function(k){var b=el('button','',menu);b.textContent=name(k);if(k===list())b.className='on';b.onclick=function(){put('ks-list',k);menu.classList.remove('on');draw()}});
+ function setEye(v){eyeOn=v;card.classList.toggle('ks-on',v);eye.classList.toggle('on',v);eye.setAttribute('aria-pressed',String(v));sig='';vis();window.dispatchEvent(new Event('resize'))}
+ eye.onclick=function(){setEye(!eyeOn)};
+ sel.onclick=function(e){e.stopPropagation();if(menu.classList.toggle('on')){menu.textContent='';keys().forEach(function(k){var b=el('button','',menu);b.textContent=name(k);if(k===list())b.className='on';b.onclick=function(){put('ks-list',k);menu.classList.remove('on');if(eyeOn)draw();else setEye(true)}});
    var r=ch.getBoundingClientRect();menu.style.left=Math.max(4,r.left)+'px';menu.style.top=Math.max(8,Math.min(r.top+r.height/2,innerHeight-menu.offsetHeight-8))+'px'}};
  document.addEventListener('pointerdown',function(e){if(!menu.contains(e.target)&&e.target!==sel)menu.classList.remove('on')},true);
  var gr=el('button','',pill);gr.className='gr';gr.textContent='⋮⋮';gr.setAttribute('aria-label','Drag arrows');
@@ -2998,7 +2983,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
  gr.onpointerdown=function(e){e.preventDefault();var r=pill.getBoundingClientRect();off={x:e.clientX-r.left,y:e.clientY-r.top};try{gr.setPointerCapture(e.pointerId)}catch(x){}};
  gr.onpointermove=function(e){if(off){pos={x:e.clientX-off.x,y:e.clientY-off.y};place()}};
  gr.onpointerup=gr.onpointercancel=function(){if(off&&pos)put('ks-pos',JSON.stringify(pos));off=null};
- function vis(){var v=!pg.hidden;pill.classList.toggle('on',v);if(v){draw();place()}else menu.classList.remove('on')}
+ function vis(){var v=!pg.hidden&&eyeOn;pill.classList.toggle('on',v);if(v){draw();place()}else menu.classList.remove('on')}
  new MutationObserver(vis).observe(pg,{attributes:true,attributeFilter:['hidden']});
  new MutationObserver(function(){if(!pg.hidden)draw()}).observe(tt,{childList:true,characterData:true,subtree:true});
  if(window.ResizeObserver)new ResizeObserver(function(){if(!pg.hidden)draw()}).observe(ch);
