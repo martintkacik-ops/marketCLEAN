@@ -2903,7 +2903,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
  s.addEventListener('touchstart',function(e){g=null;if(!mq.matches||e.touches.length>1||!s.classList.contains('open'))return;var t=e.touches[0],edge=0;
   /* only starts in the margin to the right of the search field and Gist sync button */
   s.querySelectorAll('.pin .sbox,.pin .syb').forEach(function(el){edge=Math.max(edge,el.getBoundingClientRect().right)});
-  var box=s.getBoundingClientRect();if(t.clientX<(edge||box.left+box.width*.75))return;g={x:t.clientX,y:t.clientY,dx:0,on:false,at:Date.now()}},{passive:true});
+  var box=s.getBoundingClientRect();if(t.clientX<(edge||box.left+box.width*.75)-7)return;g={x:t.clientX,y:t.clientY,dx:0,on:false,at:Date.now()}},{passive:true});
  s.addEventListener('touchmove',function(e){if(!g)return;var t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
   if(!g.on){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(dx>=0||Math.abs(dy)>Math.abs(dx)){g=null;return}g.on=true;s.style.transition='none'}
   if(e.cancelable)e.preventDefault();g.dx=Math.min(0,dx);s.style.transform='translateX('+g.dx+'px)'},{passive:false});
