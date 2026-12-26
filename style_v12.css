@@ -2255,3 +2255,6 @@ header .status #pc-x,header .hbtns #pc-x{order:99;margin:0 0 0 2px;position:rela
 :root[data-theme="light"] #ck-atrbtn{background:#fff;color:#14171c;border-color:#d9dce1}
 :root[data-theme="light"] ::-webkit-scrollbar-thumb{background:#9aa1ab}
 :root[data-theme="light"] .pop-sbar:not(.native),:root[data-theme="light"] .pop-sbar.tab{background:#8b929c}
+
+/* highlighted row: every cell, ticker column included, gets the same opaque colour (all pages, all screen sizes) */
+html:root body table:not(.ck-abtbl) tbody tr:is(:hover,.sel,.active,.hov):not(.gap,.gap-row,.rsh)>td{background-color:var(--panel)!important;background-image:linear-gradient(var(--hover),var(--hover))!important}

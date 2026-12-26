@@ -10,7 +10,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=90">
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=91">
 <link rel="stylesheet" href="phone.css?v=8"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
@@ -2898,9 +2898,12 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
 })();
 </script>
 <script>
-/* phone portrait: swipe left anywhere on the side menu to slide it closed */
+/* phone portrait: swipe left from the right margin of the side menu to slide it closed */
 (function(){var s=document.getElementById('side'),mq=matchMedia('(max-width:700px) and (orientation:portrait)'),g=null;if(!s)return;
- s.addEventListener('touchstart',function(e){g=null;if(!mq.matches||e.touches.length>1||!s.classList.contains('open'))return;var t=e.touches[0];g={x:t.clientX,y:t.clientY,dx:0,on:false,at:Date.now()}},{passive:true});
+ s.addEventListener('touchstart',function(e){g=null;if(!mq.matches||e.touches.length>1||!s.classList.contains('open'))return;var t=e.touches[0],edge=0;
+  /* only starts in the margin to the right of the search field and Gist sync button */
+  s.querySelectorAll('.pin .sbox,.pin .syb').forEach(function(el){edge=Math.max(edge,el.getBoundingClientRect().right)});
+  var box=s.getBoundingClientRect();if(t.clientX<(edge||box.left+box.width*.75))return;g={x:t.clientX,y:t.clientY,dx:0,on:false,at:Date.now()}},{passive:true});
  s.addEventListener('touchmove',function(e){if(!g)return;var t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
   if(!g.on){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(dx>=0||Math.abs(dy)>Math.abs(dx)){g=null;return}g.on=true;s.style.transition='none'}
   if(e.cancelable)e.preventDefault();g.dx=Math.min(0,dx);s.style.transform='translateX('+g.dx+'px)'},{passive:false});
