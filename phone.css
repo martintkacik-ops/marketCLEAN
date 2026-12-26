@@ -92,10 +92,13 @@ html body div.pop-sbar.tab::before{left:-22px;right:-2px}
   #pg-chart #ks-letf button{margin:0;padding:4px 0;border:0;border-radius:0;background:none;font-size:11.5px}
   #pg-chart #ks-letf .none{font-size:11.5px}
   /* < and > in the chart's axis corners, styled like the x */
-  html:not(.pop-embed) #pg-chart #ck-chart>.ck-nav{position:absolute;bottom:0;z-index:8;display:flex;align-items:center;justify-content:center;color:#8a8a8e;background:#0f0f0f;font-size:16px;line-height:1;cursor:pointer;user-select:none}
+  html:not(.pop-embed) #pg-chart #ck-chart>.ck-nav{position:absolute;bottom:0;z-index:8;display:flex;align-items:center;justify-content:center;color:#8a8a8e;background:#0f0f0f;font-size:19px;line-height:1;cursor:pointer;user-select:none}
   :root[data-theme="light"] #pg-chart #ck-chart>.ck-nav{background:#fff;color:#4b5563}
+  html:not(.pop-embed) .ks-on #ks-nx{display:flex;position:absolute;z-index:8;align-items:center;justify-content:flex-end;margin:0!important;padding:0 10px 0 0;border:0;border-top:1px solid #26262a;border-radius:0;background:#0f0f0f;color:#8a8a8e;font-family:inherit;font-size:19px;line-height:1;cursor:pointer}
+  html:not(.pop-embed) .ks-on #ks-nx::before{content:"";position:absolute;left:0;right:0;bottom:0;top:-14px}
+  :root[data-theme="light"] .ks-on #ks-nx{background:#fff;color:#4b5563;border-top-color:#d9dce1}
   #ck-pv{left:0}#ck-nx{right:0}
-  #ck-chart>:is(.ck-nav,#ck-cx)::before{content:"";position:absolute;left:0;right:0;bottom:0;top:-10px}
+  #ck-chart>:is(.ck-nav,#ck-cx)::before{content:"";position:absolute;left:0;right:0;bottom:0;top:-18px}
   html:not(.pop-embed) #ks-eye{display:flex;align-items:center;margin-left:auto;padding:4px 6px;border:0;background:none;color:#8a8a8e}
   html:not(.pop-embed) #ks-eye.on{color:#f6b43a}
   html:not(.pop-embed) #ks-sel{display:block;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:none;color:var(--amber);font-size:12px}
