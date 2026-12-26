@@ -80,3 +80,10 @@
   html:not(.pop-embed) div.pop-sbar.tab.show{opacity:1}
   html:not(.pop-embed) div.pop-sbar.tab::before{left:-22px;right:-2px;width:auto}
 }
+
+/* company name on one line; Loading shown as a tiny spinner */
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  html:not(.pop-embed) #pg-chart .ck-top .ck-nm{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html:not(.pop-embed) #pg-chart .ck-top .ck-pill.ld{box-sizing:border-box;flex:none;width:12px;height:12px;padding:0;font-size:0;background:none;border:2px solid var(--border);border-top-color:var(--muted);border-radius:50%;animation:ck-spin .8s linear infinite}
+  @keyframes ck-spin{to{transform:rotate(360deg)}}
+}
