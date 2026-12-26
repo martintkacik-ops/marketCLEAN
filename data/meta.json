@@ -80,7 +80,15 @@
     "UNG": "Commodities",
     "DBC": "Commodities",
     "WGMI": "Information Technology",
-    "REMX": "Materials"
+    "REMX": "Materials",
+    "SIL": "Materials",
+    "XTL": "Communication Services",
+    "PBW": "Energy",
+    "QTUM": "Information Technology",
+    "VEGI": "Materials",
+    "XAR": "Industrials",
+    "IYT": "Industrials",
+    "ITB": "Consumer Discretionary"
   },
   "Industries_COLORS": {
     "SMH": "#3f51b5",
@@ -147,7 +155,15 @@
     "UNG": "#8b6914",
     "DBC": "#8b6914",
     "WGMI": "#3f51b5",
-    "REMX": "#ff9800"
+    "REMX": "#ff9800",
+    "SIL": "#ff9800",
+    "XTL": "#9c27b0",
+    "PBW": "#795548",
+    "QTUM": "#3f51b5",
+    "VEGI": "#ff9800",
+    "XAR": "#333",
+    "IYT": "#333",
+    "ITB": "#4caf50"
   },
   "SECTOR_ORDER": [
     "Information Technology",
