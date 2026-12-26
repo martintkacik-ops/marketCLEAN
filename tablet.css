@@ -12,11 +12,16 @@
 
 /* Chart tab: watchlist eye, picker, ticker column, floating arrows */
 @media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
-  /* Key Stats: Leveraged ETF header and tickers on one row, plain text */
-  #pg-chart #ks-letf{display:flex;flex-wrap:nowrap;align-items:baseline;gap:8px;white-space:nowrap;overflow-x:auto;font-size:var(--lf,10px)}
-  #pg-chart #ks-letf .ck-sec{flex:none;margin:0;padding:0;border:0;font-size:inherit;text-transform:none;letter-spacing:normal}
-  #pg-chart #ks-letf button{flex:none;margin:0;padding:4px 0;border:0;border-radius:0;background:none;font-size:inherit}
-  #pg-chart #ks-letf .none{font-size:inherit}
+  /* Key Stats: Leveraged ETF as plain text; tickers wrap to a new row when needed */
+  #pg-chart #ks-letf{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+  #pg-chart #ks-letf .ck-sec{margin:0;padding:0;border:0;font-size:10px;text-transform:none}
+  #pg-chart #ks-letf button{margin:0;padding:4px 0;border:0;border-radius:0;background:none;font-size:11.5px}
+  #pg-chart #ks-letf .none{font-size:11.5px}
+  /* < and > in the chart's axis corners, styled like the x */
+  html:not(.pop-embed) #pg-chart #ck-chart>.ck-nav{position:absolute;bottom:0;z-index:8;display:flex;align-items:center;justify-content:center;color:#8a8a8e;background:#0f0f0f;font-size:16px;line-height:1;cursor:pointer;user-select:none}
+  :root[data-theme="light"] #pg-chart #ck-chart>.ck-nav{background:#fff;color:#4b5563}
+  #ck-pv{left:0}#ck-nx{right:0}
+  #ck-chart>:is(.ck-nav,#ck-cx)::before{content:"";position:absolute;left:0;right:0;bottom:0;top:-10px}
   html:not(.pop-embed) #ks-eye{display:flex;align-items:center;margin-left:auto;padding:4px 6px;border:0;background:none;color:#8a8a8e}
   html:not(.pop-embed) #ks-eye.on{color:#f6b43a}
   html:not(.pop-embed) #ks-sel{display:block;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:none;color:var(--amber);font-size:12px}
@@ -25,10 +30,23 @@
   html:not(.pop-embed) .ks-on #ks-col{display:block;position:absolute;margin:0!important;width:42px;overflow-y:auto;border-left:1px solid var(--border);overscroll-behavior:contain}
   html:not(.pop-embed) #ks-col button{display:block;width:100%;height:23px;padding:0 3px 0 0;text-align:right;border:0;background:none;color:var(--text);font-size:10px}
   html:not(.pop-embed) #ks-col button.on{color:var(--amber);background:var(--hover)}
-  html:not(.pop-embed) #ks-pill.on{display:flex;position:fixed;z-index:24;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:1px 3px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
-  html:not(.pop-embed) #ks-pill button{height:40px;min-width:44px;padding:0;border:0;background:none;color:var(--text);font-size:20px}
-  html:not(.pop-embed) #ks-pill .gr{min-width:20px;margin-left:-4px;color:var(--muted);touch-action:none;cursor:grab}
   html:not(.pop-embed) #ks-menu.on{display:block;position:fixed;z-index:26;min-width:130px;max-height:50vh;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.6)}
   html:not(.pop-embed) #ks-menu button{display:block;width:100%;height:34px;padding:0 12px;text-align:left;border:0;background:none;color:var(--text);font-size:12px}
   html:not(.pop-embed) #ks-menu button.on{color:var(--amber)}
+}
+
+/* Tablet portrait: tighter margins, shorter time axis, scroll thumb that takes no width */
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  html:not(.pop-embed) body main#pg-chart#pg-chart{padding:8px 6px!important}
+  html:not(.pop-embed) body main#pg-chart .ck-grid{gap:8px}
+  html:not(.pop-embed) body main#pg-chart .ck-card>:not(h3){margin-left:8px;margin-right:8px}
+  html:not(.pop-embed) body main#pg-chart .ck-card>#ck-chart{margin-left:0;margin-right:0}
+  html:not(.pop-embed) body main#pg-chart .ck-card.ks-on>#ck-chart{margin-right:44px!important}
+  #pg-chart #ck-chart.ck-cut{overflow:hidden}
+  #pg-chart #ck-chart.ck-cut>.tv-lightweight-charts{position:absolute;top:0;left:0}
+  html:not(.pop-embed):has(#pg-chart:not([hidden])),html:not(.pop-embed):has(#pg-chart:not([hidden])) :is(body,.content,main#pg-chart){scrollbar-width:none}
+  html:not(.pop-embed):has(#pg-chart:not([hidden]))::-webkit-scrollbar,html:not(.pop-embed):has(#pg-chart:not([hidden])) :is(body,.content,main#pg-chart)::-webkit-scrollbar{display:none;width:0}
+  html:not(.pop-embed) .pop-sbar.tp{right:1px;width:4px;opacity:.6}
+  html:not(.pop-embed) .pop-sbar.tp.show{opacity:1}
+  html:not(.pop-embed) .pop-sbar.tp::before{left:-13px;right:-1px;width:auto}
 }
