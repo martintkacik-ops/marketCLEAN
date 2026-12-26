@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=91">
-<link rel="stylesheet" href="phone.css?v=14"><link rel="stylesheet" href="tablet.css?v=9"></head><body>
+<link rel="stylesheet" href="phone.css?v=14"><link rel="stylesheet" href="tablet.css?v=10"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><aside class="side" id="side"><div class="pin">
@@ -2353,7 +2353,7 @@ function axisZoom(el){el.style.touchAction='none';el.style.overscrollBehavior='c
 function chart(s){if(W){try{W.remove()}catch(e){}W=null}var el=$('ck-chart');el.innerHTML='';
  if(typeof LightweightCharts==='undefined'){$('ck-note').textContent='Chart library failed to load';return}
  var cut=axCut();el.classList.toggle('ck-cut',!!cut);
- var L=LightweightCharts,lt=document.documentElement.getAttribute('data-theme')==='light',bg=lt?'#ffffff':'#0f0f0f',tx=lt?'#4b5563':'#a6a6a6',gr=lt?'rgba(0,0,0,.07)':'rgba(255,255,255,.05)',bd=lt?'#d9dce1':'#26262a',lb=lt?'#4b5563':'#2a2a2a';
+ var L=LightweightCharts,lt=document.documentElement.getAttribute('data-theme')==='light',bg=lt?'#ffffff':'#0f0f0f',tx=lt?'#4b5563':'#a6a6a6',gr=lt?'rgba(0,0,0,.07)':'rgba(242,242,242,0.1)',bd=lt?'#d9dce1':'#26262a',lb=lt?'#4b5563':'#2a2a2a';
  W=L.createChart(el,{autoSize:!cut,width:el.clientWidth,height:el.clientHeight+cut,handleScroll:{mouseWheel:true,vertTouchDrag:true},handleScale:{mouseWheel:true},layout:{background:{type:'solid',color:bg},textColor:tx,attributionLogo:false,fontSize:PH.matches?9:12},grid:{vertLines:{color:gr},horzLines:{color:gr}},
   crosshair:{mode:L.CrosshairMode.Normal,vertLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:lb},horzLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:lb}},
   rightPriceScale:{borderColor:bd,scaleMargins:{top:.03,bottom:.19}},timeScale:{borderColor:bd,rightOffset:6,timeVisible:false}});
@@ -2745,7 +2745,7 @@ s.addEventListener('transitionend',u)})();
 <script>
 /* pop-up chart: touch-friendly draggable scroll thumb (the TradingView chart swallows finger drags, so the page could not be scrolled on tablets) */
 (function(){
-  var POP=/[?&]pop=/.test(location.search),PM=matchMedia('(max-width:1100px) and (orientation:portrait)');
+  var POP=/[?&]pop=/.test(location.search),PM=matchMedia('(max-width:1100px) and (orientation:portrait), (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px)');
   var th=document.createElement('div');th.className='pop-sbar';th.setAttribute('aria-hidden','true');
   document.body.appendChild(th);
   var t,drag=null,PAD=8;
@@ -2765,7 +2765,7 @@ s.addEventListener('transitionend',u)})();
     th.style.display='block';th.style.height=h+'px';th.style.top=y+'px';
     if(poke){th.classList.add('show');if(!drag)fade()}}
   var sw=null;
-  window.addEventListener('touchstart',function(e){sw=null;var m=document.getElementById('pg-chart');if(!PM.matches||!m||m.hidden||e.touches.length>1||!m.contains(e.target))return;
+  window.addEventListener('touchstart',function(e){sw=null;var m=document.getElementById('pg-chart');if(!PM.matches||matchMedia('(orientation:landscape)').matches||!m||m.hidden||e.touches.length>1||!m.contains(e.target))return;
     var g=geo(),k=m.querySelector('.ck-grid');k=k&&k.children[1];if(k)sw={y:e.touches[0].clientY,s:g.e.scrollTop,k:k.getBoundingClientRect().top-g.top0+g.e.scrollTop}},{passive:true,capture:true});
   window.addEventListener('touchend',function(e){var a=sw;sw=null;if(!a)return;var dy=e.changedTouches[0].clientY-a.y;if(Math.abs(dy)<30)return;
     setTimeout(function(){var g=geo(),now=g.e.scrollTop,down=dy<0;if(Math.abs(now-a.s)<8)return;
