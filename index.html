@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=70;
+<script>var BUILD=71;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -2917,7 +2917,9 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
 (function(){var s=document.getElementById('side'),mq=matchMedia('(min-width:701px) and (max-width:1100px) and (orientation:portrait)'),g=null;if(!s)return;
  s.addEventListener('touchstart',function(e){g=mq.matches&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
  s.addEventListener('touchend',function(e){var a=g;g=null;if(!a)return;var t=e.changedTouches[0],dx=t.clientX-a.x,dy=t.clientY-a.y;
-  if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.5)return;s.classList.toggle('collapsed',dx<0)},{passive:true});
+  if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  /* closing only counts if the finger started in the right third of the menu */
+  var box=s.getBoundingClientRect();if(dx<0&&a.x<box.left+box.width*2/3)return;s.classList.toggle('collapsed',dx<0)},{passive:true});
  s.addEventListener('touchcancel',function(){g=null},{passive:true});
  var b=s.querySelector('.bld'),st=document.querySelector('header .status'),l=document.getElementById('sideLogo');if(!b||!st||!l)return;
  function place(){if(mq.matches)st.appendChild(b);else l.after(b)}
