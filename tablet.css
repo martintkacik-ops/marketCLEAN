@@ -216,6 +216,25 @@
 @media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
   html:not(.pop-embed) body main#pg-chart#pg-chart #ks-rail{box-sizing:border-box;width:38px;margin:0;padding:6px 0;gap:6px}
   html:not(.pop-embed) body main#pg-chart#pg-chart #ks-rail button{width:34px;height:36px}
-  html.pop-chart #ck-starw,html.pop-chart body #pc-x#pc-x{position:relative!important}
-  html.pop-chart #ck-starw::before,html.pop-chart #pc-x::before{content:"";position:absolute;left:-6px;top:50%;width:1px;height:24px;margin-top:-12px;background:var(--border);pointer-events:none}
+}
+/* page-size pins, header line, lifting side icons, chart stretched left, centred list name */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html:not(.pop-embed) body main#pg-chart#pg-chart{padding-left:12px!important}
+  #ks-wll .c-ticker{left:22px}
+  #ks-wll .c-day{left:80px}
+  #ks-wll td.c-pin svg{width:10px;height:10px;stroke-width:1.15}
+  #ks-wll td.c-pin button{opacity:0}
+  #ks-wll tr.on td.c-pin button{opacity:1}
+  #ks-wll td.c-pin button.on{opacity:1}
+  #ks-wll th,#ks-wll td{padding-left:3px;padding-right:5px}
+  #ks-wll th.c-name{padding-left:1px;padding-right:0;text-overflow:clip}
+  #ks-sel2{position:relative;justify-content:center;padding:0 28px}
+  #ks-sel2::after{position:absolute;right:12px}
+  #ks-rail svg{transition:transform .2s cubic-bezier(.4,0,.2,1),filter .2s cubic-bezier(.4,0,.2,1)}
+  html:not(.pop-embed) #ks-rail button:hover svg,html:not(.pop-embed) #ks-rail button.on svg{transform:translateX(2px) scale(1.12);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--icon-c,#e0a82e) 70%,transparent))}
+  /* 57px = right menu 38 + gap 7 + page edge 12, so the search block starts where the chart ends */
+  html.pop-chart.pop-chart:not(.pop-embed) body .content>header{right:calc(var(--pl-r,12px) + 45px)!important}
+  html.pop-chart body main#pg-chart#pg-chart .ck-top{margin-right:308px!important}
+  html.pop-chart body #ck-starw#ck-starw{position:relative!important}
+  html.pop-chart #ck-starw::after{content:"";position:absolute;left:calc(100% + 5px);top:50%;width:1px;height:32px;margin-top:-16px;background:var(--border);pointer-events:none}
 }
