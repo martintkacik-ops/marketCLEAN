@@ -3051,4 +3051,29 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
   var b=list.filter(function(x){return key(x)===last})[0]||list.filter(function(x){return x.classList.contains('on')})[0]||list[0];
   if(!b)return;e.stopImmediatePropagation();e.preventDefault();b.click();side.classList.add('collapsed')},true)})();
 </script>
+<style>
+/* tablet landscape, chart pop-up only: no top bar; search, sync, theme and X sit over Key Stats */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html.pop-chart:not(.pop-embed) .content{position:relative}
+  html.pop-chart:not(.pop-embed) .content>header{position:absolute!important;z-index:20!important;left:auto!important;right:var(--pl-r,32px)!important;top:var(--pl-t,20px)!important;width:250px!important;height:32px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important}
+  html.pop-chart:not(.pop-embed) .content>header>:not(.hsbox):not(.status){display:none!important}
+  html.pop-chart:not(.pop-embed) .content>header>.hsbox{flex:1 1 0;min-width:0;width:auto;max-width:none;margin:0 26px 0 0}
+  html.pop-chart:not(.pop-embed) .content>header>.status{flex:none;margin:0;padding:0;gap:8px}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top,html.pop-chart:not(.pop-embed) #pg-chart .ck-tabs{margin-right:260px}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top{flex-wrap:nowrap}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-nm{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-rt{flex:none;margin-left:auto}
+}
+</style>
+<script>
+/* line the pop-up controls up with the logo row and the Key Stats right edge; they scroll with the page */
+(function(){var root=document.documentElement,c=document.querySelector('.content'),m=document.getElementById('pg-chart'),h=c&&c.querySelector(':scope>header'),mq=matchMedia('(orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px)');if(!h||!m)return;
+ function place(){if(!mq.matches||!root.classList.contains('pop-chart')){h.style.transform='';return}
+  var l=document.getElementById('ck-logo').getBoundingClientRect(),g=m.querySelector('.ck-grid').getBoundingClientRect(),b=c.getBoundingClientRect(),y=m.scrollTop;if(!g.width)return;
+  c.style.setProperty('--pl-t',(l.top+y+l.height/2-b.top-16)+'px');c.style.setProperty('--pl-r',(b.right-g.right)+'px');h.style.transform='translateY('+(-y)+'px)'}
+ function later(){requestAnimationFrame(place)}
+ m.addEventListener('scroll',place,{passive:true});window.addEventListener('resize',later);
+ new MutationObserver(later).observe(root,{attributes:true,attributeFilter:['class']});
+ if(window.ResizeObserver){var r=new ResizeObserver(later);r.observe(c);r.observe(m.querySelector('.ck-grid'))}later()})();
+</script>
 </body></html>
