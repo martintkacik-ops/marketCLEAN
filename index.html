@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=79;
+<script>var BUILD=80;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=93">
-<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=13"></head><body>
+<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=14"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><script>
@@ -3102,32 +3102,60 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   var hit=document.elementFromPoint(r.left+3,e.clientY),pin=hit&&hit.closest('#vw-table .wpin');if(pin)pin.click()})})();
 </script>
 <script>
-/* tablet landscape chart: Watchlist / Key Stats side bar */
+/* tablet landscape chart: right side bar (collapse, Watchlist / Key Stats) */
 (function(){var pg=document.getElementById('pg-chart'),grid=pg&&pg.querySelector('.ck-grid'),tt=document.getElementById('ck-ttltk');
   if(!grid||!tt||document.documentElement.classList.contains('pop-embed'))return;
   var mq=matchMedia('(orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px)'),chart=grid.firstElementChild;
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function el(tag,id,par){var e=document.createElement(tag);if(id)e.id=id;if(tag==='button')e.type='button';par.appendChild(e);return e}
-  var panel=el('div','ks-wlp',grid),sel=el('select','',panel),box=el('div','ks-wll',panel),rail=el('div','ks-rail',grid),mode=get('ks-side')==='wl'?'wl':'stats',sig='';
+  var panel=el('div','ks-wlp',grid),sel=el('select','',panel),box=el('div','ks-wll',panel),rail=el('div','ks-rail',grid);
+  var mode=get('ks-side')==='stats'?'stats':'wl',min=get('ks-min')==='1',names=get('ks-names')==='1',key=null,asc=true,sig='';
   sel.setAttribute('aria-label','Choose watchlist');
-  function btn(m,label,icon){var b=el('button','',rail);b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>';b.onclick=function(){mode=m;put('ks-side',m);show()};return b}
-  var bw=btn('wl','Watchlist','<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'),bs=btn('stats','Key Stats','<path d="M4 4v16h16M7 15l4-5 3 3 5-6"/>');
-  function keys(){return Object.keys(wdata).filter(function(k){return k!=='Earnings'})}
-  function list(){var k=get('ks-list'),a=keys();return a.indexOf(k)>-1?k:a.filter(function(x){return wdata[x].length})[0]||a[0]}
-  function draw(){if(mode!=='wl'||!mq.matches||pg.hidden)return;
+  function svg(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'}
+  var bc=el('button','ks-min',rail),be=el('button','ks-wlbtn',rail);
+  be.innerHTML=svg('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+  function lists(){return Object.keys(wdata).filter(function(k){return k!=='Earnings'})}
+  function list(){var k=get('ks-list'),a=lists();return a.indexOf(k)>-1?k:a.filter(function(x){return wdata[x].length})[0]||a[0]}
+  function val(r,k){return k==='ticker'?r[0]:k==='name'?r[1]:k==='last'?r.last:r[2]}
+  function num(v){return typeof v==='number'&&isFinite(v)}
+  function sorted(rows){if(!key)return rows;return rows.slice().sort(function(a,b){var x=val(a,key),y=val(b,key);
+    if(key==='last'||key==='day'){if(!num(x))return num(y)?1:0;if(!num(y))return -1;return (x-y)*(asc?1:-1)}
+    return String(x||'').localeCompare(String(y||''))*(asc?1:-1)})}
+  function draw(){if(mode!=='wl'||min||!mq.matches||pg.hidden)return;
     var h=chart.offsetHeight+'px';if(panel.style.height!==h)panel.style.height=h;
-    var k=list(),a=keys(),names=a.map(function(x){return (window.WN&&WN[x])||x}),rows=(wdata[k]||[]).filter(function(r){return r&&r[0]}),cur=tt.textContent.trim().toUpperCase();
-    var n=JSON.stringify([k,names,cur,rows.map(function(r){return [r[0],r[1]]})]);if(n===sig)return;sig=n;
-    sel.textContent='';a.forEach(function(x,i){var o=el('option','',sel);o.value=x;o.textContent=names[i]});sel.value=k;
-    var y=box.scrollTop;box.textContent='';if(!rows.length)el('p','',box).textContent='No tickers in this list.';
-    rows.forEach(function(r){var b=el('button','',box);el('b','',b).textContent=r[0];el('span','',b).textContent=r[1]||'';if(r[0]===cur)b.className='on';b.onclick=function(){window.chartGo(r[0]);setTimeout(draw,0)}});box.scrollTop=y}
-  function show(){grid.classList.toggle('wl',mode==='wl');bw.classList.toggle('on',mode==='wl');bs.classList.toggle('on',mode!=='wl');
-    bw.setAttribute('aria-pressed',String(mode==='wl'));bs.setAttribute('aria-pressed',String(mode!=='wl'));sig='';draw()}
-  sel.onchange=function(){put('ks-list',sel.value);draw()};
+    var k=list(),a=lists(),titles=a.map(function(x){return (window.WN&&WN[x])||x}),rows=(wdata[k]||[]).filter(function(r){return r&&r[0]}),cur=tt.textContent.trim().toUpperCase();
+    var n=JSON.stringify([k,titles,cur,names,key,asc,rows.map(function(r){return [r[0],r[1],r.last,r[2]]})]);if(n===sig)return;sig=n;
+    sel.textContent='';a.forEach(function(x,i){var o=el('option','',sel);o.value=x;o.textContent=titles[i]});sel.value=k;
+    var y=box.scrollTop,x0=box.scrollLeft;box.textContent='';
+    if(!rows.length){el('p','',box).textContent='No tickers in this list.';return}
+    var tb=el('table','',box),w=[76,names?150:40,62,66];tb.style.width=w.reduce(function(s,v){return s+v})+'px';tb.style.minWidth='100%';
+    var cg=el('colgroup','',tb);w.forEach(function(v){el('col','',cg).style.width=v+'px'});
+    var hr=el('tr','',el('thead','',tb));
+    [['ticker','Ticker'],['name',names?'Name':'N'],['last','Last'],['day','Day']].forEach(function(c){var th=el('th','',hr);th.textContent=c[1];
+      if(key===c[0])el('i','',th).textContent=asc?'\u25b2':'\u25bc';
+      th.onclick=function(){asc=key===c[0]?!asc:c[0]==='ticker'||c[0]==='name';key=c[0];draw()};
+      if(c[0]==='name'){var b=el('button','',th);b.setAttribute('aria-label',names?'Hide names':'Show names');
+        b.innerHTML='<svg viewBox="7 3 11 18" aria-hidden="true"><path d="'+(names?'M16 5l-7 7 7 7':'M9 5l7 7-7 7')+'" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        b.onclick=function(e){e.stopPropagation();names=!names;put('ks-names',names?'1':'0');draw()}}});
+    var body=el('tbody','',tb);
+    sorted(rows).forEach(function(r){var tr=el('tr','',body),d=r[2];if(r[0]===cur)tr.className='on';
+      el('td','',tr).textContent=r[0];el('td','',tr).textContent=names?(r[1]||''):'';
+      el('td','',tr).textContent=num(r.last)?r.last.toFixed(2):'\u2014';
+      var t=el('td','',tr);t.textContent=num(d)?(d>0?'+':'')+d.toFixed(2)+'%':'\u2014';t.className=d>0?'pos':d<0?'neg':'';
+      tr.onclick=function(){window.chartGo(r[0]);setTimeout(draw,0)}});
+    box.scrollTop=y;box.scrollLeft=x0}
+  function show(){var wl=mode==='wl';grid.classList.toggle('wl',wl);grid.classList.toggle('min',min);
+    var label=min?'Show panel':'Collapse panel';bc.title=label;bc.setAttribute('aria-label',label);
+    bc.innerHTML=svg(min?'<path d="M5 5v14"/><path d="M18 6l-6 6 6 6"/>':'<path d="M19 5v14"/><path d="M6 6l6 6-6 6"/>');
+    be.classList.toggle('on',wl&&!min);be.setAttribute('aria-pressed',String(wl&&!min));be.title=wl?'Show Key Stats':'Show Watchlist';be.setAttribute('aria-label','Watchlist');
+    sig='';draw();requestAnimationFrame(function(){window.dispatchEvent(new Event('resize'))})}
+  bc.onclick=function(){min=!min;put('ks-min',min?'1':'0');show()};
+  be.onclick=function(){if(min){min=false;mode='wl';put('ks-min','0')}else mode=mode==='wl'?'stats':'wl';put('ks-side',mode);show()};
+  sel.onchange=function(){put('ks-list',sel.value);box.scrollTop=0;draw()};
   new MutationObserver(draw).observe(tt,{childList:true,characterData:true,subtree:true});
   new MutationObserver(draw).observe(pg,{attributes:true,attributeFilter:['hidden']});
   if(window.ResizeObserver)new ResizeObserver(draw).observe(chart);
-  mq.addEventListener('change',draw);setInterval(draw,1000);show()})();
+  mq.addEventListener('change',show);setInterval(draw,1000);show()})();
 </script>
 </body></html>
