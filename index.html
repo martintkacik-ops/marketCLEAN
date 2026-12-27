@@ -3082,7 +3082,8 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
 @media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
   html.pop-chart:not(.pop-embed) #pg-chart .ck-tabs{display:none!important}
   html.pop-chart:not(.pop-embed) #pg-chart .ck-top>#ck-starw{flex:none;margin:0}
-  html.pop-chart:not(.pop-embed) #pg-chart #ck-info{display:flex;position:relative;flex:none;align-items:center;justify-content:center;width:12px;height:12px;margin:0;padding:0;border:1px solid color-mix(in srgb,var(--muted) 45%,var(--border));border-radius:50%;background:none;color:color-mix(in srgb,var(--muted) 45%,var(--border));font:italic 700 8px/1 Georgia,serif;cursor:pointer}
+  html.pop-chart:not(.pop-embed) #pg-chart #ck-info{display:flex;position:relative;flex:none;width:13px;height:13px;margin:0;padding:0;border:0;background:none;color:color-mix(in srgb,var(--muted) 55%,var(--border));cursor:pointer}
+  #ck-info svg{display:block;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;shape-rendering:geometricPrecision}
   html.pop-chart:not(.pop-embed) #pg-chart #ck-info::before{content:"";position:absolute;inset:-10px}
   html.pop-chart:not(.pop-embed) #pg-chart .ck-top{margin-bottom:var(--pl-gap,22px)}
   html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-nm{flex:0 1 auto}
@@ -3093,7 +3094,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
 </style>
 <script>
 (function(){var root=document.documentElement,top=document.querySelector('#pg-chart .ck-top'),tabs=document.querySelector('#pg-chart .ck-tabs'),star=document.getElementById('ck-starw'),mq=matchMedia('(orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px)');if(!top||!tabs||!star)return;
- var i=document.createElement('button');i.type='button';i.id='ck-info';i.textContent='i';i.title='About';i.setAttribute('aria-label','About this company');i.onclick=function(){document.getElementById('ck-tab-about').click()};
+ var i=document.createElement('button');i.type='button';i.id='ck-info';i.innerHTML='<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2"/><path d="M7 6.4v3.8M7 3.9v.1"/></svg>';i.title='About';i.setAttribute('aria-label','About this company');i.onclick=function(){document.getElementById('ck-tab-about').click()};
  function set(){var on=mq.matches&&root.classList.contains('pop-chart')&&!root.classList.contains('pop-embed');
   if(on===(star.parentNode===top))return;
   if(on){top.insertBefore(i,document.getElementById('ck-nm').nextSibling);top.appendChild(star)}else{tabs.appendChild(star);i.remove()}
@@ -3108,4 +3109,11 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
  window.addEventListener('pointerdown',function(e){if(!mq.matches||!e.target.classList||!e.target.classList.contains('pop-sbar')||!hit(e))return;
   e.preventDefault();e.stopImmediatePropagation();if(window.ksStep)window.ksStep(1)},true)})();
 </script>
+<style>
+/* collapsed Key Stats ends right under the Leveraged ETF row */
+@media (max-width:1100px) and (orientation:portrait), (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html:not(.pop-embed) body #pg-chart#pg-chart .ck-card.shut{padding-bottom:0!important;min-height:0;align-self:start}
+  html:not(.pop-embed) body #pg-chart#pg-chart .ck-card.shut #ks-letf{margin-bottom:0;padding-bottom:0}
+}
+</style>
 </body></html>
