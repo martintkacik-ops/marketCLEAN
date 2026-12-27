@@ -141,8 +141,8 @@
 /* tablet landscape chart: side bar collapses the right panel and switches Watchlist / Key Stats */
 #ks-rail,#ks-wlp{display:none}
 @media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
-  html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.ck-grid{grid-template-columns:minmax(0,1fr) 250px 52px!important}
-  html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.ck-grid.min{grid-template-columns:minmax(0,1fr) 52px!important}
+  html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.ck-grid{grid-template-columns:minmax(0,1fr) 250px 38px!important}
+  html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.ck-grid.min{grid-template-columns:minmax(0,1fr) 38px!important}
   html:not(.pop-embed) #pg-chart .ck-grid>.ck-card:first-child{grid-column:1;grid-row:1}
   html:not(.pop-embed) #pg-chart .ck-grid>.ck-card:nth-child(2),html:not(.pop-embed) #ks-wlp{grid-column:2;grid-row:1}
   html:not(.pop-embed) #pg-chart .ck-grid.wl>.ck-card:nth-child(2),html:not(.pop-embed) #pg-chart .ck-grid.min>.ck-card:nth-child(2){display:none}
@@ -154,30 +154,37 @@
   #ks-wll table.ks-pick td{text-align:left;font-weight:700;cursor:pointer}
   #ks-wll{flex:1;min-height:0;overflow:auto}
   #ks-wll table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0}
-  #ks-wll th,#ks-wll td{box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;text-transform:none;letter-spacing:normal;border-bottom:1px solid var(--line)}
-  #ks-wll th{position:sticky;top:0;z-index:2;height:28px;padding:7px 5px;font-size:11px;font-weight:600;color:var(--muted);background:var(--th);cursor:pointer}
-  #ks-wll td{height:26px;padding:4px 5px;font-size:12px;line-height:15px;font-weight:400;background:var(--panel)}
-  #ks-wll th:first-child,#ks-wll td:first-child{position:sticky;left:0;text-align:left;padding-left:12px}
-  #ks-wll th:first-child{z-index:3;text-align:center;padding-left:5px}
-  #ks-wll th:nth-child(2),#ks-wll td:nth-child(2){text-align:left}
-  #ks-wll td:first-child{z-index:1;font-weight:700}
-  #ks-wll td:nth-child(2){font-size:11px;color:var(--name)}
-  #ks-wll th:last-child,#ks-wll td:last-child{padding-right:10px}
+  #ks-wll th,#ks-wll td{box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;text-transform:none;letter-spacing:normal;border-bottom:1px solid var(--line);padding:4px 5px;background:var(--panel)}
+  #ks-wll th{position:sticky;top:0;z-index:3;height:28px;font-size:11px;font-weight:600;color:var(--muted);background:var(--th);cursor:pointer}
+  #ks-wll td{height:26px;font-size:12px;line-height:15px;font-weight:400}
+  #ks-wll .c-pin,#ks-wll .c-ticker,#ks-wll .c-day{position:sticky}
+  #ks-wll .c-pin{left:0;padding:0;text-align:center}
+  #ks-wll .c-ticker{left:26px;text-align:left;font-weight:700}
+  #ks-wll .c-day{left:86px}
+  #ks-wll td.c-pin,#ks-wll td.c-ticker,#ks-wll td.c-day{z-index:2}
+  #ks-wll th.c-pin,#ks-wll th.c-ticker,#ks-wll th.c-day{z-index:4}
+  #ks-wll th.c-ticker{text-align:center;font-weight:600}
+  #ks-wll th.c-name,#ks-wll td.c-name{text-align:left}
+  #ks-wll td.c-name{font-size:11px;color:var(--name)}
   #ks-wll td.pos{color:var(--green)}#ks-wll td.neg{color:var(--red)}
+  #ks-wll td.c-pin button{display:flex;align-items:center;justify-content:center;width:100%;height:26px;padding:0;border:0;background:none;color:var(--muted);opacity:.45;cursor:pointer}
+  #ks-wll td.c-pin button.on{color:var(--amber);opacity:1}
+  #ks-wll td.c-pin svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;transform:rotate(45deg)}
   #ks-wll tbody tr{cursor:pointer}
-  #ks-wll tr.on td{background:var(--hover)}
+  #ks-wll tr.on td{background:linear-gradient(var(--hover),var(--hover)),var(--panel)}
   #ks-wll tr.on td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
   #ks-wll th i{font-style:normal;margin-left:3px}
   #ks-wll th button{display:inline-flex;align-items:center;justify-content:center;width:18px;height:22px;margin:-6px 0;padding:0;border:0;background:none;color:var(--amber);cursor:pointer;vertical-align:middle}
   #ks-wll th button svg{width:5px;height:8px}
+  #ks-wll table.ks-pick td{padding-left:12px}
   #ks-wll p{margin:12px;color:var(--muted);font-size:12px}
   html:not(.pop-embed) #ks-rail{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:center;gap:12px;align-self:start;position:sticky;top:8px;padding:10px 0;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
   html:not(.pop-embed) #pg-chart .ck-grid.min>#ks-rail{grid-column:2}
   #ks-rail button{display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
   #ks-rail button.on{background:var(--ec-active,rgba(255,255,255,.07))}
   :root[data-theme="light"] #ks-rail button.on{background:var(--hover)}
-  #ks-rail #ks-wlbtn svg{width:20px;height:20px;stroke-width:1.6}
-  #ks-rail svg{width:16px;height:16px;fill:none;stroke:var(--icon-c,#e0a82e);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #ks-rail #ks-wlbtn svg{width:17px;height:17px;stroke-width:1.6}
+  #ks-rail svg{width:15px;height:15px;fill:none;stroke:var(--icon-c,#e0a82e);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 }
 /* tablet landscape chart: 12px page edge, 5px chart margins, drawing toolbar */
 #ks-draw{display:none}
@@ -197,11 +204,18 @@
 @media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
   html:not(.pop-embed) body main#pg-chart#pg-chart #ks-draw{margin:0!important;padding:0!important}
   #ks-sel2{color:var(--amber)}
-  html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.ck-grid.wide:not(.wl):not(.min){grid-template-columns:minmax(0,1fr) min(500px,50%) 52px!important}
+  html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.ck-grid.wide:not(.wl):not(.min){grid-template-columns:minmax(0,1fr) min(500px,50%) 38px!important}
   html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.wl>.ck-card:nth-child(2),html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.min>.ck-card:nth-child(2){display:none!important}
   html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.wide .ck-st2{display:block!important;column-count:2;column-gap:20px}
   html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.wide .ck-blk{break-inside:avoid}
   html:not(.pop-embed) #pg-chart #ks-ar{font-size:0}
   html:not(.pop-embed) #pg-chart #ks-ar::after{content:"\25C2";font-size:15px;color:var(--amber)}
   html:not(.pop-embed) #pg-chart .ck-grid.wide #ks-ar::after{content:"\25B8"}
+}
+/* slimmer right menu (tool bar + 4px) and pop-up header separators */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html:not(.pop-embed) body main#pg-chart#pg-chart #ks-rail{box-sizing:border-box;width:38px;margin:0;padding:6px 0;gap:6px}
+  html:not(.pop-embed) body main#pg-chart#pg-chart #ks-rail button{width:34px;height:36px}
+  html.pop-chart #ck-starw,html.pop-chart body #pc-x#pc-x{position:relative!important}
+  html.pop-chart #ck-starw::before,html.pop-chart #pc-x::before{content:"";position:absolute;left:-6px;top:50%;width:1px;height:24px;margin-top:-12px;background:var(--border);pointer-events:none}
 }

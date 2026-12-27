@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=83;
+<script>var BUILD=84;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=93">
-<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=17"></head><body>
+<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=18"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><script>
@@ -37,7 +37,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
 <div class="grp open" id="grpM"><button class="item" data-page="market" id="mkt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span class="lb">Market Pulse</span><span class="car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="subs" id="subs"></div></div>
 <div class="grp" id="grpB"><button class="item" data-page="breadth" id="brd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span class="lb">Breadth</span><span class="car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="subs"><button class="subitem sb on" data-b="momentum">Momentum</button><button class="subitem sb" data-b="internals">Internals</button><button class="subitem sb" data-b="mas">% &gt; MAs</button></div></div>
 <div class="grp" id="grpR"><button class="item" data-page="rs" id="rsb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V10"/><path d="M12 20V4"/><path d="M18 20v-7"/></svg><span class="lb">RS Ranking</span><span class="car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="subs" id="rsubs"><button class="subitem" data-t="Sectors">Sectors</button><button class="subitem on" data-t="Industries">Industries</button><button class="subitem" data-t="Leaders">Leaders</button></div></div>
-<div class="grp" id="grpW"><button class="item" data-page="watch" id="wlb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lb">Watchlists</span><span class="car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="subs" id="wsubs"></div></div><button class="item" data-page="trade" id="tradeNav" title="Trade Plan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12l2 2 4-4"/><path d="M9 18h6"/></svg><span class="lb">Trade Plan</span></button>
+<div class="grp" id="grpW"><button class="item" data-page="watch" id="wlb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 8h.01M7 8h3M2.5 14h.01M7 14h13M2.5 20h.01M7 20h13"/><path d="M12.5 6.5s1.8-3.5 5-3.5 5 3.5 5 3.5-1.8 3.5-5 3.5-5-3.5-5-3.5z"/><circle cx="17.5" cy="6.5" r="1"/></svg><span class="lb">Watchlists</span><span class="car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="subs" id="wsubs"></div></div><button class="item" data-page="trade" id="tradeNav" title="Trade Plan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12l2 2 4-4"/><path d="M9 18h6"/></svg><span class="lb">Trade Plan</span></button>
 </nav></aside><div class="scrim" id="scrim"></div><div class="content"><header><div class="brand"><button class="menuBtn" id="menuBtn" aria-label="Open menu">&#9776;</button><span class="lw">market<span class="pls">vibe</span></span><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div class="pgttl" id="pgttl"></div><label class="sbox hsbox" id="hsbox" title="Search ticker"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="hgsearch" inputmode="email" autocorrect="off" spellcheck="false" type="text" placeholder="Search ticker..." autocomplete="off" autocapitalize="characters"></label><div class="topbar" id="topbar"></div><div class="status"><i class="dot"></i><span id="st"> simulated data</span><button id="refBtn" type="button" title="Refresh data" aria-label="Refresh data">↻</button><button id="themeBtn" aria-label="Toggle dark or light theme" title="Switch theme"></button></div></header><main id="pg-home" class="home"><div class="topline"><div><div class="hlogo" id="homeLogo"><span class="lw">market<span class="pls">vibe</span></span><svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div></div><div class="controls"><input id="hsearch" inputmode="email" autocorrect="off" spellcheck="false" placeholder="Search ticker…"></div></div><div id="htop"><div class="hcharts" id="hcharts"></div><div class="hperf" id="hperf"></div><div class="hdet" id="hdet" hidden></div></div>
 <div class="hgrid"><div class="card"><h3 class="hmh"><span><b id="hmTitle" style="font-weight:inherit">S&amp;P 500 1 Day</b><i id="hmLive"></i></span><span class="hmr"><span class="hmtog"><button type="button" class="on" data-hm="top50">Top 50</button><button type="button" data-hm="top100">Top 100</button><button type="button" data-hm="sp">All 500</button></span><span class="hmtog hmx"><button type="button" class="on" data-hx="reg">Regular</button><button type="button" data-hx="ext" id="hmExtBtn" class="dis">Extended</button></span></span></h3><div id="hmap"></div></div>
 <div class="hside"><div class="card"><h3>Best 5 Day Sector Performance</h3><div id="p5best"></div></div><div class="card"><h3>Worst 5 Day Sector Performance</h3><div id="p5worst"></div></div><div class="card"><h3>Earnings Release</h3><div class="ern" id="ern"></div></div></div></div></main>
@@ -3120,15 +3120,13 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   bk.innerHTML=svg('<path d="M4 21v-5M9 21v-7M14 21v-5M19 21v-8M3 11l5-5 4 3 8-6M15 3h5v5"/>');
   function lists(){return Object.keys(wdata).filter(function(k){return k!=='Earnings'})}
   function list(){var k=get('ks-list'),a=lists();return a.indexOf(k)>-1?k:a.filter(function(x){return wdata[x].length})[0]||a[0]}
-  function val(r,k){return k==='ticker'?r[0]:k==='name'?r[1]:k==='last'?r.last:r[2]}
-  function num(v){return typeof v==='number'&&isFinite(v)}
-  function sorted(rows){if(!key)return rows;return rows.slice().sort(function(a,b){var x=val(a,key),y=val(b,key);
-    if(key==='last'||key==='day'){if(!num(x))return num(y)?1:0;if(!num(y))return -1;return (x-y)*(asc?1:-1)}
-    return String(x||'').localeCompare(String(y||''))*(asc?1:-1)})}
+  function cols(){var h=document.getElementById('wnameth');if(!h)return [];return [].map.call(h.parentNode.children,function(t,i){return {i:i,k:t.dataset.key,label:t.textContent.replace(/[\u25b2\u25bc]/g,'').trim(),off:t.hidden||getComputedStyle(t).display==='none'}}).filter(function(c){return c.k&&c.k!=='hit'&&!c.off})}
+  function width(k){return k==='pin'?26:k==='ticker'?60:k==='name'?(names?150:40):k==='day'?66:/^rs/.test(k)?48:64}
   function draw(){if(mode!=='wl'||min||!mq.matches||pg.hidden)return;
     var h=chart.offsetHeight+'px';if(panel.style.height!==h)panel.style.height=h;
     var k=list(),a=lists(),titles=a.map(function(x){return (window.WN&&WN[x])||x}),rows=(wdata[k]||[]).filter(function(r){return r&&r[0]}),cur=tt.textContent.trim().toUpperCase();
-    var n=JSON.stringify([k,titles,cur,names,key,asc,pick,rows.map(function(r){return [r[0],r[1],r.last,r[2]]})]);if(n===sig)return;sig=n;
+    var cs=cols(),tmp=document.createElement('tbody');tmp.innerHTML=wRowsHTML(rows,k);
+    var n=JSON.stringify([k,titles,cur,names,key,asc,pick,PINS[k],cs.map(function(c){return c.k}),tmp.innerHTML]);if(n===sig)return;sig=n;
     sel.textContent=titles[a.indexOf(k)]||k;sel.classList.toggle('open',pick);sel.setAttribute('aria-expanded',String(pick));
     var y=box.scrollTop,x0=box.scrollLeft;box.textContent='';
     if(pick){var pt=el('table','',box);pt.className='ks-pick';var pb=el('tbody','',pt);
@@ -3136,21 +3134,28 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
         tr.onclick=function(){put('ks-list',x);pick=false;draw();box.scrollTop=0;box.scrollLeft=0}});
       box.scrollTop=0;box.scrollLeft=0;return}
     if(!rows.length){el('p','',box).textContent='No tickers in this list.';return}
-    var tb=el('table','',box),w=[76,names?150:40,62,66];tb.style.width=w.reduce(function(s,v){return s+v})+'px';tb.style.minWidth='100%';
-    var cg=el('colgroup','',tb);w.forEach(function(v){el('col','',cg).style.width=v+'px'});
+    var all=[{k:'pin',label:''}].concat(cs),tb=el('table','',box),cg=el('colgroup','',tb),total=0;
+    all.forEach(function(c){var v=width(c.k);total+=v;el('col','',cg).style.width=v+'px'});tb.style.width=total+'px';
     var hr=el('tr','',el('thead','',tb));
-    [['ticker','Ticker'],['name',names?'Name':'N'],['last','Last'],['day','Day']].forEach(function(c){var th=el('th','',hr);th.textContent=c[1];
-      if(key===c[0])el('i','',th).textContent=asc?'\u25b2':'\u25bc';
-      th.onclick=function(){asc=key===c[0]?!asc:c[0]==='ticker'||c[0]==='name';key=c[0];draw()};
-      if(c[0]==='name'){var b=el('button','',th);b.setAttribute('aria-label',names?'Hide names':'Show names');
+    all.forEach(function(c){var th=el('th','',hr);th.className='c-'+c.k;if(c.k==='pin')return;th.textContent=c.k==='name'?(names?'Name':'N'):c.label;
+      if(key===c.k)el('i','',th).textContent=asc?'\u25b2':'\u25bc';
+      th.onclick=function(){asc=key===c.k?!asc:c.k==='ticker'||c.k==='name';key=c.k;draw()};
+      if(c.k==='name'){var b=el('button','',th);b.setAttribute('aria-label',names?'Hide names':'Show names');
         b.innerHTML='<svg viewBox="7 3 11 18" aria-hidden="true"><path d="'+(names?'M16 5l-7 7 7 7':'M9 5l7 7-7 7')+'" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         b.onclick=function(e){e.stopPropagation();names=!names;put('ks-names',names?'1':'0');draw()}}});
+    var list2=[].slice.call(tmp.querySelectorAll('tr[data-t]'));
+    if(key){var col=cs.filter(function(c){return c.k===key})[0];if(col){var text=key==='ticker'||key==='name';
+      var v=function(tr){var t=tr.children[col.i].textContent.trim();return text?t:parseFloat(t.replace(/[^0-9.\-]/g,''))};
+      list2.sort(function(a,b){var x=v(a),z=v(b);if(!text){if(isNaN(x))return isNaN(z)?0:1;if(isNaN(z))return -1;return (x-z)*(asc?1:-1)}return x.localeCompare(z)*(asc?1:-1)})}}
+    list2=list2.filter(function(tr){return isPinK(k,tr.dataset.t)}).concat(list2.filter(function(tr){return !isPinK(k,tr.dataset.t)}));
     var body=el('tbody','',tb);
-    sorted(rows).forEach(function(r){var tr=el('tr','',body),d=r[2];if(r[0]===cur)tr.className='on';
-      el('td','',tr).textContent=r[0];el('td','',tr).textContent=names?(r[1]||''):'';
-      el('td','',tr).textContent=num(r.last)?r.last.toFixed(2):'\u2014';
-      var t=el('td','',tr);t.textContent=num(d)?(d>0?'+':'')+d.toFixed(2)+'%':'\u2014';t.className=d>0?'pos':d<0?'neg':'';
-      tr.onclick=function(){window.chartGo(r[0]);setTimeout(draw,0)}});
+    list2.forEach(function(src){var t=src.dataset.t,tr=el('tr','',body),on=isPinK(k,t);if(t===cur)tr.className='on';
+      var pc=el('td','',tr);pc.className='c-pin';var b=el('button','',pc);b.className=on?'on':'';b.setAttribute('aria-label',(on?'Unpin ':'Pin ')+t);b.innerHTML=src.querySelector('.wpin').innerHTML;
+      b.onclick=function(e){e.stopPropagation();var L=PINS[k]=PINS[k]||[],i=L.indexOf(t);i<0?L.push(t):L.splice(i,1);pinSave();wrender();draw()};
+      cs.forEach(function(c){var from=src.children[c.i],td=el('td','',tr);
+        td.className='c-'+c.k+(from.classList.contains('pos')?' pos':from.classList.contains('neg')?' neg':'');
+        if(c.k==='ticker')td.textContent=t;else if(c.k!=='name'||names)td.innerHTML=from.innerHTML});
+      tr.onclick=function(){window.chartGo(t);setTimeout(draw,0)}});
     box.scrollTop=y;box.scrollLeft=x0}
   function show(){var wl=mode==='wl';pick=false;grid.classList.remove('wide');if(mq.matches&&grid.children[1])grid.children[1].classList.remove('shut');grid.classList.toggle('wl',wl);grid.classList.toggle('min',min);
     var label=min?'Show panel':'Collapse panel';bc.title=label;bc.setAttribute('aria-label',label);
