@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=82;
+<script>var BUILD=83;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=93">
-<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=16"></head><body>
+<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=17"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><script>
@@ -3152,12 +3152,15 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
       var t=el('td','',tr);t.textContent=num(d)?(d>0?'+':'')+d.toFixed(2)+'%':'\u2014';t.className=d>0?'pos':d<0?'neg':'';
       tr.onclick=function(){window.chartGo(r[0]);setTimeout(draw,0)}});
     box.scrollTop=y;box.scrollLeft=x0}
-  function show(){var wl=mode==='wl';pick=false;grid.classList.toggle('wl',wl);grid.classList.toggle('min',min);
+  function show(){var wl=mode==='wl';pick=false;grid.classList.remove('wide');if(mq.matches&&grid.children[1])grid.children[1].classList.remove('shut');grid.classList.toggle('wl',wl);grid.classList.toggle('min',min);
     var label=min?'Show panel':'Collapse panel';bc.title=label;bc.setAttribute('aria-label',label);
     bc.innerHTML=svg(min?'<path d="M5 5v14"/><path d="M18 6l-6 6 6 6"/>':'<path d="M19 5v14"/><path d="M6 6l6 6-6 6"/>');
     be.classList.toggle('on',wl&&!min);bk.classList.toggle('on',!wl&&!min);be.setAttribute('aria-pressed',String(wl&&!min));bk.setAttribute('aria-pressed',String(!wl&&!min));be.title='Watchlist';be.setAttribute('aria-label','Watchlist');
     sig='';draw();requestAnimationFrame(function(){window.dispatchEvent(new Event('resize'))})}
   bc.onclick=function(){min=!min;put('ks-min',min?'1':'0');show()};
+  /* Key Stats header arrow widens the panel here instead of collapsing the card */
+  grid.addEventListener('click',function(e){if(!mq.matches||!e.target.closest('#ks-ar'))return;e.stopPropagation();e.preventDefault();grid.classList.toggle('wide');
+    requestAnimationFrame(function(){window.dispatchEvent(new Event('resize'))})},true);
   function pickSide(m){mode=m;min=false;put('ks-side',m);put('ks-min','0');show()}
   be.onclick=function(){pickSide('wl')};bk.onclick=function(){pickSide('stats')};
   sel.onclick=function(){pick=!pick;draw()};

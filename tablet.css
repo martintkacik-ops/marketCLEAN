@@ -193,3 +193,15 @@
   #ks-draw button.arm{background:var(--red);color:#fff}
   #ks-draw svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 }
+/* toolbar position, yellow list name, wide Key Stats */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html:not(.pop-embed) body main#pg-chart#pg-chart #ks-draw{margin:0!important;padding:0!important}
+  #ks-sel2{color:var(--amber)}
+  html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.ck-grid.wide:not(.wl):not(.min){grid-template-columns:minmax(0,1fr) min(500px,50%) 52px!important}
+  html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.wl>.ck-card:nth-child(2),html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.min>.ck-card:nth-child(2){display:none!important}
+  html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.wide .ck-st2{display:block!important;column-count:2;column-gap:20px}
+  html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.wide .ck-blk{break-inside:avoid}
+  html:not(.pop-embed) #pg-chart #ks-ar{font-size:0}
+  html:not(.pop-embed) #pg-chart #ks-ar::after{content:"\25C2";font-size:15px;color:var(--amber)}
+  html:not(.pop-embed) #pg-chart .ck-grid.wide #ks-ar::after{content:"\25B8"}
+}
