@@ -14,7 +14,13 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
 <link rel="stylesheet" href="phone.css?v=15"><link rel="stylesheet" href="tablet.css?v=11"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
-<div class="app"><aside class="side" id="side"><div class="pin">
+<div class="app"><script>
+/* tablet: Enter in the side menu search that lands on the chart collapses the menu */
+(function(){var mq=matchMedia('(min-width:701px) and (max-width:1100px) and (orientation:portrait), (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px)');
+ window.addEventListener('keydown',function(e){var t=e.target,side=document.getElementById('side');if(e.key!=='Enter'||!side||!t||t.id!=='gsearch'||!mq.matches||!t.value.trim())return;
+  setTimeout(function(){var c=document.getElementById('pg-chart');if(c&&!c.hidden){side.classList.add('collapsed');t.blur()}},80)},true)})();
+</script>
+<aside class="side" id="side"><div class="pin">
   <div class="pin-top">
     <button class="item" id="collapse" title="Collapse menu">
       <svg class="ic cl-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14"/><path d="M18 6l-6 6 6 6"/></svg>
@@ -3059,7 +3065,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
   html.pop-chart:not(.pop-embed) .content>header>:not(.hsbox):not(.status){display:none!important}
   html.pop-chart:not(.pop-embed) .content>header>.hsbox{flex:1 1 0;min-width:0;width:auto;max-width:none;margin:0 26px 0 0}
   html.pop-chart:not(.pop-embed) .content>header>.status{flex:none;margin:0;padding:0;gap:8px}
-  html.pop-chart:not(.pop-embed) #pg-chart .ck-top,html.pop-chart:not(.pop-embed) #pg-chart .ck-tabs{margin-right:260px}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top,html.pop-chart:not(.pop-embed) #pg-chart .ck-tabs{margin-right:257px}
   html.pop-chart:not(.pop-embed) #pg-chart .ck-top{flex-wrap:nowrap}
   html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-nm{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-rt{flex:none;margin-left:auto}
@@ -3133,5 +3139,24 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
   html:not(.pop-embed) body #pg-chart#pg-chart .ck-card #ks-letf .ck-sec{line-height:20px}
   html:not(.pop-embed) body #pg-chart#pg-chart .ck-card #ks-letf :is(button,.none){line-height:20px;padding-top:0;padding-bottom:0}
 }
+</style>
+<style>
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid{gap:7px}
+  /* star beside the price keeps the watchlist colour it has in the tab row */
+  html.pop-chart:not(.pop-embed) body #pg-chart#pg-chart .ck-top .ck-star{color:var(--muted)}
+  html.pop-chart:not(.pop-embed) body #pg-chart#pg-chart .ck-top .ck-star.has{color:var(--amber)}
+}
+/* phone portrait: search and sync sit right after the menu button */
+@media (max-width:700px) and (orientation:portrait){
+  html:not(.pop-embed) body header{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"brand srch ttl ttl" "tick tick tick stat"}
+  html:not(.pop-embed) body header>.hsbox.sybox{margin:0 34px 0 0;justify-self:start;width:120px}
+  html:not(.pop-embed) body header>.hbtns{grid-column:4/5}
+}
+</style>
+<style>
+/* < > cover the month labels under them with the time axis colour */
+html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
+:root[data-theme="light"]:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#fff}
 </style>
 </body></html>
