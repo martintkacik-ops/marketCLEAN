@@ -87,3 +87,54 @@
   html:not(.pop-embed) #pg-chart .ck-top .ck-pill.ld{box-sizing:border-box;flex:none;width:12px;height:12px;padding:0;font-size:0;background:none;border:2px solid var(--border);border-top-color:var(--muted);border-radius:50%;animation:ck-spin .8s linear infinite}
   @keyframes ck-spin{to{transform:rotate(360deg)}}
 }
+/* tablet landscape, chart pop-up only: no top bar; search, sync, theme and X sit over Key Stats */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html.pop-chart:not(.pop-embed) .content{position:relative}
+  html.pop-chart:not(.pop-embed) .content>header{position:absolute!important;z-index:20!important;left:auto!important;right:var(--pl-r,32px)!important;top:var(--pl-t,20px)!important;width:250px!important;height:32px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important}
+  html.pop-chart:not(.pop-embed) .content>header>:not(.hsbox):not(.status){display:none!important}
+  html.pop-chart:not(.pop-embed) .content>header>.hsbox{flex:1 1 0;min-width:0;width:auto;max-width:none;margin:0 26px 0 0}
+  html.pop-chart:not(.pop-embed) .content>header>.status{flex:none;margin:0;padding:0;gap:8px}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top,html.pop-chart:not(.pop-embed) #pg-chart .ck-tabs{margin-right:257px}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top{flex-wrap:nowrap}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-nm{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-rt{flex:none;margin-left:auto}
+}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-tabs{display:none!important}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top>#ck-starw{flex:none;margin:0}
+  html.pop-chart:not(.pop-embed) #pg-chart #ck-info{display:flex;position:relative;flex:none;width:15px;height:15px;margin:0;padding:0;border:0;background:none;color:color-mix(in srgb,var(--muted) 55%,var(--border));cursor:pointer}
+  #ck-info svg{display:block;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;shape-rendering:geometricPrecision}
+  html.pop-chart:not(.pop-embed) #pg-chart #ck-info::before{content:"";position:absolute;inset:-10px}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top{margin-bottom:var(--pl-gap,22px)}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-nm{flex:0 1 auto}
+  /* the star's list, styled as it is in the tab row in portrait */
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-wli{display:flex;align-items:center;gap:9px;width:100%;height:34px;padding:0 8px;border:0;border-radius:5px;background:none;color:var(--text);font:inherit;font-size:12px;font-weight:400;cursor:pointer;text-align:left}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-wli:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}
+}
+/* collapsed Key Stats ends right under the Leveraged ETF row */
+@media (max-width:1100px) and (orientation:portrait), (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html:not(.pop-embed) body #pg-chart#pg-chart .ck-card.shut{padding-bottom:0!important;min-height:0;align-self:start}
+  html:not(.pop-embed) body #pg-chart#pg-chart .ck-card.shut #ks-letf{margin-bottom:0}
+}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html:not(.pop-embed) #pg-chart #ck-chart>.ck-nav{position:absolute;bottom:0;z-index:8;display:flex;align-items:center;justify-content:center;color:#8a8a8e;font-size:19px;line-height:1;cursor:pointer;user-select:none}
+  :root[data-theme="light"] #pg-chart #ck-chart>.ck-nav{color:#4b5563}
+  #ck-pv{left:0}#ck-nx{right:0}
+  #ck-chart>:is(.ck-nav,#ck-cx)::before{content:"";position:absolute;left:0;right:0;bottom:0;top:-18px}
+  /* top x as light as the chart's x */
+  #pc-x svg path{stroke-width:1.6}
+  html:not(.pop-embed) body #pg-chart#pg-chart #ks-letf .ck-sec,html:not(.pop-embed) body #pg-chart#pg-chart #ks-letf button,html:not(.pop-embed) body #pg-chart#pg-chart #ks-letf .none{font-size:11.5px}
+}
+/* Leveraged ETF row: same space above and below */
+@media (max-width:1100px) and (orientation:portrait), (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html:not(.pop-embed) body #pg-chart#pg-chart .ck-card>h3:has(~#ks-letf){margin-bottom:0}
+  html:not(.pop-embed) body #pg-chart#pg-chart .ck-card #ks-letf{align-items:center;margin-top:0;margin-bottom:0;padding-top:7px;padding-bottom:7px}
+  html:not(.pop-embed) body #pg-chart#pg-chart .ck-card #ks-letf .ck-sec{line-height:20px}
+  html:not(.pop-embed) body #pg-chart#pg-chart .ck-card #ks-letf :is(button,.none){line-height:20px;padding-top:0;padding-bottom:0}
+}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid{gap:7px}
+  /* star beside the price keeps the watchlist colour it has in the tab row */
+  html.pop-chart:not(.pop-embed) body #pg-chart#pg-chart .ck-top .ck-star{color:var(--muted)}
+  html.pop-chart:not(.pop-embed) body #pg-chart#pg-chart .ck-top .ck-star.has{color:var(--amber)}
+}
