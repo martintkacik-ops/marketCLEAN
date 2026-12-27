@@ -2258,3 +2258,10 @@ header .status #pc-x,header .hbtns #pc-x{order:99;margin:0 0 0 2px;position:rela
 
 /* highlighted row: every cell, ticker column included, gets the same opaque colour (all pages, all screen sizes) */
 html:root body table:not(.ck-abtbl) tbody tr:is(:hover,.sel,.active,.hov):not(.gap,.gap-row,.rsh)>td{background-color:var(--panel)!important;background-image:linear-gradient(var(--hover),var(--hover))!important}
+
+/* pin sits in its own strip left of the expand arrow; padding-right keeps the Ticker column the same width */
+main#pg-watch#pg-watch .tablewrap th[data-key="ticker"],main#pg-market#pg-market .tablewrap th[data-key="ticker"],#pg-viewer#pg-viewer #vw-table th[data-sort-by="symbol"]{padding-left:17px}
+main#pg-watch#pg-watch .tablewrap td.ticker,main#pg-market#pg-market .tablewrap td.ticker{padding-left:17px;padding-right:28px}
+#pg-viewer#pg-viewer #vw-table td.ticker{padding-left:17px;padding-right:13px}
+main#pg-watch#pg-watch td.ticker .wpin,main#pg-market#pg-market td.ticker .wpin,#pg-viewer#pg-viewer #vw-table td.ticker .wpin{position:absolute;left:0;top:0;bottom:0;width:17px;height:auto;margin:0;padding:0}
+td.ticker .wpin::before{content:"";position:absolute;top:0;bottom:0;right:0;left:-10px}
