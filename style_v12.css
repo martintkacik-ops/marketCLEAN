@@ -2265,3 +2265,6 @@ main#pg-watch#pg-watch .tablewrap td.ticker,main#pg-market#pg-market .tablewrap 
 #pg-viewer#pg-viewer #vw-table td.ticker{padding-left:17px;padding-right:13px}
 main#pg-watch#pg-watch td.ticker .wpin,main#pg-market#pg-market td.ticker .wpin,#pg-viewer#pg-viewer #vw-table td.ticker .wpin{position:absolute;left:0;top:0;bottom:0;width:17px;height:auto;margin:0;padding:0}
 td.ticker .wpin::before{content:"";position:absolute;top:0;bottom:0;right:0;left:-10px}
+
+/* "Ticker" heading centred in its cell */
+main#pg-watch#pg-watch#pg-watch .tablewrap th[data-key="ticker"],main#pg-market#pg-market#pg-market .tablewrap th[data-key="ticker"],#pg-viewer#pg-viewer#pg-viewer #vw-table th[data-sort-by="symbol"]{text-align:center;padding-left:0;padding-right:0}
