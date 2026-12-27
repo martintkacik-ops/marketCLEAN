@@ -179,3 +179,17 @@
   #ks-rail #ks-wlbtn svg{width:20px;height:20px;stroke-width:1.6}
   #ks-rail svg{width:16px;height:16px;fill:none;stroke:var(--icon-c,#e0a82e);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 }
+/* tablet landscape chart: 12px page edge, 5px chart margins, drawing toolbar */
+#ks-draw{display:none}
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html:not(.pop-embed) body main#pg-chart#pg-chart{padding-right:12px!important}
+  html:not(.pop-embed) #pg-chart .ck-grid>.ck-card:first-child{position:relative}
+  html:not(.pop-embed) body main#pg-chart#pg-chart #ck-chart{margin:5px 5px 0 40px!important}
+  html:not(.pop-embed) body main#pg-chart#pg-chart #ck-note{margin:2px 5px 0 40px!important}
+  html:not(.pop-embed) #ck-pen{display:none}
+  html:not(.pop-embed) #ks-draw{display:flex;flex-direction:column;gap:6px;position:absolute;left:3px;top:43px;z-index:6}
+  #ks-draw button{display:flex;align-items:center;justify-content:center;width:34px;height:36px;padding:0;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+  #ks-draw button.on{background:var(--hover);color:var(--amber)}
+  #ks-draw button.arm{background:var(--red);color:#fff}
+  #ks-draw svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+}

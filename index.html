@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=81;
+<script>var BUILD=82;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=93">
-<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=15"></head><body>
+<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=16"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><script>
@@ -2301,6 +2301,7 @@ function drawInit(chart,series,b,sym,host){
    if(!q||!down||!st.tmp)return;
    /* drag, or tap twice */
    if(!first||Math.hypot(kind==='vline'?0:q.x-down.x,kind==='hline'?0:q.y-down.y)>8){st.tmp.b=end(q.v);st.list.push(st.tmp);save();stop()}down=null}}
+ window.__draw={start:start,stop:stop,clear:function(){st.list=[];save();stop();select(-1)}};
  [['line','Trend line'],['hline','Horizontal line'],['vline','Vertical line'],['rect','Rectangle'],['measure','Measure'],['clear','Clear all']].forEach(function(m){
   var o=document.createElement('button');o.type='button';o.textContent=m[1];if(m[0]==='clear')o.className='ck-dclear';
   o.onclick=function(){menu.hidden=true;if(m[0]==='clear'){st.list=[];save();stop();select(-1)}else start(m[0])};menu.appendChild(o)});
@@ -3113,8 +3114,10 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   var mode=get('ks-side')==='stats'?'stats':'wl',min=get('ks-min')==='1',names=get('ks-names')==='1',key=null,asc=true,pick=false,sig='';
   sel.setAttribute('aria-haspopup','true');
   function svg(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'}
-  var bc=el('button','ks-min',rail),be=el('button','ks-wlbtn',rail);
+  var bc=el('button','ks-min',rail),be=el('button','ks-wlbtn',rail),bk=el('button','ks-stbtn',rail);
+  bk.title='Key Stats';bk.setAttribute('aria-label','Key Stats');
   be.innerHTML=svg('<path d="M2.5 8h.01M7 8h3M2.5 14h.01M7 14h13M2.5 20h.01M7 20h13"/><path d="M12.5 6.5s1.800-3.500 5-3.500 5 3.500 5 3.500-1.800 3.500-5 3.500-5-3.500-5-3.500z"/><circle cx="17.500" cy="6.500" r="1"/>');
+  bk.innerHTML=svg('<path d="M4 21v-5M9 21v-7M14 21v-5M19 21v-8M3 11l5-5 4 3 8-6M15 3h5v5"/>');
   function lists(){return Object.keys(wdata).filter(function(k){return k!=='Earnings'})}
   function list(){var k=get('ks-list'),a=lists();return a.indexOf(k)>-1?k:a.filter(function(x){return wdata[x].length})[0]||a[0]}
   function val(r,k){return k==='ticker'?r[0]:k==='name'?r[1]:k==='last'?r.last:r[2]}
@@ -3152,14 +3155,34 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   function show(){var wl=mode==='wl';pick=false;grid.classList.toggle('wl',wl);grid.classList.toggle('min',min);
     var label=min?'Show panel':'Collapse panel';bc.title=label;bc.setAttribute('aria-label',label);
     bc.innerHTML=svg(min?'<path d="M5 5v14"/><path d="M18 6l-6 6 6 6"/>':'<path d="M19 5v14"/><path d="M6 6l6 6-6 6"/>');
-    be.classList.toggle('on',wl&&!min);be.setAttribute('aria-pressed',String(wl&&!min));be.title=wl?'Show Key Stats':'Show Watchlist';be.setAttribute('aria-label','Watchlist');
+    be.classList.toggle('on',wl&&!min);bk.classList.toggle('on',!wl&&!min);be.setAttribute('aria-pressed',String(wl&&!min));bk.setAttribute('aria-pressed',String(!wl&&!min));be.title='Watchlist';be.setAttribute('aria-label','Watchlist');
     sig='';draw();requestAnimationFrame(function(){window.dispatchEvent(new Event('resize'))})}
   bc.onclick=function(){min=!min;put('ks-min',min?'1':'0');show()};
-  be.onclick=function(){if(min){min=false;mode='wl';put('ks-min','0')}else mode=mode==='wl'?'stats':'wl';put('ks-side',mode);show()};
+  function pickSide(m){mode=m;min=false;put('ks-side',m);put('ks-min','0');show()}
+  be.onclick=function(){pickSide('wl')};bk.onclick=function(){pickSide('stats')};
   sel.onclick=function(){pick=!pick;draw()};
   new MutationObserver(draw).observe(tt,{childList:true,characterData:true,subtree:true});
   new MutationObserver(draw).observe(pg,{attributes:true,attributeFilter:['hidden']});
   if(window.ResizeObserver)new ResizeObserver(draw).observe(chart);
   mq.addEventListener('change',show);setInterval(draw,1000);show()})();
+</script>
+<script>
+/* tablet landscape chart: drawing toolbar left of the chart, using the existing drawing tools */
+(function(){var host=document.getElementById('ck-chart');if(!host||document.documentElement.classList.contains('pop-embed'))return;
+  var bar=document.createElement('div'),btn={},armed=0;bar.id='ks-draw';host.parentNode.appendChild(bar);
+  function on(k){for(var n in btn)btn[n].classList.toggle('on',n===k)}
+  [['cursor','Cursor','<path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>'],
+   ['line','Trend line','<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M6.5 17.5l11-11"/>'],
+   ['hline','Horizontal line','<circle cx="12" cy="12" r="2"/><path d="M2 12h8M14 12h8"/>'],
+   ['vline','Vertical line','<circle cx="12" cy="12" r="2"/><path d="M12 2v8M12 14v8"/>'],
+   ['rect','Rectangle','<rect x="4" y="6" width="16" height="12"/>'],
+   ['measure','Measure','<path d="M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l3 3M13 6l2 2"/>'],
+   ['clear','Clear all drawings (tap twice)','<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>']].forEach(function(t){
+    var b=btn[t[0]]=document.createElement('button');b.type='button';b.title=t[1];b.setAttribute('aria-label',t[1]);
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+t[2]+'</svg>';bar.appendChild(b);
+    b.onclick=function(e){e.stopPropagation();var d=window.__draw;if(!d)return;
+      if(t[0]==='clear'){if(armed){clearTimeout(armed);armed=0;b.classList.remove('arm');d.clear();on('cursor')}else{b.classList.add('arm');armed=setTimeout(function(){armed=0;b.classList.remove('arm')},2500)}return}
+      if(t[0]==='cursor'){d.stop();on('cursor')}else{d.start(t[0]);on(t[0])}}});
+  on('cursor');new MutationObserver(function(){if(!host.querySelector('.ck-dlayer'))on('cursor')}).observe(host,{childList:true})})();
 </script>
 </body></html>
