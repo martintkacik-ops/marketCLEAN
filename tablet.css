@@ -322,3 +322,7 @@
   #ks-pen svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 }
 html #wl-ov .wl-foot .wl-btn{border-width:1px;border-radius:4px}
+/* pencil anchors to the watchlist panel header, as on PC */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html #ks-wlp{position:relative}
+}
