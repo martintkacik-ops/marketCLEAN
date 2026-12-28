@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=93">
-<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=24"><link rel="stylesheet" href="pc.css?v=4"></head><body>
+<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=24"><link rel="stylesheet" href="pc.css?v=5"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><script>
@@ -3209,6 +3209,7 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
  function keys(){return Object.keys(wdata).filter(function(k){return k!=='Earnings'&&!HITL[k]})}
  function custom(k){return /^L\d+$/.test(k)}
  function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ function gone(){try{return JSON.parse(localStorage.getItem('mp-lists-gone')||'[]')}catch(e){return []}}
  function saveIds(){put('mp-lists-custom',Object.keys(wdata).filter(custom))}
  function labels(){document.querySelectorAll('#wtabs .tab,#wsubs .subitem').forEach(function(x){x.textContent=nm(x.dataset.t)});wrender()}
  function tabOf(box,k){return [].filter.call(document.querySelectorAll(box),function(x){return x.dataset.t===k})[0]}
@@ -3241,14 +3242,16 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   var list=el('div','wl-list',body);
   keys().forEach(function(k){var r=el('div','wl-item'+(k===id?' cur':''),list);el('span','',r,nm(k));
    var e=el('button','wl-ed',r,'Edit');e.onclick=function(){id=k;select(k);draw()};
-   if(custom(k)){var d=el('button','wl-del',r,'Delete');d.onclick=function(){if(d.textContent!=='Confirm'){d.textContent='Confirm';return}
-     delete wdata[k];delete WN[k];put('mp-wl-names',WN);saveIds();try{localStorage.removeItem('mp-wl-'+k)}catch(x){}
+   if(k===id&&k!=='GET in'){var d=el('button','wl-del',r,'Delete');d.onclick=function(){if(d.textContent!=='Confirm'){d.textContent='Confirm';return}
+     delete wdata[k];delete WN[k];put('mp-wl-names',WN);if(custom(k))saveIds();else put('mp-lists-gone',gone().concat(k));try{localStorage.removeItem(k==='Watchlist 2'?'mp-wl2b':'mp-wl-'+k)}catch(x){}
      if(wact===k)tabOf('#wtabs .tab','GET in').click();[tabOf('#wtabs .tab',k),tabOf('#wsubs .subitem',k)].forEach(function(b){if(b)b.remove()});
      if(id===k){id=keys()[0];select(id)}draw('Deleted')}}});
   var foot=el('div','wl-foot',m),c=el('button','wl-btn',foot,'Cancel');c.onclick=close;var s=el('button','wl-btn wl-save',foot,'Save changes');
   s.onclick=function(){var v=name.value.trim();if(v&&v!==nm(id)){if(v===id)delete WN[id];else WN[id]=v;put('mp-wl-names',WN);labels()}close()}}
  /* restore lists made earlier */
  Object.keys(wdata).filter(custom).forEach(function(k){if(!tabOf('#wtabs .tab',k))addButtons(k)});
+ /* built-in lists deleted earlier: removed here, after the page has finished setting them up */
+ gone().forEach(function(k){if(k==='GET in'||!wdata[k])return;delete wdata[k];[tabOf('#wtabs .tab',k),tabOf('#wsubs .subitem',k)].forEach(function(b){if(b)b.remove()})});
  pen.onclick=function(){var a=Object.keys(wdata),k=null;try{k=localStorage.getItem('ks-list')}catch(e){}
   id=keys().indexOf(k)>-1?k:keys().filter(function(x){return nm(x)===document.getElementById('ks-sel2').textContent})[0]||keys()[0];draw();ov.hidden=false};
  ov.addEventListener('pointerdown',function(e){if(e.target===ov)close()});
