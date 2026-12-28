@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=93">
-<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=24"><link rel="stylesheet" href="pc.css?v=2"></head><body>
+<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=24"><link rel="stylesheet" href="pc.css?v=3"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><script>
@@ -184,7 +184,7 @@ if(live&&live.prices){Object.values(data).forEach(rows=>rows.forEach(r=>{if(!r)r
 window.shortAsOf=function(a){var m=/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d:\d\d)/.exec(a||'');return m?m[2]+'.'+m[3]+'.'+m[1].slice(2)+' '+m[4]:(a||'')};document.getElementById('st').textContent=' '+shortAsOf(live.asOf)+' ET';
 }
 
-const wdata={};const WL3='Watchlist 3';['GET in','Universe','Watchlist 1','Watchlist 2','Watchlist 3','Watchlist 4'].forEach(k=>wdata[k]=[['AAPL','Apple Inc.',0,0,0,0,0,0]]);wdata['Earnings']=[];wdata['New 52 Hi']=[];wdata['New 52 Lo']=[];
+const wdata={};const WL3='Watchlist 3';['GET in','Universe','Watchlist 1','Watchlist 2','Watchlist 3','Watchlist 4'].forEach(k=>wdata[k]=[['AAPL','Apple Inc.',0,0,0,0,0,0]]);wdata['Earnings']=[];wdata['New 52 Hi']=[];wdata['New 52 Lo']=[];try{JSON.parse(localStorage.getItem('mp-lists-custom')||'[]').forEach(k=>{if(/^L\d+$/.test(k))wdata[k]=[]})}catch(e){}
 const HITL={'New 52 Hi':'hi','New 52 Lo':'lo'};
 function hitCell(K,r){if(!HITL[K]||r[14]==null)return '';const a=r[14];return '<td class="n hit '+(a===0?(HITL[K]==='hi'?'pos':'neg'):'')+'" title="'+(r.hit||'')+'">'+(a===0?'Today':a+'d ago')+'</td>'}
 function hitFill(){const MDx=window.MARKET_DATA||{},W=(MDx.breadth||{}).HLW,EXx=MDx.ext||{};Object.keys(HITL).forEach(k=>{const L=wdata[k];L.length=0;if(!W||!W.days)return;const n=W.days.length,m=W[HITL[k]]||{};Object.keys(m).map(t=>{const f=m[t];let last=-1,c=0;f.forEach((x,i)=>{if(x){last=i;c++}});return{t:t,f:f,ago:n-1-last,c:c}}).filter(o=>o.ago>=0&&o.ago<n).sort((a,b)=>a.ago-b.ago||b.c-a.c||((EXx[b.t]||{}).rs||0)-((EXx[a.t]||{}).rs||0)).forEach(o=>{if(wAdd(o.t,true,k)){const r=L[L.length-1];if(W.names&&W.names[o.t])r[1]=W.names[o.t];r[14]=o.ago;r.hit=o.f.map((x,i)=>x?W.days[i]:null).filter(Boolean).join(', ')}})})}
@@ -3200,5 +3200,51 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
       if(t[0]==='clear'){if(armed){clearTimeout(armed);armed=0;b.classList.remove('arm');d.clear();on('cursor')}else{b.classList.add('arm');armed=setTimeout(function(){armed=0;b.classList.remove('arm')},2500)}return}
       if(t[0]==='cursor'){d.stop();on('cursor')}else{d.start(t[0]);on(t[0])}}});
   on('cursor');new MutationObserver(function(){if(!host.querySelector('.ck-dlayer'))on('cursor')}).observe(host,{childList:true})})();
+</script>
+<script>
+/* PC chart pop-up: pencil on the watchlist panel opens "Manage watchlist" */
+(function(){var panel=document.getElementById('ks-wlp');if(!panel)return;
+ function el(t,c,p,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==='button')e.type='button';p.appendChild(e);return e}
+ function nm(k){return WN[k]||k}
+ function keys(){return Object.keys(wdata).filter(function(k){return k!=='Earnings'&&!HITL[k]})}
+ function custom(k){return /^L\d+$/.test(k)}
+ function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+ function saveIds(){put('mp-lists-custom',Object.keys(wdata).filter(custom))}
+ function labels(){document.querySelectorAll('#wtabs .tab,#wsubs .subitem').forEach(function(x){x.textContent=nm(x.dataset.t)});wrender()}
+ function tabOf(box,k){return [].filter.call(document.querySelectorAll(box),function(x){return x.dataset.t===k})[0]}
+ /* same tab and side-menu entry that the built-in lists get */
+ function addButtons(k){var t=el('button','tab',document.getElementById('wtabs'),nm(k));t.dataset.t=k;
+  t.onclick=function(){wact=k;if(wkey==='hit'){wkey='ticker';wasc=true}document.querySelectorAll('#wtabs .tab').forEach(function(x){x.classList.toggle('active',x.dataset.t===k)});wrender();markWSub()};
+  var s=el('button','subitem',document.getElementById('wsubs'),nm(k));s.dataset.t=k;s.onclick=function(){t.click();showPage('watch');document.getElementById('grpW').classList.add('open')}}
+ var pen=el('button','',panel);pen.id='wl-pen';pen.title='Manage watchlist';pen.setAttribute('aria-label','Manage watchlist');
+ pen.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
+ var ov=el('div','',document.body);ov.id='wl-ov';ov.hidden=true;
+ var id,name,msg;
+ function close(){ov.hidden=true}
+ function select(k){try{localStorage.setItem('ks-list',k)}catch(e){}}
+ function draw(note){ov.textContent='';var m=el('div','wl-box',ov);m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+  var head=el('div','wl-head',m);el('b','',head,'Manage watchlist: '+nm(id));var x=el('button','wl-x',head,'\u00d7');x.setAttribute('aria-label','Close');x.onclick=close;
+  var body=el('div','wl-body',m);
+  el('label','',body,'Rename watchlist');name=el('input','',body);name.value=nm(id);name.maxLength=30;
+  function row(label,hint,btn,go){el('label','',body,label);var r=el('div','wl-row',body),i=el('input','',r);i.placeholder=hint;i.maxLength=200;var b=el('button','wl-btn',r,btn);
+   b.onclick=function(){if(i.value.trim())go(i.value.trim())};i.onkeydown=function(e){if(e.key==='Enter')b.click()}}
+  row('Create new watchlist','List name','+ Create',function(v){var k='L'+Date.now();wdata[k]=[];WN[k]=v.slice(0,30);put('mp-wl-names',WN);saveIds();wSave(k);addButtons(k);id=k;select(k);draw('Created '+v.slice(0,30))});
+  row('Add tickers','Symbols, e.g. NVDA, AMD','+ Add',function(v){var n=0,all=v.split(/[\s,;]+/).filter(Boolean);all.forEach(function(t){if(wAdd(t,true,id))n++});if(n){wSave(id);wrender()}draw('Added '+n+' of '+all.length)});
+  msg=el('div','wl-msg',body,note||'');
+  var list=el('div','wl-list',body);
+  keys().forEach(function(k){var r=el('div','wl-item'+(k===id?' cur':''),list);el('span','',r,nm(k));
+   var e=el('button','wl-ed',r,'Edit');e.onclick=function(){id=k;select(k);draw()};
+   if(custom(k)){var d=el('button','wl-del',r,'Delete');d.onclick=function(){if(d.textContent!=='Confirm'){d.textContent='Confirm';return}
+     delete wdata[k];delete WN[k];put('mp-wl-names',WN);saveIds();try{localStorage.removeItem('mp-wl-'+k)}catch(x){}
+     if(wact===k)tabOf('#wtabs .tab','GET in').click();[tabOf('#wtabs .tab',k),tabOf('#wsubs .subitem',k)].forEach(function(b){if(b)b.remove()});
+     if(id===k){id=keys()[0];select(id)}draw('Deleted')}}});
+  var foot=el('div','wl-foot',m),c=el('button','wl-btn',foot,'Cancel');c.onclick=close;var s=el('button','wl-btn wl-save',foot,'Save changes');
+  s.onclick=function(){var v=name.value.trim();if(v&&v!==nm(id)){if(v===id)delete WN[id];else WN[id]=v;put('mp-wl-names',WN);labels()}close()}}
+ /* restore lists made earlier */
+ Object.keys(wdata).filter(custom).forEach(function(k){if(!tabOf('#wtabs .tab',k))addButtons(k)});
+ pen.onclick=function(){var a=Object.keys(wdata),k=null;try{k=localStorage.getItem('ks-list')}catch(e){}
+  id=keys().indexOf(k)>-1?k:keys().filter(function(x){return nm(x)===document.getElementById('ks-sel2').textContent})[0]||keys()[0];draw();ov.hidden=false};
+ ov.addEventListener('pointerdown',function(e){if(e.target===ov)close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();
 </script>
 </body></html>
