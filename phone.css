@@ -139,3 +139,9 @@ html body div.pop-sbar.tab::before{left:-22px;right:-2px}
   html:not(.pop-embed) body #pg-chart#pg-chart h3.ck-kst>#ks-eye{order:3;margin:0}
   html body #pg-chart#pg-chart h3.ck-kst>#ks-sel{order:4;margin:0}
 }
+/* Key Stats header: same list icon as tablet; grey = hidden, yellow = shown */
+@media (max-width:700px) and (orientation:portrait){
+  html:not(.pop-embed) #ks-eye#ks-eye .eye{display:none}
+  html:not(.pop-embed) #ks-eye#ks-eye .wl{display:block}
+  html body #pg-chart#pg-chart #ks-eye#ks-eye.on,html body #pg-chart#pg-chart #ks-eye#ks-eye.on svg.wl,html body #pg-chart#pg-chart #ks-eye#ks-eye.on svg.wl *{color:#f6b43a!important;stroke:#f6b43a!important}
+}
