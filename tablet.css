@@ -241,9 +241,9 @@
 
 /* tablet landscape: star's "Add to watchlist" list as a ruled table; checked = yellow text, no row highlight */
 @media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
-  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm{box-sizing:border-box;width:240px;min-width:240px;max-height:60vh;overflow-y:auto;padding:0 0 8px;background:var(--panel);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.6);text-align:left}
-  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlh{margin:0;padding:12px 14px 9px;border:0;font-family:inherit;font-size:13px;font-weight:600;line-height:16px;letter-spacing:normal;text-transform:none;color:var(--muted)}
-  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli{display:flex;align-items:center;gap:11px;width:100%;height:40px;margin:0;padding:0 14px;border:0!important;border-top:1px solid var(--line)!important;border-radius:0;background:none!important;box-shadow:none!important;font-family:inherit;font-size:12px;font-weight:700;color:var(--text)!important;text-align:left;cursor:pointer}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm{box-sizing:border-box;width:240px;min-width:240px;max-height:60vh;overflow-y:auto;padding:0;background:var(--panel);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.6);text-align:left}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlh{margin:0;padding:0 8px;height:37px;line-height:37px;border:0;text-align:center;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:normal;text-transform:none;color:var(--muted)}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli{display:flex;align-items:center;gap:8px;width:100%;height:27px;margin:0;padding:0 12px;border:0!important;border-top:1px solid var(--line)!important;border-radius:0;background:none!important;box-shadow:none!important;font-family:inherit;font-size:12px;font-weight:700;color:var(--text)!important;text-align:left;cursor:pointer}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli:last-of-type{border-bottom:1px solid var(--line)!important}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli.sel{color:var(--amber)!important}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli::before,html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli::after{content:none}
@@ -264,7 +264,7 @@
 /* tablet portrait: "Add to watchlist" matches the picker; checked = yellow text */
 @media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm{box-sizing:border-box;width:188px;min-width:0;max-height:60vh;overflow-y:auto;padding:0;background:var(--panel);border:1px solid var(--border);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.6);text-align:left}
-  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlh{position:sticky;top:0;z-index:1;margin:0;padding:0 8px;height:37px;line-height:37px;border:0;border-bottom:1px solid var(--border);background:var(--th);text-align:center;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:normal;text-transform:none;color:var(--amber)}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlh{position:sticky;top:0;z-index:1;margin:0;padding:0 8px;height:37px;line-height:37px;border:0;border-bottom:1px solid var(--border);background:var(--th);text-align:center;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:normal;text-transform:none;color:var(--muted)}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli{box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;height:27px;margin:0;padding:0 12px;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0;background:none!important;box-shadow:none!important;font-family:inherit;font-size:12px;font-weight:700;color:var(--text)!important;text-align:left;cursor:pointer}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli.sel{color:var(--amber)!important}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli::before,html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli::after{content:none}
@@ -279,3 +279,7 @@
   html:not(.pop-embed) #ks-eye#ks-eye .wl{display:block}
 }
 #ks-eye .wl{display:none}
+/* portrait Key Stats icon: yellow while the ticker column is shown */
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  html body #pg-chart#pg-chart #ks-eye#ks-eye.on,html body #pg-chart#pg-chart #ks-eye#ks-eye.on svg.wl,html body #pg-chart#pg-chart #ks-eye#ks-eye.on svg.wl *{color:#f6b43a!important;stroke:#f6b43a!important}
+}
