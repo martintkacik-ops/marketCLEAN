@@ -1,0 +1,107 @@
+/* PC only (mouse, 1101px and wider). Chart pop-up: right menu bar, watchlist, Key Stats widen, search at top right.
+   Phones and tablets never match this query. */
+#ks-rail,#ks-wlp{display:none}
+@media (min-width:1101px) and (hover:hover) and (pointer:fine){
+  html.pop-chart:not(.pop-embed) body main#pg-chart .ck-grid{grid-template-columns:minmax(0,1fr) 250px!important;gap:10px}
+  html.pop-chart:not(.pop-embed) body main#pg-chart .ck-st2{grid-template-columns:minmax(0,1fr)!important}
+  html.pop-chart #pg-chart #ks-letf{display:flex;flex-wrap:nowrap;align-items:baseline;gap:7px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  html.pop-chart #pg-chart #ks-letf .ck-sec{flex:none;margin:0;padding:0;border:0;font-size:10px;text-transform:none}
+  html.pop-chart #pg-chart #ks-letf button{flex:none;margin:0;padding:4px 0;border:0;border-radius:0;background:none;font-size:10px}
+  html.pop-chart #pg-chart #ks-letf .none{font-size:10px}
+  html.pop-chart:not(.pop-embed) .content>header{position:absolute!important;z-index:20!important;left:auto!important;right:var(--pl-r,32px)!important;top:var(--pl-t,20px)!important;width:250px!important;height:32px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important}
+  html.pop-chart:not(.pop-embed) .content>header>:not(.hsbox):not(.status){display:none!important}
+  html.pop-chart:not(.pop-embed) .content>header>.hsbox{flex:1 1 0;min-width:0;width:auto;max-width:none;margin:0 26px 0 0}
+  html.pop-chart:not(.pop-embed) .content>header>.status{flex:none;margin:0;padding:0;gap:8px}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top{margin-right:257px}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top{flex-wrap:nowrap}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-nm{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-rt{flex:none;margin-left:auto}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-top .ck-nm{flex:0 1 auto}
+  html.pop-chart:not(.pop-embed) body #pg-chart#pg-chart #ks-letf .ck-sec,
+  html.pop-chart:not(.pop-embed) body #pg-chart#pg-chart #ks-letf button,
+  html.pop-chart:not(.pop-embed) body #pg-chart#pg-chart #ks-letf .none{font-size:11.5px}
+  html.pop-chart:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid{gap:7px}
+  html.pop-chart:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.ck-grid{grid-template-columns:minmax(0,1fr) 250px 38px!important}
+  html.pop-chart:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.ck-grid.min{grid-template-columns:minmax(0,1fr) 38px!important}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-grid>.ck-card:first-child{grid-column:1;grid-row:1}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-grid>.ck-card:nth-child(2),
+  html.pop-chart:not(.pop-embed) #ks-wlp{grid-column:2;grid-row:1}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-grid.wl>.ck-card:nth-child(2),
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-grid.min>.ck-card:nth-child(2){display:none}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-grid.wl:not(.min)>#ks-wlp{display:flex}
+  html.pop-chart #ks-wlp{flex-direction:column;align-self:start;min-height:0;min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  html.pop-chart #ks-sel2{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:37px;width:100%;padding:0 12px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:var(--th);color:var(--text);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+  html.pop-chart #ks-sel2::after{content:"\25BE";color:var(--muted)}
+  html.pop-chart #ks-sel2.open::after{content:"\25B4";color:var(--amber)}
+  html.pop-chart #ks-wll table.ks-pick td{text-align:left;font-weight:700;cursor:pointer}
+  html.pop-chart #ks-wll{flex:1;min-height:0;overflow:auto}
+  html.pop-chart #ks-wll table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0}
+  html.pop-chart #ks-wll th,
+  html.pop-chart #ks-wll td{box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;text-transform:none;letter-spacing:normal;border-bottom:1px solid var(--line);padding:4px 5px;background:var(--panel)}
+  html.pop-chart #ks-wll th{position:sticky;top:0;z-index:3;height:28px;font-size:11px;font-weight:600;color:var(--muted);background:var(--th);cursor:pointer}
+  html.pop-chart #ks-wll td{height:26px;font-size:12px;line-height:15px;font-weight:400}
+  html.pop-chart #ks-wll .c-pin,
+  html.pop-chart #ks-wll .c-ticker,
+  html.pop-chart #ks-wll .c-day{position:sticky}
+  html.pop-chart #ks-wll .c-pin{left:0;padding:0;text-align:center}
+  html.pop-chart #ks-wll .c-ticker{left:26px;text-align:left;font-weight:700}
+  html.pop-chart #ks-wll .c-day{left:86px}
+  html.pop-chart #ks-wll td.c-pin,
+  html.pop-chart #ks-wll td.c-ticker,
+  html.pop-chart #ks-wll td.c-day{z-index:2}
+  html.pop-chart #ks-wll th.c-pin,
+  html.pop-chart #ks-wll th.c-ticker,
+  html.pop-chart #ks-wll th.c-day{z-index:4}
+  html.pop-chart #ks-wll th.c-ticker{text-align:center;font-weight:600}
+  html.pop-chart #ks-wll th.c-name,
+  html.pop-chart #ks-wll td.c-name{text-align:left}
+  html.pop-chart #ks-wll td.c-name{font-size:11px;color:var(--name)}
+  html.pop-chart #ks-wll td.pos{color:var(--green)}
+  html.pop-chart #ks-wll td.neg{color:var(--red)}
+  html.pop-chart #ks-wll td.c-pin button{display:flex;align-items:center;justify-content:center;width:100%;height:26px;padding:0;border:0;background:none;color:var(--muted);opacity:.45;cursor:pointer}
+  html.pop-chart #ks-wll td.c-pin button.on{color:var(--amber);opacity:1}
+  html.pop-chart #ks-wll td.c-pin svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;transform:rotate(45deg)}
+  html.pop-chart #ks-wll tbody tr{cursor:pointer}
+  html.pop-chart #ks-wll tr.on td{background:linear-gradient(var(--hover),var(--hover)),var(--panel)}
+  html.pop-chart #ks-wll tr.on td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
+  html.pop-chart #ks-wll th i{font-style:normal;margin-left:3px}
+  html.pop-chart #ks-wll th button{display:inline-flex;align-items:center;justify-content:center;width:18px;height:22px;margin:-6px 0;padding:0;border:0;background:none;color:var(--amber);cursor:pointer;vertical-align:middle}
+  html.pop-chart #ks-wll th button svg{width:5px;height:8px}
+  html.pop-chart #ks-wll table.ks-pick td{padding-left:12px}
+  html.pop-chart #ks-wll p{margin:12px;color:var(--muted);font-size:12px}
+  html.pop-chart:not(.pop-embed) #ks-rail{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:center;gap:12px;align-self:start;position:sticky;top:8px;padding:10px 0;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-grid.min>#ks-rail{grid-column:2}
+  html.pop-chart #ks-rail button{display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
+  html.pop-chart #ks-rail button.on{background:var(--ec-active,rgba(255,255,255,.07))}
+  :root.pop-chart[data-theme="light"] #ks-rail button.on{background:var(--hover)}
+  html.pop-chart #ks-rail #ks-wlbtn svg{width:17px;height:17px;stroke-width:1.6}
+  html.pop-chart #ks-rail svg{width:15px;height:15px;fill:none;stroke:var(--icon-c,#e0a82e);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-grid>.ck-card:first-child{position:relative}
+  html.pop-chart #ks-sel2{color:var(--amber)}
+  html.pop-chart:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.ck-grid.wide:not(.wl):not(.min){grid-template-columns:minmax(0,1fr) min(500px,50%) 38px!important}
+  html.pop-chart:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.wl>.ck-card:nth-child(2),
+  html.pop-chart:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.min>.ck-card:nth-child(2){display:none!important}
+  html.pop-chart:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.wide .ck-st2{display:block!important;column-count:2;column-gap:20px}
+  html.pop-chart:not(.pop-embed) body main#pg-chart#pg-chart .ck-grid.wide .ck-blk{break-inside:avoid}
+  html.pop-chart:not(.pop-embed) #pg-chart #ks-ar{font-size:0}
+  html.pop-chart:not(.pop-embed) #pg-chart #ks-ar::after{content:"\25C2";font-size:15px;color:var(--amber)}
+  html.pop-chart:not(.pop-embed) #pg-chart .ck-grid.wide #ks-ar::after{content:"\25B8"}
+  html.pop-chart:not(.pop-embed) body main#pg-chart#pg-chart #ks-rail{box-sizing:border-box;width:38px;margin:0;padding:6px 0;gap:6px}
+  html.pop-chart:not(.pop-embed) body main#pg-chart#pg-chart #ks-rail button{width:34px;height:36px}
+  html.pop-chart #ks-wll .c-ticker{left:22px}
+  html.pop-chart #ks-wll .c-day{left:80px}
+  html.pop-chart #ks-wll td.c-pin svg{width:10px;height:10px;stroke-width:1.15}
+  html.pop-chart #ks-wll td.c-pin button{opacity:0}
+  html.pop-chart #ks-wll tr.on td.c-pin button{opacity:1}
+  html.pop-chart #ks-wll td.c-pin button.on{opacity:1}
+  html.pop-chart #ks-wll th,
+  html.pop-chart #ks-wll td{padding-left:3px;padding-right:5px}
+  html.pop-chart #ks-wll th.c-name{padding-left:1px;padding-right:0;text-overflow:clip}
+  html.pop-chart #ks-sel2{position:relative;justify-content:center;padding:0 28px}
+  html.pop-chart #ks-sel2::after{position:absolute;right:12px}
+  html.pop-chart #ks-rail svg{transition:transform .2s cubic-bezier(.4,0,.2,1),filter .2s cubic-bezier(.4,0,.2,1)}
+  html.pop-chart:not(.pop-embed) #ks-rail button:hover svg,
+  html.pop-chart:not(.pop-embed) #ks-rail button.on svg{transform:translateX(2px) scale(1.12);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--icon-c,#e0a82e) 70%,transparent))}
+  html.pop-chart.pop-chart:not(.pop-embed) body .content>header{right:calc(var(--pl-r,12px) + 45px)!important}
+  html.pop-chart body main#pg-chart#pg-chart .ck-top{margin-right:308px!important}
+}

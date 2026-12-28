@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=93">
-<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=24"></head><body>
+<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=24"><link rel="stylesheet" href="pc.css?v=1"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><script>
@@ -3060,7 +3060,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
 </script>
 <script>
 /* line the pop-up controls up with the logo row and the Key Stats right edge; they scroll with the page */
-(function(){var root=document.documentElement,c=document.querySelector('.content'),m=document.getElementById('pg-chart'),h=c&&c.querySelector(':scope>header'),mq=matchMedia('(orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px)');if(!h||!m)return;
+(function(){var root=document.documentElement,c=document.querySelector('.content'),m=document.getElementById('pg-chart'),h=c&&c.querySelector(':scope>header'),mq=matchMedia('(orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px), (min-width:1101px) and (hover:hover) and (pointer:fine)');if(!h||!m)return;
  function place(){if(!mq.matches||!root.classList.contains('pop-chart')){h.style.transform='';return}
   var l=document.getElementById('ck-logo').getBoundingClientRect(),g=m.querySelector('.ck-grid').getBoundingClientRect(),b=c.getBoundingClientRect(),y=m.scrollTop;if(!g.width)return;
   c.style.setProperty('--pl-t',(l.top+y+l.height/2-b.top-16)+'px');c.style.setProperty('--pl-r',(b.right-g.right)+'px');h.style.transform='translateY('+(-y)+'px)'}
@@ -3106,7 +3106,9 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
 /* tablet landscape chart: right side bar (collapse, Watchlist / Key Stats) */
 (function(){var pg=document.getElementById('pg-chart'),grid=pg&&pg.querySelector('.ck-grid'),tt=document.getElementById('ck-ttltk');
   if(!grid||!tt||document.documentElement.classList.contains('pop-embed'))return;
-  var mq=matchMedia('(orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px)'),chart=grid.firstElementChild;
+  var root=document.documentElement,tab=matchMedia('(orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px)'),pc=matchMedia('(min-width:1101px) and (hover:hover) and (pointer:fine)'),chart=grid.firstElementChild;
+  /* tablet landscape as before; on PC only inside the chart pop-up */
+  var mq={get matches(){return tab.matches||(pc.matches&&root.classList.contains('pop-chart'))}};
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function el(tag,id,par){var e=document.createElement(tag);if(id)e.id=id;if(tag==='button')e.type='button';par.appendChild(e);return e}
@@ -3173,7 +3175,8 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   new MutationObserver(draw).observe(tt,{childList:true,characterData:true,subtree:true});
   new MutationObserver(draw).observe(pg,{attributes:true,attributeFilter:['hidden']});
   if(window.ResizeObserver)new ResizeObserver(draw).observe(chart);
-  mq.addEventListener('change',show);setInterval(draw,1000);show()})();
+  tab.addEventListener('change',show);pc.addEventListener('change',show);
+  new MutationObserver(function(){if(pc.matches){sig='';draw()}}).observe(root,{attributes:true,attributeFilter:['class']});setInterval(draw,1000);show()})();
 </script>
 <script>
 /* tablet landscape chart: drawing toolbar left of the chart, using the existing drawing tools */
