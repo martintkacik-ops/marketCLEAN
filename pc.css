@@ -160,3 +160,5 @@
   #wl-ov .wl-ed{color:color-mix(in srgb,var(--amber) 65%,var(--muted))}
   #wl-ov .wl-del{color:var(--red)}
 }
+
+html #wl-ov .wl-foot .wl-btn{border-width:1px;border-radius:4px}

@@ -125,3 +125,8 @@ html body div.pop-sbar.tab::before{left:-22px;right:-2px}
   html:not(.pop-embed) body header>.hsbox.sybox{margin:0 34px 0 0;justify-self:start;width:120px}
   html:not(.pop-embed) body header>.hbtns{grid-column:4/5}
 }
+
+/* Key Stats arrow: amber, as on tablet and PC */
+@media (max-width:700px) and (orientation:portrait){
+  html body #pg-chart #ks-ar{color:var(--amber);font-size:15px}
+}
