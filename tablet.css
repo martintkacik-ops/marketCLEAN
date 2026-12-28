@@ -219,7 +219,7 @@
 }
 /* page-size pins, header line, lifting side icons, chart stretched left, centred list name */
 @media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
-  html:not(.pop-embed) body main#pg-chart#pg-chart{padding-left:27px!important}
+  html:not(.pop-embed) body main#pg-chart#pg-chart{padding-left:22px!important}
   #ks-wll .c-ticker{left:22px}
   #ks-wll .c-day{left:80px}
   #ks-wll td.c-pin svg{width:10px;height:10px;stroke-width:1.15}
@@ -256,8 +256,26 @@
 }
 /* tablet portrait: list picker styled like the landscape watchlist dropdown */
 @media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
-  html:not(.pop-embed) #ks-menu#ks-menu.on{box-sizing:border-box;width:250px;max-height:60vh;padding:0;background:var(--panel);border:1px solid var(--border);border-radius:10px}
-  html:not(.pop-embed) #ks-menu#ks-menu::before{content:attr(data-title) "  \25B4";white-space:pre;display:block;position:sticky;top:0;height:37px;line-height:37px;text-align:center;font-size:13px;font-weight:600;color:var(--amber);background:var(--th);border-bottom:1px solid var(--border)}
+  html:not(.pop-embed) #ks-menu#ks-menu.on{box-sizing:border-box;width:188px;min-width:0;max-height:60vh;padding:0;background:var(--panel);border:1px solid var(--border);border-radius:10px}
+  html:not(.pop-embed) #ks-menu#ks-menu::before{content:"Watchlists";display:block;position:sticky;top:0;height:37px;line-height:37px;text-align:center;font-size:13px;font-weight:600;color:var(--amber);background:var(--th);border-bottom:1px solid var(--border)}
   html:not(.pop-embed) #ks-menu#ks-menu button{box-sizing:border-box;display:block;width:100%;height:27px;margin:0;padding:0 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--panel);font-family:inherit;font-size:12px;font-weight:700;text-align:left;color:var(--text)}
   html:not(.pop-embed) #ks-menu#ks-menu button.on{color:var(--text);background:linear-gradient(var(--hover),var(--hover)),var(--panel);box-shadow:inset 3px 0 0 var(--amber)}
 }
+/* tablet portrait: "Add to watchlist" matches the picker; checked = yellow text */
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm{box-sizing:border-box;width:188px;min-width:0;max-height:60vh;overflow-y:auto;padding:0;background:var(--panel);border:1px solid var(--border);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.6);text-align:left}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlh{position:sticky;top:0;z-index:1;margin:0;padding:0 8px;height:37px;line-height:37px;border:0;border-bottom:1px solid var(--border);background:var(--th);text-align:center;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:normal;text-transform:none;color:var(--amber)}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli{box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;height:27px;margin:0;padding:0 12px;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0;background:none!important;box-shadow:none!important;font-family:inherit;font-size:12px;font-weight:700;color:var(--text)!important;text-align:left;cursor:pointer}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli.sel{color:var(--amber)!important}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli::before,html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli::after{content:none}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli span{color:inherit;font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlb{box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;width:14px;height:14px;margin:0;border:1.5px solid var(--muted);border-radius:3px;background:none}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .sel .ck-wlb{border-color:var(--amber);background:var(--amber)}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlb svg{width:10px;height:10px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .sel .ck-wlb svg{opacity:1}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wle{padding:6px 12px;font-size:11px;color:var(--red)}
+  /* Key Stats header: side-menu Watchlists icon; grey = hidden, yellow = shown */
+  html:not(.pop-embed) #ks-eye#ks-eye .eye{display:none}
+  html:not(.pop-embed) #ks-eye#ks-eye .wl{display:block}
+}
+#ks-eye .wl{display:none}
