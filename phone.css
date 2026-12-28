@@ -151,3 +151,33 @@ html body div.pop-sbar.tab::before{left:-22px;right:-2px}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlh{font-family:inherit;font-size:13px;font-weight:600;letter-spacing:normal;text-transform:none}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli{font-family:inherit;font-size:12px;font-weight:700}
 }
+
+
+/* phone: watchlist edit window base styles */
+@media (max-width:700px) and (orientation:portrait){
+  html #wl-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+  html #wl-ov[hidden]{display:none}
+  html #wl-ov .wl-box{width:340px;max-height:86vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  html #wl-ov button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  html #wl-ov .wl-head,html #wl-ov .wl-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);font-size:13px}
+  html #wl-ov .wl-foot{justify-content:flex-end;border:0;border-top:1px solid var(--border);font-size:12px}
+  html #wl-ov .wl-x{font-size:18px;color:var(--muted)}
+  html #wl-ov .wl-body{overflow:auto;padding:4px 14px 8px}
+  html #wl-ov label{display:block;margin:10px 0 5px;font-weight:600}
+  html #wl-ov input{box-sizing:border-box;width:100%;height:30px;padding:0 9px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;outline:0}
+  html #wl-ov input:focus{border-color:color-mix(in srgb,var(--amber) 45%,var(--border))}
+  html #wl-ov .wl-row{display:flex;gap:6px}
+  html #wl-ov .wl-row+.wl-row{margin-top:6px}
+  html #wl-ov .wl-row+.wl-row .wl-btn,html #wl-ov .wl-row .wl-btn{min-width:74px}
+  html #wl-ov .wl-sug{display:flex;flex-wrap:wrap;gap:4px;max-height:84px;overflow:auto;margin-top:5px}
+  html #wl-ov .wl-sug:empty{display:none}
+  html #wl-ov .wl-sug button{padding:3px 8px;border:1px solid var(--border);border-radius:6px;font-weight:700}
+  html #wl-ov .wl-btn{flex:none;height:30px;padding:0 12px;border:1px solid var(--border);border-radius:6px}
+  html #wl-ov .wl-save{background:none;border-radius:999px;border-color:color-mix(in srgb,var(--amber) 40%,var(--border));color:color-mix(in srgb,var(--amber) 65%,var(--muted));font-weight:600}
+  html #wl-ov .wl-msg{min-height:14px;margin:6px 0;color:var(--muted);font-size:11px}
+  html #wl-ov .wl-item{display:flex;align-items:center;gap:10px;height:27px;border-top:1px solid var(--line);font-weight:700}
+  html #wl-ov .wl-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html #wl-ov .wl-item.cur span{color:color-mix(in srgb,var(--amber) 65%,var(--muted))}
+  html #wl-ov .wl-ed{color:color-mix(in srgb,var(--amber) 65%,var(--muted))}
+  html #wl-ov .wl-del{color:var(--red)}
+}
