@@ -249,8 +249,8 @@
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli::before,html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli::after{content:none}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli span{color:inherit;font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlb{box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;width:16px;height:16px;margin:0;border:1.5px solid var(--muted);border-radius:4px;background:none}
-  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .sel .ck-wlb{border-color:var(--amber);background:var(--amber)}
-  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlb svg{width:12px;height:12px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .sel .ck-wlb{border-color:var(--amber)!important;background:none!important}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlb svg{width:12px;height:12px;fill:none;stroke:var(--amber)!important;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .sel .ck-wlb svg{opacity:1}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wle{padding:8px 14px 0;font-size:11px;color:var(--red)}
 }
@@ -270,8 +270,8 @@
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli::before,html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli::after{content:none}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli span{color:inherit;font:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlb{box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;width:14px;height:14px;margin:0;border:1.5px solid var(--muted);border-radius:3px;background:none}
-  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .sel .ck-wlb{border-color:var(--amber);background:var(--amber)}
-  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlb svg{width:10px;height:10px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .sel .ck-wlb{border-color:var(--amber)!important;background:none!important}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlb svg{width:10px;height:10px;fill:none;stroke:var(--amber)!important;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .sel .ck-wlb svg{opacity:1}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wle{padding:6px 12px;font-size:11px;color:var(--red)}
   /* Key Stats header: side-menu Watchlists icon; grey = hidden, yellow = shown */
