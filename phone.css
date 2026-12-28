@@ -145,3 +145,9 @@ html body div.pop-sbar.tab::before{left:-22px;right:-2px}
   html:not(.pop-embed) #ks-eye#ks-eye .wl{display:block}
   html body #pg-chart#pg-chart #ks-eye#ks-eye.on,html body #pg-chart#pg-chart #ks-eye#ks-eye.on svg.wl,html body #pg-chart#pg-chart #ks-eye#ks-eye.on svg.wl *{color:#f6b43a!important;stroke:#f6b43a!important}
 }
+/* watchlist pick lists: same font as tablet portrait */
+@media (max-width:700px) and (orientation:portrait){
+  html:not(.pop-embed) #ks-menu#ks-menu button{font-family:inherit;font-size:12px;font-weight:700}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wlh{font-family:inherit;font-size:13px;font-weight:600;letter-spacing:normal;text-transform:none}
+  html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wli{font-family:inherit;font-size:12px;font-weight:700}
+}

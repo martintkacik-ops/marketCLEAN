@@ -326,3 +326,12 @@ html #wl-ov .wl-foot .wl-btn{border-width:1px;border-radius:4px}
 @media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
   html #ks-wlp{position:relative}
 }
+/* header: "Key Stats ▾" on the left, watchlist controls on the right */
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  html:not(.pop-embed) body #pg-chart#pg-chart .ck-card>h3.ck-kst{display:flex;align-items:center;justify-content:flex-start;gap:4px}
+  html body #pg-chart#pg-chart h3.ck-kst>span{flex:none;order:0}
+  html body #pg-chart#pg-chart h3.ck-kst>#ks-ar{order:1;width:32px;margin:-6px 0;padding:0;text-align:left}
+  html:not(.pop-embed) body #pg-chart#pg-chart h3.ck-kst>#ks-pen{order:2;margin:0 0 0 auto;box-sizing:content-box;padding-left:10px;border-left:1px solid var(--muted)}
+  html:not(.pop-embed) body #pg-chart#pg-chart h3.ck-kst>#ks-eye{order:3;margin:0}
+  html body #pg-chart#pg-chart h3.ck-kst>#ks-sel{order:4;margin:0}
+}
