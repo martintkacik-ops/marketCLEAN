@@ -219,7 +219,7 @@
 }
 /* page-size pins, header line, lifting side icons, chart stretched left, centred list name */
 @media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
-  html:not(.pop-embed) body main#pg-chart#pg-chart{padding-left:36px!important}
+  html:not(.pop-embed) body main#pg-chart#pg-chart{padding-left:27px!important}
   #ks-wll .c-ticker{left:22px}
   #ks-wll .c-day{left:80px}
   #ks-wll td.c-pin svg{width:10px;height:10px;stroke-width:1.15}
@@ -254,9 +254,10 @@
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .sel .ck-wlb svg{opacity:1}
   html #pg-chart #ck-starw#ck-starw #ck-wlm#ck-wlm .ck-wle{padding:8px 14px 0;font-size:11px;color:var(--red)}
 }
-/* tablet portrait: list picker spacing; colours and type are copied from the Watchlists tab row */
+/* tablet portrait: list picker styled like the landscape watchlist dropdown */
 @media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
-  html:not(.pop-embed) #ks-menu#ks-menu.on{min-width:160px;padding:6px}
-  html:not(.pop-embed) #ks-menu#ks-menu button{margin:0 0 4px}
-  html:not(.pop-embed) #ks-menu#ks-menu button:last-child{margin-bottom:0}
+  html:not(.pop-embed) #ks-menu#ks-menu.on{box-sizing:border-box;width:250px;max-height:60vh;padding:0;background:var(--panel);border:1px solid var(--border);border-radius:10px}
+  html:not(.pop-embed) #ks-menu#ks-menu::before{content:attr(data-title) "  \25B4";white-space:pre;display:block;position:sticky;top:0;height:37px;line-height:37px;text-align:center;font-size:13px;font-weight:600;color:var(--amber);background:var(--th);border-bottom:1px solid var(--border)}
+  html:not(.pop-embed) #ks-menu#ks-menu button{box-sizing:border-box;display:block;width:100%;height:27px;margin:0;padding:0 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--panel);font-family:inherit;font-size:12px;font-weight:700;text-align:left;color:var(--text)}
+  html:not(.pop-embed) #ks-menu#ks-menu button.on{color:var(--text);background:linear-gradient(var(--hover),var(--hover)),var(--panel);box-shadow:inset 3px 0 0 var(--amber)}
 }

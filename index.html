@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=93">
-<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=20"></head><body>
+<link rel="stylesheet" href="phone.css?v=16"><link rel="stylesheet" href="tablet.css?v=21"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><script>
@@ -2994,11 +2994,6 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
  function keys(){return Object.keys(wdata).filter(function(k){return k!=='Earnings'})}
  function name(k){return (window.WN&&WN[k])||k}
  function list(){var k=get('ks-list'),a=keys();return a.indexOf(k)>-1?k:a.filter(function(x){return wdata[x].length})[0]||a[0]}
- /* tablet portrait: dress the picker like the Watchlists horizontal tabs */
- function skin(){if(!matchMedia('(min-width:701px) and (max-width:1100px) and (orientation:portrait)').matches)return;
-  var on=document.querySelector('#wtabs .tab.active'),off=document.querySelector('#wtabs .tab:not(.active)');
-  [].forEach.call(menu.children,function(x){var src=x.className==='on'?on:off;if(!src)return;var s=getComputedStyle(src);
-   ['font-family','font-size','font-weight','letter-spacing','text-transform','color','background-color','background-image','border-top','border-right','border-bottom','border-left','border-radius','box-shadow'].forEach(function(p){x.style.setProperty(p,s.getPropertyValue(p),'important')})})}
  function ticks(){return (wdata[list()]||[]).map(function(r){return r&&r[0]}).filter(Boolean)}
  function cur(){return tt.textContent.trim().toUpperCase()}
  var sig='';
@@ -3013,7 +3008,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
  function setEye(v){eyeOn=v;card.classList.toggle('ks-on',v);eye.classList.toggle('on',v);eye.setAttribute('aria-pressed',String(v));sig='';vis();window.dispatchEvent(new Event('resize'));if(window.ksStats)window.ksStats();if(v)draw()}
  eye.onclick=function(){setEye(!eyeOn)};
  sel.onclick=function(e){e.stopPropagation();if(menu.classList.toggle('on')){menu.textContent='';keys().forEach(function(k){var b=el('button','',menu);b.textContent=name(k);if(k===list())b.className='on';b.onclick=function(){put('ks-list',k);menu.classList.remove('on');if(eyeOn)draw();else setEye(true)}});
-   skin();var r=ch.getBoundingClientRect();menu.style.left=Math.max(4,r.left)+'px';menu.style.top=Math.max(8,Math.min(r.top+r.height/2,innerHeight-menu.offsetHeight-8))+'px'}};
+   menu.dataset.title=name(list());var r=ch.getBoundingClientRect();menu.style.left=Math.max(4,r.left)+'px';menu.style.top=Math.max(8,Math.min(r.top+r.height/2,innerHeight-menu.offsetHeight-8))+'px'}};
  document.addEventListener('pointerdown',function(e){if(!menu.contains(e.target)&&e.target!==sel)menu.classList.remove('on')},true);
  
  window.ksStep=step;
