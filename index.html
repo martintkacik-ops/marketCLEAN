@@ -227,6 +227,15 @@ document.querySelectorAll('#pg-watch .wr').forEach(b=>b.addEventListener('click'
 function placeWadd(){const w=document.getElementById('wadd');if(!w)return;const h=w.parentElement,tl=h&&h.querySelector('.wtools');if(innerWidth<=700){w.style.right='';return}if(w.hidden||!tl)return;const hr=h.getBoundingClientRect(),tr=tl.getBoundingClientRect();if(!hr.width||!tr.width)return;w.style.right=Math.max(4,Math.round(hr.right-tr.left+8))+'px'}
 window.addEventListener('resize',placeWadd);
 function wFill(r){const g=rng(r[0]);[2,5,10,18,28,45].forEach((m,i)=>{r[i+2]=LV?0:+((g()-.5)*m).toFixed(2)});r.last=lastPx(r[0]);const p=live&&live.prices&&live.prices[r[0]];if(p)for(let i=0;i<6;i++)r[i+2]=p[i]!=null?p[i]:0}
+ /* .csv with a Ticker/Symbol column (like Export CSV): read that column. Otherwise every word is a ticker. */
+ function fileTickers(text){var lines=text.replace(/^\ufeff/,'').split(/\r?\n/),
+  cells=function(l){return (l.match(/("(?:[^"]|"")*"|[^,;\t]*)([,;\t]|$)/g)||[]).map(function(c){return c.replace(/[,;\t]$/,'').replace(/^\s*"|"\s*$/g,'').trim()})},
+  col=cells(lines[0]||'').findIndex(function(h){return /^(ticker|symbol)s?$/i.test(h)}),
+  raw=col>-1?lines.slice(1).map(function(l){return cells(l)[col]}):text.replace(/^\ufeff/,'').split(/[\s,;"]+/);
+  return raw.filter(function(t){return t&&t.indexOf('###')!==0}).map(function(t){return t.replace(/^[A-Za-z]+:/,'')})}
+function pickTickers(done){var f=document.createElement('input');f.type='file';f.accept='.txt,.csv,text/plain,text/csv';f.hidden=true;document.body.appendChild(f);
+ f.onchange=function(){var x=f.files[0];f.remove();if(!x)return;var rd=new FileReader();rd.onload=function(){var t=fileTickers(String(rd.result));if(t.length)done(t);else fileToast('No tickers found in that file')};rd.readAsText(x)};f.click()}
+var fileToastT;function fileToast(t){var d=document.getElementById('wl-toast');if(!d){d=document.createElement('div');d.id='wl-toast';document.body.appendChild(d)}d.textContent=t;d.hidden=false;clearTimeout(fileToastT);fileToastT=setTimeout(function(){d.hidden=true},2500)}
 function multiAdd(raw,add,msg){const p=String(raw||'').split(/[\s,;]+/).filter(Boolean);if(p.length<2)return add(raw);let ok=0;const bad=[];p.forEach(t=>{if(add(t))ok++;else bad.push(t)});msg('Added '+ok+' of '+p.length+(bad.length?' \u00B7 skipped: '+bad.join(', '):''),6000);return ok>0}
 let wmt;function wMsg(t,ms){const e=document.getElementById('wadd-msg');e.textContent=t;clearTimeout(wmt);wmt=setTimeout(()=>e.textContent='',ms||2500)}
 function wSave(k){k=k||wact;if(HITL[k])return;try{localStorage.setItem(k==='Watchlist 2'?'mp-wl2b':'mp-wl-'+k,JSON.stringify(wdata[k].map(r=>r[0])))}catch(e){}}
@@ -256,7 +265,7 @@ document.getElementById('wrows').addEventListener('click',e=>{if(e.target.closes
 (function(){const colBtns=[document.getElementById('wcolbtn')],actBtns=[document.getElementById('wactbtn')];let CTX='w',colBtn=colBtns[0],actBtn=actBtns[0];
 const colPop=document.createElement('div');colPop.className='wpop';colPop.id='wcolpop';colPop.style.width='290px';
 const actPop=document.createElement('div');actPop.className='wpop';actPop.id='wactpop';actPop.style.minWidth='220px';
-actPop.innerHTML='<button class="wact-i" data-a="csv">Export CSV<small>.csv</small></button><button class="wact-i" data-a="txt">Export tickers<small>.txt</small></button>';
+actPop.innerHTML='<button class="wact-i" data-a="csv">Export CSV<small>.csv</small></button><button class="wact-i" data-a="txt">Export tickers<small>.txt</small></button><button class="wact-i" data-a="imp">Import tickers<small>.txt .csv</small></button>';
 document.body.append(colPop,actPop);
 function place(pop,btn){const r=btn.getBoundingClientRect(),w=pop.offsetWidth;pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';const h=pop.offsetHeight;pop.style.top=(r.bottom+6+h>innerHeight?Math.max(8,r.top-h-6):r.bottom+6)+'px'}
 function closeAll(){colPop.classList.remove('show');actPop.classList.remove('show');colBtns.concat(actBtns).forEach(x=>{x.classList.remove('open');x.blur()})}
@@ -269,7 +278,7 @@ list.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{const k=inp.closes
 list.querySelectorAll('.wcol:not(.fixed) .gr').forEach(g=>g.addEventListener('pointerdown',e=>{e.preventDefault();const row=g.closest('.wcol');row.classList.add('drag');g.setPointerCapture(e.pointerId);const mv=ev=>{const rows=[...list.querySelectorAll('.wcol:not(.fixed)')];for(const o of rows){if(o===row)continue;const r=o.getBoundingClientRect();if(ev.clientY>r.top&&ev.clientY<r.bottom){const before=rows.indexOf(o)<rows.indexOf(row);list.insertBefore(row,before?o:o.nextSibling);break}}};const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);row.classList.remove('drag');WC.order=[...list.querySelectorAll('.wcol')].map(x=>x.dataset.k);wcSave();rall()};g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)}));
 colPop.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;if(f==='fit')WC.fit=true;else if(f==='rw')WC.fit=false;else{WC={order:WORDER0.slice(),hidden:[],fit:false,v:2}}wcSave();rall();buildCols();place(colPop,colBtn)})}
 function dl(name,text,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-actPop.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;closeAll();const nm=(WN[wact]||wact).replace(/[^\w\-]+/g,'_');if(b.dataset.a==='txt'){dl(nm+'.txt',WROWS.map(r=>r[0]).join(',')+'\n','text/plain;charset=utf-8');return}
+actPop.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;closeAll();if(b.dataset.a==='imp'){const k=wact;if(k==='Earnings'||HITL[k]){fileToast('This list fills itself. Pick another list.');return}pickTickers(all=>{let n=0;all.forEach(t=>{if(wAdd(t,true,k))n++});if(n){wSave(k);wrender()}fileToast('Added '+n+' of '+all.length+' to '+(WN[k]||k))});return}const nm=(WN[wact]||wact).replace(/[^\w\-]+/g,'_');if(b.dataset.a==='txt'){dl(nm+'.txt',WROWS.map(r=>r[0]).join(',')+'\n','text/plain;charset=utf-8');return}
 const F={ticker:['Ticker',r=>r[0]],name:['Name',r=>r[1]],last:['Last',r=>r.last==null?'':r.last],day:['Day %',r=>r[2]],xhr:['xHr %',r=>r[16]==null?'':r[16]],week:['Week %',r=>r[3]],month:['Month %',r=>r[4]],m3:['3M %',r=>r[5]],m6:['6M %',r=>r[6]],year:['Year %',r=>r[7]],rs:['RS',r=>r[10]],h52:['52wH %',r=>r[9]],atr:['ATR %',r=>r[8]==null?'':r[8]],atrx:['ATRx',r=>r[15]==null?'':r[15]]};
 const ks=WC.order.filter(k=>k==='ticker'||!WC.hidden.includes(k)),q=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 dl(nm+'.csv','\ufeff'+[ks.map(k=>F[k][0]).join(',')].concat(WROWS.map(r=>(wExtra(r),ks.map(k=>q(F[k][1](r))).join(',')))).join('\r\n')+'\r\n','text/csv;charset=utf-8')});
@@ -1225,7 +1234,7 @@ loadMap();
         var colBtn = document.getElementById('vwcolbtn'), actBtn = document.getElementById('vwactbtn');
         var colPop = document.createElement('div'); colPop.className = 'wpop'; colPop.id = 'vwcolpop'; colPop.style.width = '290px';
         var actPop = document.createElement('div'); actPop.className = 'wpop'; actPop.id = 'vwactpop'; actPop.style.minWidth = '220px';
-        actPop.innerHTML = '<button class="wact-i" data-a="csv">Export CSV<small>.csv</small></button><button class="wact-i" data-a="txt">Export tickers<small>.txt</small></button>';
+        actPop.innerHTML = '<button class="wact-i" data-a="csv">Export CSV<small>.csv</small></button><button class="wact-i" data-a="txt">Export tickers<small>.txt</small></button><button class="wact-i" data-a="imp">Import tickers<small>.txt .csv</small></button>';
         document.body.appendChild(colPop); document.body.appendChild(actPop);
         function place(pop, btn) {
             var r = btn.getBoundingClientRect(), w = pop.offsetWidth;
@@ -1314,6 +1323,16 @@ loadMap();
             var b = e.target.closest('[data-a]'); if (!b) return;
             closeAll();
             var nm = String(gLabel(currentGroup) || 'table').replace(/[^\w\-]+/g, '_');
+            if (b.getAttribute('data-a') === 'imp') {
+                var g = currentGroup; if (!g) return;
+                pickTickers(function(all) {
+                    var n = 0, last;
+                    all.forEach(function(t) { var tk = t.toUpperCase().replace(/^\$/, ''); if (vAdd(tk, true, g)) { n++; last = tk; if (nameMap && !nameMap[tk]) nameMap[tk] = ''; } });
+                    if (n) { vSave(g); selectGroup(g, last); }
+                    fileToast('Added ' + n + ' of ' + all.length + ' to ' + gLabel(g));
+                });
+                return;
+            }
             var rows = allTickerRows || [];
             if (b.getAttribute('data-a') === 'txt') { dl(nm + '.txt', rows.map(symOf).join(',') + '\n', 'text/plain;charset=utf-8'); return; }
             var F = {
@@ -3227,17 +3246,18 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
  var id,name,msg;
  function close(){ov.hidden=true}
  function sign(b,c,cls){var i=document.createElement('i');i.className=cls;i.textContent=c;b.prepend(i,' ')}
- /* .csv with a Ticker/Symbol column (like Export CSV): read that column. Otherwise every word is a ticker. */
- function fileTickers(text){var lines=text.replace(/^\ufeff/,'').split(/\r?\n/),
-  cells=function(l){return (l.match(/("(?:[^"]|"")*"|[^,;\t]*)([,;\t]|$)/g)||[]).map(function(c){return c.replace(/[,;\t]$/,'').replace(/^\s*"|"\s*$/g,'').trim()})},
-  col=cells(lines[0]||'').findIndex(function(h){return /^(ticker|symbol)s?$/i.test(h)}),
-  raw=col>-1?lines.slice(1).map(function(l){return cells(l)[col]}):text.replace(/^\ufeff/,'').split(/[\s,;"]+/);
-  return raw.filter(function(t){return t&&t.indexOf('###')!==0}).map(function(t){return t.replace(/^[A-Za-z]+:/,'')})}
  var qt;function toast(t){var d=document.getElementById('wl-toast')||el('div','',document.body);d.id='wl-toast';d.textContent=t;d.hidden=false;clearTimeout(qt);qt=setTimeout(function(){d.hidden=true},2000)}
  function curList(){var k=null,a=wOrdKeys().filter(function(x){return x!=='Earnings'});try{k=localStorage.getItem('ks-list')}catch(e){}return a.indexOf(k)>-1?k:a.filter(function(x){return wdata[x].length})[0]||a[0]}
  function quickAdd(e){e.stopPropagation();var k=curList(),t=document.getElementById('ck-ttltk').textContent.trim().toUpperCase();if(!k||!t)return;
   if(HITL[k]){toast(nm(k)+' fills itself. Pick another list.');return}
-  if(wAdd(t,true,k)){wSave(k);wrender();toast(t+' added to '+nm(k))}else toast(wdata[k].some(function(r){return r&&r[0]===t})?t+' is already in '+nm(k):'Could not add '+t)}
+  var at=wdata[k].findIndex(function(r){return r&&r[0]===t});
+  if(at>-1){wdata[k].splice(at,1);wSave(k);wrender();toast(t+' removed from '+nm(k));mark();return}
+  if(wAdd(t,true,k)){wSave(k);wrender();toast(t+' added to '+nm(k))}else toast('Could not add '+t);mark()}
+ function mark(){var k=curList(),t=document.getElementById('ck-ttltk').textContent.trim().toUpperCase(),
+  has=!!(k&&!HITL[k]&&wdata[k].some(function(r){return r&&r[0]===t}));
+  ['wl-add','ks-add'].forEach(function(i){var b=document.getElementById(i);if(!b)return;var c=has?'\u2212':'+';if(b.textContent===c&&b.title)return;
+   b.textContent=c;b.classList.toggle('has',has);b.title=has?'Remove current ticker from this watchlist':'Add current ticker to this watchlist';b.setAttribute('aria-label',b.title)})}
+ setInterval(mark,400);
  function plusBtn(id){var b=document.createElement('button');b.type='button';b.id=id;b.textContent='+';b.setAttribute('aria-label','Add current ticker to this watchlist');b.onclick=quickAdd;return b}
  panel.appendChild(plusBtn('wl-add'));
  function select(k){try{localStorage.setItem('ks-list',k)}catch(e){}}
@@ -3300,6 +3320,8 @@ html body #ks-wlp #ks-sel2#ks-sel2{position:relative;justify-content:center;gap:
 html body #ks-wlp #ks-sel2#ks-sel2::after{position:static}
 html body #ks-wlp>#wl-add{display:flex;align-items:center;justify-content:center;position:absolute;right:6px;top:7px;width:24px;height:24px;padding:0;border:0;background:none;color:var(--amber);font-size:21px;font-weight:600;line-height:1;cursor:pointer}
 #ks-add{display:none}
+#wl-add,#ks-add{color:#22ab94!important}
+#wl-add.has,#ks-add.has{color:#f23645!important}
 @media (max-width:1100px) and (orientation:portrait){
  html:not(.pop-embed) body #ks-sel#ks-sel::after{content:"\25BE";margin-left:6px}
  html:not(.pop-embed) body #pg-chart#pg-chart h3.ck-kst>#ks-add{display:block;order:5;flex:none;margin:0 0 0 4px;padding:0 4px;border:0;background:none;color:var(--amber);font-size:22px;line-height:1;cursor:pointer}
