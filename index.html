@@ -10,7 +10,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=95">
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=96">
 <link rel="stylesheet" href="phone.css?v=21"><link rel="stylesheet" href="tablet.css?v=27"><link rel="stylesheet" href="pc.css?v=9"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
@@ -3297,7 +3297,7 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   var rem=row('','Symbols/ALL','Remove',function(v){var t=v.toUpperCase(),L=wdata[id],i=L.findIndex(function(r){return r&&r[0]===t});
    if(t==='ALL'){askAll();return}
    if(i<0){msg.textContent=t+' is not in this list';return}L.splice(i,1);wSave(id);wrender();draw('Removed '+t)});
-  rem.nextSibling.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3.5h6V6M5.5 6l1.2 14.5h10.6L18.5 6M10 10.5v6M14 10.5v6"/></svg>');
+  rem.nextSibling.insertAdjacentHTML('afterbegin','<i class="wl-can" aria-hidden="true"></i>');
   var sug=el('div','wl-sug',body);
   var ask=el('div','wl-ask',body);ask.hidden=true;
   function askAll(){var L=wdata[id];sug.textContent='';ask.textContent='';if(!L.length){msg.textContent='This list is already empty';return}
@@ -3312,7 +3312,7 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   var tk=el('div','wl-tk',body),all=wdata[id].map(function(r){return r&&r[0]}).filter(Boolean);
   all.slice(0,30).forEach(function(t){el('span','',tk,t)});
   if(all.length>30){var more=el('button','',tk,'+'+(all.length-30)+' more');more.onclick=function(){more.remove();all.slice(30).forEach(function(t){el('span','',tk,t)})}}
-  if(id!=='GET in'){var k=id,d=el('button','wl-trash',body);d.setAttribute('aria-label','Delete watchlist');d.title='Delete watchlist';d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3.5h6V6M5.5 6l1.2 14.5h10.6L18.5 6M10 10.5v6M14 10.5v6"/></svg><b>Delete watchlist: <i class="wl-dn"></i></b>';d.querySelector('.wl-dn').textContent=nm(k);
+  if(id!=='GET in'){var k=id,d=el('button','wl-trash',body);d.setAttribute('aria-label','Delete watchlist');d.title='Delete watchlist';d.innerHTML='<i class="wl-can" aria-hidden="true"></i><b>Delete watchlist: <i class="wl-dn"></i></b>';d.querySelector('.wl-dn').textContent=nm(k);
    var cf=el('div','wl-ask',body);cf.hidden=true;el('span','',cf,'Delete '+nm(k)+'?');
    el('button','wl-btn wl-danger',cf,'Yes, delete').onclick=function(){delete wdata[k];delete WN[k];put('mp-wl-names',WN);if(custom(k))saveIds();else put('mp-lists-gone',gone().concat(k));try{localStorage.removeItem(k==='Watchlist 2'?'mp-wl2b':'mp-wl-'+k)}catch(x){}
      if(wact===k)tabOf('#wtabs .tab','GET in').click();[tabOf('#wtabs .tab',k),tabOf('#wsubs .subitem',k)].forEach(function(b){if(b)b.remove()});
