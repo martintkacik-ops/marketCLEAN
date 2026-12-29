@@ -164,3 +164,9 @@
 html #wl-ov .wl-foot .wl-btn{border-width:1px;border-radius:4px}
 /* edit window: same shadow as the Top 10 table pop-up */
 html #wl-ov .wl-box{box-shadow:0 0 17px 2.4px rgba(255,255,255,.45),0 7px 22px rgba(0,0,0,.75)}
+
+
+/* PC: more room left of the watchlist names */
+@media (min-width:1101px) and (hover:hover) and (pointer:fine){
+  html body #wl-ov .wl-list button.wl-item{padding-left:8px}
+}

@@ -10,8 +10,8 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=94">
-<link rel="stylesheet" href="phone.css?v=21"><link rel="stylesheet" href="tablet.css?v=27"><link rel="stylesheet" href="pc.css?v=8"></head><body>
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=95">
+<link rel="stylesheet" href="phone.css?v=21"><link rel="stylesheet" href="tablet.css?v=27"><link rel="stylesheet" href="pc.css?v=9"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><script>
@@ -3263,7 +3263,8 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
  panel.appendChild(plusBtn('wl-add'));
  function select(k){try{localStorage.setItem('ks-list',k)}catch(e){}}
  function draw(note){ov.textContent='';var m=el('div','wl-box',ov);m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
-  var head=el('div','wl-head',m);el('span','wl-count',head,'('+keys().length+')');el('b','wl-title',head,'Watchlists edit');var x=el('button','wl-x',head,'\u00d7');x.setAttribute('aria-label','Close');x.onclick=close;
+  var head=el('div','wl-head',m);var ht=el('b','wl-title',head,'Watchlists edit');el('span','wl-count',ht,'('+keys().length+')');var x=el('button','wl-x',head,'\u00d7');x.setAttribute('aria-label','Close');x.onclick=close;
+  var sub=el('div','wl-sub',m);el('b','',sub,'Watchlists');el('b','',sub,'Managed watchlist');
   var cols=el('div','wl-cols',m),left=el('div','wl-left',cols),body=el('div','wl-body',cols);
   var mk=el('button','wl-new',left,'+ Create New Watchlist'),nn=el('input','',left);nn.placeholder='List name, then Enter';nn.maxLength=30;nn.hidden=true;
   mk.onclick=function(){nn.hidden=!nn.hidden;if(!nn.hidden)nn.focus()};
@@ -3274,7 +3275,13 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   find.oninput=function(){var q=find.value.trim().toLowerCase();[].forEach.call(list.children,function(r){r.hidden=r.firstChild.textContent.toLowerCase().indexOf(q)<0})};
   var hb=el('div','wl-mng',body,'Manage: ');el('span','wl-cur',hb,nm(id));
   el('label','',body,'Rename Watchlist');var nw=el('div','wl-name',body);name=el('input','',nw);name.value=nm(id);name.maxLength=30;
-  var pb=el('button','',nw);pb.setAttribute('aria-label','Edit name');pb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';pb.onclick=function(){name.focus();name.select()};
+  var pb=el('button','',nw);pb.setAttribute('aria-label','Edit name');var PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>',OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>';pb.innerHTML=PEN;
+  (function(inp,rid){function save(){pb.innerHTML=PEN;pb.classList.remove('ok');var v=inp.value.trim();if(!wdata[rid])return;if(!v){inp.value=nm(rid);return}if(v===nm(rid))return;
+    if(v===rid)delete WN[rid];else WN[rid]=v;put('mp-wl-names',WN);labels();
+    ov.querySelectorAll('.wl-item.cur span,.wl-mng .wl-cur,.wl-dn').forEach(function(x){x.textContent=v})}
+   inp.oninput=function(){pb.innerHTML=OK;pb.classList.add('ok')};inp.onblur=save;
+   inp.onkeydown=function(e){if(e.key==='Enter')inp.blur();else if(e.key==='Escape'){inp.value=nm(rid);inp.blur()}};
+   pb.onmousedown=function(e){e.preventDefault()};pb.onclick=function(){if(pb.classList.contains('ok')){save();inp.blur()}else{inp.focus();inp.select()}}})(name,id);
   function row(label,hint,btn,go){if(label)el('label','',body,label);var r=el('div','wl-row',body),i=el('input','',r);i.placeholder=hint;i.maxLength=200;var b=el('button','wl-btn',r,btn);
    b.onclick=function(){if(i.value.trim())go(i.value.trim())};i.onkeydown=function(e){if(e.key==='Enter')b.click()};return i}
   function caps(i){i.autocapitalize='characters';i.autocomplete='off';i.spellcheck=false;var a=i.selectionStart,u=i.value.toUpperCase();if(u!==i.value){i.value=u;i.setSelectionRange(a,a)}}
@@ -3287,10 +3294,10 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   imp.onclick=function(){file.click()};
   file.onchange=function(){var f=file.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var t=fileTickers(String(rd.result));if(t.length)addMany(t);else msg.textContent='No tickers found in that file'};rd.readAsText(f)};
   caps(add);add.oninput=function(){caps(add)};
-  var rem=row('','Ticker / ALL','Remove',function(v){var t=v.toUpperCase(),L=wdata[id],i=L.findIndex(function(r){return r&&r[0]===t});
+  var rem=row('','Symbols/ALL','Remove',function(v){var t=v.toUpperCase(),L=wdata[id],i=L.findIndex(function(r){return r&&r[0]===t});
    if(t==='ALL'){askAll();return}
    if(i<0){msg.textContent=t+' is not in this list';return}L.splice(i,1);wSave(id);wrender();draw('Removed '+t)});
-  sign(rem.nextSibling,'\u2212','wl-minus');
+  rem.nextSibling.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3.5h6V6M5.5 6l1.2 14.5h10.6L18.5 6M10 10.5v6M14 10.5v6"/></svg>');
   var sug=el('div','wl-sug',body);
   var ask=el('div','wl-ask',body);ask.hidden=true;
   function askAll(){var L=wdata[id];sug.textContent='';ask.textContent='';if(!L.length){msg.textContent='This list is already empty';return}
@@ -3303,9 +3310,9 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
    wdata[id].map(function(r){return r&&r[0]}).filter(function(t){return t&&t.indexOf(q)===0}).sort().forEach(function(t){var o=el('button','',sug,t);o.onclick=function(){rem.value=t;sug.textContent='';rem.focus()}})};
   msg=el('div','wl-msg',body,note||'');
   var tk=el('div','wl-tk',body),all=wdata[id].map(function(r){return r&&r[0]}).filter(Boolean);
-  all.slice(0,7).forEach(function(t){el('span','',tk,t)});
-  if(all.length>7){var more=el('button','',tk,'+'+(all.length-7)+' more');more.onclick=function(){more.remove();all.slice(7).forEach(function(t){el('span','',tk,t)})}}
-  if(id!=='GET in'){var k=id,d=el('button','wl-trash',body);d.setAttribute('aria-label','Delete watchlist');d.title='Delete watchlist';d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg>';
+  all.slice(0,30).forEach(function(t){el('span','',tk,t)});
+  if(all.length>30){var more=el('button','',tk,'+'+(all.length-30)+' more');more.onclick=function(){more.remove();all.slice(30).forEach(function(t){el('span','',tk,t)})}}
+  if(id!=='GET in'){var k=id,d=el('button','wl-trash',body);d.setAttribute('aria-label','Delete watchlist');d.title='Delete watchlist';d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3.5h6V6M5.5 6l1.2 14.5h10.6L18.5 6M10 10.5v6M14 10.5v6"/></svg><b>Delete watchlist: <i class="wl-dn"></i></b>';d.querySelector('.wl-dn').textContent=nm(k);
    var cf=el('div','wl-ask',body);cf.hidden=true;el('span','',cf,'Delete '+nm(k)+'?');
    el('button','wl-btn wl-danger',cf,'Yes, delete').onclick=function(){delete wdata[k];delete WN[k];put('mp-wl-names',WN);if(custom(k))saveIds();else put('mp-lists-gone',gone().concat(k));try{localStorage.removeItem(k==='Watchlist 2'?'mp-wl2b':'mp-wl-'+k)}catch(x){}
      if(wact===k)tabOf('#wtabs .tab','GET in').click();[tabOf('#wtabs .tab',k),tabOf('#wsubs .subitem',k)].forEach(function(b){if(b)b.remove()});
