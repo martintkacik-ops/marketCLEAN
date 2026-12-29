@@ -6472,7 +6472,7 @@
       "symbol": "PE&OLES.MX",
       "name": "Industrias Penoles SAB de CV",
       "weight": 4.31,
-      "day": -1.31
+      "day": -1.47
     },
     {
       "symbol": "SSRM.TO",
@@ -6554,7 +6554,7 @@
       "symbol": "CDLR.OL",
       "name": "Cadeler PLC",
       "weight": 4.58,
-      "day": null
+      "day": 0.37
     },
     {
       "symbol": "ARRY",
@@ -8104,61 +8104,61 @@
       "symbol": "GMEXICOB.MX",
       "name": "Grupo Mexico SAB de CV Class B",
       "weight": 12.96,
-      "day": -1.42
+      "day": -1.66
     },
     {
       "symbol": "GFNORTEO.MX",
       "name": "Grupo Financiero Banorte SAB de CV Class O",
       "weight": 11.23,
-      "day": -0.29
+      "day": -0.11
     },
     {
       "symbol": "FEMSAUBD.MX",
       "name": "Fomento Economico Mexicano SAB de CV Units Cons. Of 1 Shs-B- And 4 Shs-D-",
       "weight": 9.31,
-      "day": -0.14
+      "day": -0.01
     },
     {
       "symbol": "AMXB.MX",
       "name": "America Movil SAB de CV Ordinary Shares - Class B",
       "weight": 8.12,
-      "day": -0.16
+      "day": -0.2
     },
     {
       "symbol": "CEMEXCPO.MX",
       "name": "Cemex SAB de CV Cert Part Ord Repr 2 Shs-A- & 1 Shs-B-",
       "weight": 4.67,
-      "day": -0.98
+      "day": -1.09
     },
     {
       "symbol": "WALMEX.MX",
       "name": "Wal - Mart de Mexico SAB de CV",
       "weight": 4.24,
-      "day": -0.06
+      "day": -0.2
     },
     {
       "symbol": "GAPB.MX",
       "name": "Grupo Aeroportuario del Pacifico SAB de CV Class B",
       "weight": 3.81,
-      "day": -0.5
+      "day": -0.78
     },
     {
       "symbol": "PE&OLES.MX",
       "name": "Industrias Penoles SAB de CV",
       "weight": 3.2,
-      "day": -1.31
+      "day": -1.47
     },
     {
       "symbol": "AC.MX",
       "name": "Arca Continental SAB de CV Class B Ordinary Shares",
       "weight": 3.04,
-      "day": 0.46
+      "day": 0.18
     },
     {
       "symbol": "GCARSOA1.MX",
       "name": "Grupo Carso SAB de CV Class A1",
       "weight": 2.78,
-      "day": -0.69
+      "day": -0.89
     }
   ],
   "ECH": [
