@@ -170,3 +170,19 @@ html #wl-ov .wl-box{box-shadow:0 0 17px 2.4px rgba(255,255,255,.45),0 7px 22px r
 @media (min-width:1101px) and (hover:hover) and (pointer:fine){
   html body #wl-ov .wl-list button.wl-item{padding-left:8px}
 }
+
+@media (min-width:1101px) and (hover:hover) and (pointer:fine){
+  /* right bar watchlist icon: same size and line weight as the left menu */
+  html.pop-chart #ks-rail #ks-wlbtn svg{width:16px;height:16px;stroke-width:1.8}
+  html.pop-chart:not(.pop-embed) #ks-rail #ks-wlbtn.on svg{transform:none}
+  /* one-click previous / next ticker arrows in the bottom corners of the chart */
+  html:not(.pop-embed) #pg-chart #ck-chart>.ck-nav{position:absolute;bottom:0;z-index:8;display:flex;align-items:center;justify-content:center;color:#8a8a8e;background:#0f0f0f;font-size:19px;line-height:1;cursor:pointer;user-select:none}
+  :root[data-theme="light"] #pg-chart #ck-chart>.ck-nav{background:#fff;color:#4b5563}
+  #pg-chart #ck-chart>.ck-nav:hover{color:var(--blue)}
+  #ck-pv{left:0}#ck-nx{right:0}
+  /* red trash box for watchlist rows */
+  html.pop-chart #ks-wlp{position:relative}
+  #ks-del{position:absolute;z-index:6;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;border:0;border-radius:4px;background:#e5353f;color:#fff;cursor:pointer}
+  #ks-del[hidden]{display:none}
+  #ks-del svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}

@@ -341,3 +341,11 @@ html #wl-ov .wl-foot .wl-btn{border-width:1px;border-radius:4px}
   html #ks-rail #ks-wlbtn svg{width:16px;height:16px;stroke-width:1.8}
   html:not(.pop-embed) #ks-rail #ks-wlbtn.on svg{transform:none}
 }
+
+/* red trash box for watchlist rows */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html #ks-wlp{position:relative}
+  #ks-del{position:absolute;z-index:6;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;border:0;border-radius:4px;background:#e5353f;color:#fff;cursor:pointer}
+  #ks-del[hidden]{display:none}
+  #ks-del svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}
