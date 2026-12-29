@@ -335,3 +335,9 @@ html #wl-ov .wl-foot .wl-btn{border-width:1px;border-radius:4px}
   html:not(.pop-embed) body #pg-chart#pg-chart h3.ck-kst>#ks-eye{order:3;margin:0}
   html body #pg-chart#pg-chart h3.ck-kst>#ks-sel{order:4;margin:0}
 }
+
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  /* right bar watchlist icon: same size and line weight as the left menu */
+  html #ks-rail #ks-wlbtn svg{width:16px;height:16px;stroke-width:1.8}
+  html:not(.pop-embed) #ks-rail #ks-wlbtn.on svg{transform:none}
+}
