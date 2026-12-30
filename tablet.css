@@ -355,3 +355,16 @@ html #wl-ov .wl-foot .wl-btn{border-width:1px;border-radius:4px}
   html #ks-del.tb{border:solid transparent;border-width:1px 4px;border-radius:9px/6px;background:color-mix(in srgb,var(--text) 22%,var(--panel)) padding-box;color:var(--text)}
   html #ks-del.tb svg{stroke-width:1.6}
 }
+
+/* tablet portrait: drawing toolbar */
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  html:not(.pop-embed) #pg-chart .ck-grid>.ck-card:first-child{position:relative}
+  html:not(.pop-embed) body main#pg-chart#pg-chart #ck-chart{margin:5px 5px 0 40px!important}
+  html:not(.pop-embed) body main#pg-chart#pg-chart #ck-note{margin:2px 5px 0 40px!important}
+  html:not(.pop-embed) #ck-pen{display:none}
+  html:not(.pop-embed) #ks-draw{display:flex;flex-direction:column;gap:6px;position:absolute;left:3px;top:43px;z-index:6}
+  #ks-draw button{display:flex;align-items:center;justify-content:center;width:34px;height:36px;padding:0;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+  #ks-draw button.on{background:var(--hover);color:var(--amber)}
+  #ks-draw button.arm{background:var(--red);color:#fff}
+  #ks-draw svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+}
