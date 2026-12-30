@@ -1712,6 +1712,7 @@ if(box)box.insertBefore(badge,st.nextSibling);
 function syncFont(){if(!st)return;var cs=getComputedStyle(st);['fontSize','fontFamily','fontWeight','letterSpacing','textTransform','lineHeight'].forEach(function(p){badge.style[p]=cs[p]})} // same look as the LIVE DATA text
 var liveNow=false;
 function setBadge(s){syncFont();
+  if(Date.now()-swOK<45000){badge.textContent='\u25CF LIVE';badge.style.color='#2ecc71';badge.title='Prices from Schwab.';badge.style.display='';liveNow=true;return}
   liveNow=(s==='live');
   var T={live:['\u25CF LIVE','#2ecc71','Prices are streaming directly from Yahoo.'],
     waiting:['\u25CC connecting\u2026','','Waiting for the first live price (normal when markets are closed).'],
@@ -1719,6 +1720,7 @@ function setBadge(s){syncFont();
     off:['','','']}[s]||['','',''];
   badge.textContent=T[0];badge.style.color=T[1];badge.title=T[2];badge.style.display=T[0]?'':'none';
 }
+var swOK=0,swSeen={},swBusy=false,yState='waiting';
 setBadge('waiting');
 
 // page label -> Yahoo symbol (QMAP handles ^VIX, CL=F, ...; dots become dashes: BRK.B -> BRK-B)
@@ -1979,6 +1981,27 @@ function applyMaps(any,rth,replay,ext,off){
 }
 
 var live=null,lastKey='';
+// ---- Schwab primary feed (private Worker). Yahoo stays as the backup for anything Schwab has not sent in the last 45 s.
+var SWURL='https://schwab-live.claudevibin.workers.dev/quotes',swKey='';
+try{var h=/^#schwabkey=([A-Za-z0-9]+)$/.exec(location.hash);if(h){localStorage.setItem('sw-key',h[1]);history.replaceState(null,'',location.pathname+location.search)}swKey=localStorage.getItem('sw-key')||''}catch(e){}
+function yahooTicks(batch){var now=Date.now();batch.forEach(function(t,y){if(now-(swSeen[y]||0)<45000)batch.delete(y)});if(batch.size)applyTicks(batch)}
+async function swPoll(){
+  if(!swKey||swBusy||document.hidden)return;swBusy=true;
+  try{
+    if(!SYM.size)SYM=collect();
+    var list=Array.from(SYM.keys()).filter(function(y){return /^[A-Z0-9.^-]{1,10}$/.test(y)&&!is24h(y)});
+    for(var i=0;i<list.length;i+=200){
+      var r=await fetch(SWURL+'?symbols='+encodeURIComponent(list.slice(i,i+200).join(',')),{headers:{'x-key':swKey},cache:'no-store',signal:AbortSignal.timeout(8000)});
+      if(!r.ok)throw new Error('schwab '+r.status);
+      var j=await r.json(),m=new Map();
+      Object.keys(j.q||{}).forEach(function(y){var q=j.q[y],reg=inRTH(Date.now(),960),cp=reg&&q.regPct!=null?q.regPct:q.pct;
+        if(q.last>0){m.set(y,{p:q.last,cp:cp,t:q.time});swSeen[y]=swOK=Date.now()}});
+      if(m.size)applyTicks(m);
+    }
+  }catch(e){swOK=0;swSeen={};console.warn('Schwab feed unavailable, using Yahoo:',e)}
+  swBusy=false;setBadge(yState);
+}
+setTimeout(swPoll,2000);setInterval(swPoll,15000);
 // small status next to the heat map title: green "live hh:mm:ss" while ticks are reaching the tiles, else the snapshot time
 (function(){var el=document.getElementById('hmLive');if(!el)return;setInterval(function(){var t=window.HMLIVE;
   if(t&&Date.now()-t<120000){el.style.color='var(--green)';el.textContent='\u25CF live '+new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
@@ -1988,7 +2011,7 @@ import('./live-overlay-v2.js').then(function(m){
   try{replayLast('data')}catch(e){console.warn('replay failed',e)}
   applyOfficial();setInterval(function(){if(!document.hidden)applyOfficial()},300000);
   (function w(n){if(window.VW_LIVE&&window.VW_LIVE.base!==undefined){try{replayLast('vw')}catch(e){}return}if(n>40)return;setTimeout(function(){w(n+1)},500)})(0);
-  live=m.startLiveOverlay({symbols:list,onTicks:applyTicks,onStatus:setBadge});
+  live=m.startLiveOverlay({symbols:list,onTicks:yahooTicks,onStatus:function(x){yState=x;setBadge(x)}});
   window.liveResub=function(){var s=collect(),l=Array.from(s.keys()),k=l.join(',');if(k!==lastKey){SYM=s;lastKey=k;live.setSymbols(l)}};
   // pick up tickers you add to watchlists later
   setInterval(function(){
