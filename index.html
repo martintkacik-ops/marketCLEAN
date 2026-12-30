@@ -1712,7 +1712,7 @@ if(box)box.insertBefore(badge,st.nextSibling);
 function syncFont(){if(!st)return;var cs=getComputedStyle(st);['fontSize','fontFamily','fontWeight','letterSpacing','textTransform','lineHeight'].forEach(function(p){badge.style[p]=cs[p]})} // same look as the LIVE DATA text
 var liveNow=false;
 function setBadge(s){syncFont();
-  if(Date.now()-swOK<45000){badge.textContent='\u25CF LIVE';badge.style.color='#2ecc71';badge.title='Prices from Schwab.';badge.style.display='';liveNow=true;return}
+  if(Date.now()-swOK<45000){badge.textContent='\u25CF LIVE';badge.style.color='var(--blue)';badge.title='Prices from Schwab.';badge.style.display='';liveNow=true;return}
   liveNow=(s==='live');
   var T={live:['\u25CF LIVE','#2ecc71','Prices are streaming directly from Yahoo.'],
     waiting:['\u25CC connecting\u2026','','Waiting for the first live price (normal when markets are closed).'],
@@ -2001,6 +2001,7 @@ async function swPoll(){
   }catch(e){swOK=0;swSeen={};console.warn('Schwab feed unavailable, using Yahoo:',e)}
   swBusy=false;setBadge(yState);
 }
+window.swActive=function(){return Date.now()-swOK<45000};
 setTimeout(swPoll,2000);setInterval(swPoll,15000);
 // tap the LIVE label to enter or replace the key (easier than the address on tablets and phones)
 badge.style.cursor='pointer';
@@ -2012,7 +2013,7 @@ badge.addEventListener('click',function(e){e.stopPropagation();
 });
 // small status next to the heat map title: green "live hh:mm:ss" while ticks are reaching the tiles, else the snapshot time
 (function(){var el=document.getElementById('hmLive');if(!el)return;setInterval(function(){var t=window.HMLIVE;
-  if(t&&Date.now()-t<120000){el.style.color='var(--green)';el.textContent='\u25CF live '+new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+  if(t&&Date.now()-t<120000){el.style.color=window.swActive&&window.swActive()?'var(--blue)':'var(--green)';el.textContent='\u25CF live '+new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
   else{el.style.color='';var a=(window.MARKET_DATA||{}).asOf;el.textContent=a?'snapshot '+a.slice(11)+' ET':''}},1000)})();
 import('./live-overlay-v2.js').then(function(m){
   SYM=collect();var list=Array.from(SYM.keys());lastKey=list.join(',');
