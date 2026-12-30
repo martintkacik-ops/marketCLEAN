@@ -2253,7 +2253,14 @@ function normIV(a){var o=[];for(var i=0;i<a.length;i++){var x=a[i],t=null;
  else{var m=String(x.date||'').match(/^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d)/);if(m)t=Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5])/1000}
  if(t==null||x.open==null||x.close==null)continue;o.push({date:t,open:x.open,high:x.high,low:x.low,close:x.close,volume:x.volume})}
  if(!o.length)return null;o.sort(function(p,q){return p.date-q.date});return o.filter(function(x,i){return i===0||x.date!==o[i-1].date})}
-function barsIV(s,iv,days){var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);
+/* 5m/15m/30m come from Schwab (with extended hours); the old source is the backup */
+function swBars(s,iv,days){var key='';try{key=localStorage.getItem('sw-key')||''}catch(e){}
+ var f={'5m':'5','15m':'15','30m':'30'}[iv];if(!f||!key)return barsOld(s,iv,days);
+ return fetch('https://schwab-live.claudevibin.workers.dev/history?symbol='+encodeURIComponent(s.replace(/\./g,'-'))+'&interval='+f+'&days='+days,{headers:{'x-key':key},cache:'no-store',signal:AbortSignal.timeout(10000)})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){var b=d.bars&&normIV(d.bars);if(!b)throw new Error('no bars');return b})
+  .catch(function(e){console.warn('Schwab history failed:',e);return barsOld(s,iv,days).then(function(b){b.backup=e.message;return b})})}
+function barsIV(s,iv,days){return swBars(s,iv,days)}
+function barsOld(s,iv,days){var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);
  return fetch(APPS+'?symbol='+encodeURIComponent(s)+'&interval='+iv+'&days='+days+'&prepost=1',{cache:'no-store',signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){if(d.error)throw new Error(d.error);var b=d.bars&&normIV(d.bars);if(!b)throw new Error('Your data source returned daily bars only - intraday needs support in the Apps Script');return b}).catch(function(e){clearTimeout(t);throw new Error(e.name==='AbortError'?'request timed out':e.message)})}
 window.ckBarsIV=barsIV;window.ckBars=bars;
 function agg4h(b){var o=[],day=null,k=0,cur=null;b.forEach(function(x){var d=Math.floor(x.date/86400);if(d!==day){day=d;k=0;cur=null}
@@ -2271,7 +2278,7 @@ function drawTF(){if(!DAILY)return;var tf=TF,sym=cur,nt=$('ck-note');
   return}
  if(tf==='1w'){nt.textContent='';plot(weekly(DAILY));return}
  nt.textContent='Loading '+tf+'\u2026';var m=IVMAP[tf];
- barsIV(sym,m[0],m[1]).then(function(b){if(cur!==sym||TF!==tf)return;nt.textContent='';if(tf==='4h')b=agg4h(b);IB=b;IBK=sym+'|'+tf;plot(b)}).catch(function(e){if(cur!==sym||TF!==tf)return;nt.textContent=tf+': '+e.message})}
+ barsIV(sym,m[0],m[1]).then(function(b){if(cur!==sym||TF!==tf)return;nt.textContent=b.backup?'Backup data (Schwab: '+b.backup+')':'';if(tf==='4h')b=agg4h(b);IB=b;IBK=sym+'|'+tf;plot(b)}).catch(function(e){if(cur!==sym||TF!==tf)return;nt.textContent=tf+': '+e.message})}
 /* phone portrait: one candle/bar button; bars by default on 1d and 1w */
 var TB=matchMedia('(min-width:701px) and (max-width:1100px) and (orientation:portrait), (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px)');
 var TP=matchMedia('(min-width:701px) and (max-width:1100px) and (orientation:portrait)');
