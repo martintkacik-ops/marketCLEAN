@@ -208,7 +208,7 @@
       "symbol": "ACN",
       "name": "Accenture PLC Class A",
       "weight": 0.27,
-      "day": 0.24
+      "day": 0.23
     },
     {
       "symbol": "APP",
@@ -220,7 +220,7 @@
       "symbol": "MTD",
       "name": "Mettler-Toledo International Inc",
       "weight": 0.26,
-      "day": -0.88
+      "day": -0.86
     },
     {
       "symbol": "GEHC",
@@ -238,7 +238,7 @@
       "symbol": "CCL",
       "name": "Carnival Corporation Ltd",
       "weight": 0.25,
-      "day": 1.24
+      "day": 1.27
     },
     {
       "symbol": "HAS",
@@ -252,7 +252,7 @@
       "symbol": "ATI",
       "name": "ATI Inc",
       "weight": 0.75,
-      "day": 0.05
+      "day": 0.08
     },
     {
       "symbol": "USFD",
@@ -270,7 +270,7 @@
       "symbol": "FTI",
       "name": "TechnipFMC PLC",
       "weight": 0.71,
-      "day": -1.7
+      "day": -1.72
     },
     {
       "symbol": "UTHR",
@@ -282,7 +282,7 @@
       "symbol": "THC",
       "name": "Tenet Healthcare Corp",
       "weight": 0.67,
-      "day": -0.54
+      "day": -0.5
     },
     {
       "symbol": "ENTG",
@@ -294,7 +294,7 @@
       "symbol": "RS",
       "name": "Reliance Inc",
       "weight": 0.64,
-      "day": -1.23
+      "day": -1.21
     },
     {
       "symbol": "XPO",
@@ -314,7 +314,7 @@
       "symbol": "GKOS",
       "name": "Glaukos Corp",
       "weight": 0.52,
-      "day": -0.62
+      "day": -0.56
     },
     {
       "symbol": "FROG",
@@ -332,7 +332,7 @@
       "symbol": "HZN",
       "name": "Bright Horizon Energy Corp",
       "weight": 0.38,
-      "day": -1.94
+      "day": -1.97
     },
     {
       "symbol": "KYMR",
@@ -438,13 +438,13 @@
       "symbol": "GS",
       "name": "The Goldman Sachs Group Inc",
       "weight": 9.7,
-      "day": -1.27
+      "day": -1.28
     },
     {
       "symbol": "CAT",
       "name": "Caterpillar Inc",
       "weight": 6.69,
-      "day": -1.66
+      "day": -1.69
     },
     {
       "symbol": "MSFT",
@@ -480,7 +480,7 @@
       "symbol": "HD",
       "name": "The Home Depot Inc",
       "weight": 4.15,
-      "day": -1.86
+      "day": -1.78
     },
     {
       "symbol": "UNH",
@@ -508,25 +508,25 @@
       "symbol": "MO",
       "name": "Altria Group Inc",
       "weight": 2.36,
-      "day": -0.72
+      "day": -0.67
     },
     {
       "symbol": "HPQ",
       "name": "HP Inc",
       "weight": 2.33,
-      "day": -2.03
+      "day": -2.05
     },
     {
       "symbol": "PFE",
       "name": "Pfizer Inc",
       "weight": 2.33,
-      "day": -0.49
+      "day": -0.45
     },
     {
       "symbol": "PRU",
       "name": "Prudential Financial Inc",
       "weight": 2.23,
-      "day": -0.93
+      "day": -0.95
     },
     {
       "symbol": "TROW",
@@ -556,7 +556,7 @@
       "symbol": "BBY",
       "name": "Best Buy Co Inc",
       "weight": 1.64,
-      "day": -1.08
+      "day": -1.06
     },
     {
       "symbol": "KMB",
@@ -640,13 +640,13 @@
       "symbol": "BRK-B",
       "name": "Berkshire Hathaway Inc Class B",
       "weight": 3.26,
-      "day": 0.01
+      "day": 0.08
     },
     {
       "symbol": "JPM",
       "name": "JPMorgan Chase & Co",
       "weight": 3.15,
-      "day": -0.94
+      "day": -0.95
     },
     {
       "symbol": "MU",
@@ -676,13 +676,13 @@
       "symbol": "ABBV",
       "name": "AbbVie Inc",
       "weight": 1.89,
-      "day": -1.06
+      "day": -1.03
     },
     {
       "symbol": "PG",
       "name": "Procter & Gamble Co",
       "weight": 1.48,
-      "day": -0.86
+      "day": -0.83
     },
     {
       "symbol": "CVX",
@@ -694,7 +694,7 @@
       "symbol": "KO",
       "name": "Coca-Cola Co",
       "weight": 1.37,
-      "day": -0.67
+      "day": -0.62
     }
   ],
   "IWO": [
@@ -702,7 +702,7 @@
       "symbol": "GKOS",
       "name": "Glaukos Corp",
       "weight": 1.03,
-      "day": -0.62
+      "day": -0.56
     },
     {
       "symbol": "FROG",
@@ -738,7 +738,7 @@
       "symbol": "RHP",
       "name": "Ryman Hospitality Properties Inc",
       "weight": 0.63,
-      "day": -0.71
+      "day": -0.68
     },
     {
       "symbol": "KRYS",
@@ -750,7 +750,7 @@
       "symbol": "EAT",
       "name": "Brinker International Inc",
       "weight": 0.62,
-      "day": -0.66
+      "day": -0.58
     },
     {
       "symbol": "KYMR",
@@ -764,7 +764,7 @@
       "symbol": "HZN",
       "name": "Bright Horizon Energy Corp",
       "weight": 0.78,
-      "day": -1.94
+      "day": -1.97
     },
     {
       "symbol": "VSAT",
@@ -776,13 +776,13 @@
       "symbol": "CTRE",
       "name": "CareTrust REIT Inc",
       "weight": 0.63,
-      "day": -0.83
+      "day": -0.87
     },
     {
       "symbol": "JXN",
       "name": "Jackson Financial Inc",
       "weight": 0.61,
-      "day": -1.07
+      "day": -1.17
     },
     {
       "symbol": "UMBF",
@@ -818,7 +818,7 @@
       "symbol": "MAC",
       "name": "Macerich Co",
       "weight": 0.49,
-      "day": -1.83
+      "day": -1.87
     }
   ],
   "SPHB": [
@@ -826,13 +826,13 @@
       "symbol": "BE",
       "name": "Bloom Energy Corp Class A",
       "weight": 2.08,
-      "day": 0.87
+      "day": 0.89
     },
     {
       "symbol": "COHR",
       "name": "Coherent Corp",
       "weight": 1.83,
-      "day": -1.45
+      "day": -1.48
     },
     {
       "symbol": "WDC",
@@ -906,13 +906,13 @@
       "symbol": "BRK-B",
       "name": "Berkshire Hathaway Inc Class B",
       "weight": 2.85,
-      "day": 0.01
+      "day": 0.08
     },
     {
       "symbol": "JPM",
       "name": "JPMorgan Chase & Co",
       "weight": 2.3,
-      "day": -0.94
+      "day": -0.95
     },
     {
       "symbol": "XOM",
@@ -936,13 +936,13 @@
       "symbol": "ABBV",
       "name": "AbbVie Inc",
       "weight": 1.26,
-      "day": -1.06
+      "day": -1.03
     },
     {
       "symbol": "PG",
       "name": "Procter & Gamble Co",
       "weight": 1.07,
-      "day": -0.86
+      "day": -0.83
     }
   ],
   "FFTY": [
@@ -1030,13 +1030,13 @@
       "symbol": "EPAM",
       "name": "EPAM Systems Inc",
       "weight": 0.93,
-      "day": 0.47
+      "day": 0.48
     },
     {
       "symbol": "JXN",
       "name": "Jackson Financial Inc",
       "weight": 0.91,
-      "day": -1.07
+      "day": -1.17
     },
     {
       "symbol": "VSXY",
@@ -1054,19 +1054,19 @@
       "symbol": "MHK",
       "name": "Mohawk Industries Inc",
       "weight": 0.84,
-      "day": -2.02
+      "day": -1.99
     },
     {
       "symbol": "KMX",
       "name": "CarMax Inc",
       "weight": 0.8,
-      "day": -5.76
+      "day": -5.73
     },
     {
       "symbol": "LNC",
       "name": "Lincoln National Corp",
       "weight": 0.79,
-      "day": -2.06
+      "day": -2.04
     }
   ],
   "IJR": [
@@ -1104,7 +1104,7 @@
       "symbol": "RHP",
       "name": "Ryman Hospitality Properties Inc",
       "weight": 0.54,
-      "day": -0.71
+      "day": -0.68
     },
     {
       "symbol": "LTH",
@@ -1128,7 +1128,7 @@
       "symbol": "EPAM",
       "name": "EPAM Systems Inc",
       "weight": 0.49,
-      "day": 0.47
+      "day": 0.48
     }
   ],
   "IJT": [
@@ -1148,7 +1148,7 @@
       "symbol": "RHP",
       "name": "Ryman Hospitality Properties Inc",
       "weight": 1.14,
-      "day": -0.71
+      "day": -0.68
     },
     {
       "symbol": "PTGX",
@@ -1166,13 +1166,13 @@
       "symbol": "AWI",
       "name": "Armstrong World Industries Inc",
       "weight": 0.95,
-      "day": -1.1
+      "day": -1.05
     },
     {
       "symbol": "FSS",
       "name": "Federal Signal Corp",
       "weight": 0.87,
-      "day": -1.01
+      "day": -0.93
     },
     {
       "symbol": "ZWS",
@@ -1184,7 +1184,7 @@
       "symbol": "ETSY",
       "name": "Etsy Inc",
       "weight": 0.83,
-      "day": -7.94
+      "day": -7.97
     },
     {
       "symbol": "LTH",
@@ -1204,7 +1204,7 @@
       "symbol": "RS",
       "name": "Reliance Inc",
       "weight": 1.25,
-      "day": -1.23
+      "day": -1.21
     },
     {
       "symbol": "SN",
@@ -1228,13 +1228,13 @@
       "symbol": "RGA",
       "name": "Reinsurance Group of America Inc",
       "weight": 1.05,
-      "day": -0.76
+      "day": -0.75
     },
     {
       "symbol": "PFGC",
       "name": "Performance Food Group Co",
       "weight": 1.01,
-      "day": -0.75
+      "day": -0.72
     },
     {
       "symbol": "OVV",
@@ -1246,13 +1246,13 @@
       "symbol": "JLL",
       "name": "Jones Lang LaSalle Inc",
       "weight": 0.98,
-      "day": -1.94
+      "day": -1.98
     },
     {
       "symbol": "JHX",
       "name": "James Hardie Industries PLC",
       "weight": 0.97,
-      "day": -2.38
+      "day": -2.34
     }
   ],
   "IJH": [
@@ -1260,7 +1260,7 @@
       "symbol": "ATI",
       "name": "ATI Inc",
       "weight": 0.75,
-      "day": 0.05
+      "day": 0.08
     },
     {
       "symbol": "USFD",
@@ -1278,7 +1278,7 @@
       "symbol": "FTI",
       "name": "TechnipFMC PLC",
       "weight": 0.71,
-      "day": -1.7
+      "day": -1.72
     },
     {
       "symbol": "UTHR",
@@ -1290,7 +1290,7 @@
       "symbol": "THC",
       "name": "Tenet Healthcare Corp",
       "weight": 0.67,
-      "day": -0.54
+      "day": -0.5
     },
     {
       "symbol": "ENTG",
@@ -1302,7 +1302,7 @@
       "symbol": "RS",
       "name": "Reliance Inc",
       "weight": 0.64,
-      "day": -1.23
+      "day": -1.21
     },
     {
       "symbol": "XPO",
@@ -1322,13 +1322,13 @@
       "symbol": "ATI",
       "name": "ATI Inc",
       "weight": 1.53,
-      "day": 0.05
+      "day": 0.08
     },
     {
       "symbol": "FTI",
       "name": "TechnipFMC PLC",
       "weight": 1.45,
-      "day": -1.7
+      "day": -1.72
     },
     {
       "symbol": "UTHR",
@@ -1340,7 +1340,7 @@
       "symbol": "THC",
       "name": "Tenet Healthcare Corp",
       "weight": 1.37,
-      "day": -0.54
+      "day": -0.5
     },
     {
       "symbol": "XPO",
@@ -1364,13 +1364,13 @@
       "symbol": "ITT",
       "name": "ITT Inc",
       "weight": 1.21,
-      "day": -1.51
+      "day": -1.48
     },
     {
       "symbol": "NVT",
       "name": "nVent Electric PLC",
       "weight": 1.1,
-      "day": -1.14
+      "day": -1.16
     },
     {
       "symbol": "RBA.TO",
@@ -1426,19 +1426,19 @@
       "symbol": "PG",
       "name": "Procter & Gamble Co",
       "weight": 1.33,
-      "day": -0.86
+      "day": -0.83
     },
     {
       "symbol": "HD",
       "name": "The Home Depot Inc",
       "weight": 1.17,
-      "day": -1.86
+      "day": -1.78
     },
     {
       "symbol": "MRK",
       "name": "Merck & Co Inc",
       "weight": 1.16,
-      "day": -0.63
+      "day": -0.64
     }
   ],
   "IVV": [
@@ -1562,7 +1562,7 @@
       "symbol": "BRK-B",
       "name": "Berkshire Hathaway Inc Class B",
       "weight": 3.23,
-      "day": 0.01
+      "day": 0.08
     }
   ],
   "XLK": [
@@ -1632,25 +1632,25 @@
       "symbol": "GE",
       "name": "GE Aerospace",
       "weight": 6.49,
-      "day": -0.9
+      "day": -0.86
     },
     {
       "symbol": "RTX",
       "name": "RTX Corp",
       "weight": 5.06,
-      "day": 0.15
+      "day": 0.16
     },
     {
       "symbol": "CAT",
       "name": "Caterpillar Inc",
       "weight": 4.96,
-      "day": -1.66
+      "day": -1.69
     },
     {
       "symbol": "GEV",
       "name": "GE Vernova Inc",
       "weight": 3.9,
-      "day": -0.3
+      "day": -0.28
     },
     {
       "symbol": "UNP",
@@ -1668,7 +1668,7 @@
       "symbol": "BA",
       "name": "Boeing Co",
       "weight": 2.55,
-      "day": -0.18
+      "day": -0.17
     },
     {
       "symbol": "UBER",
@@ -1680,7 +1680,7 @@
       "symbol": "ETN",
       "name": "Eaton Corp PLC",
       "weight": 2.42,
-      "day": -0.54
+      "day": -0.61
     },
     {
       "symbol": "ADP",
@@ -1718,7 +1718,7 @@
       "symbol": "DIS",
       "name": "The Walt Disney Co",
       "weight": 5.82,
-      "day": -0.52
+      "day": -0.47
     },
     {
       "symbol": "TTWO",
@@ -1756,13 +1756,13 @@
       "symbol": "BRK-B",
       "name": "Berkshire Hathaway Inc Class B",
       "weight": 13.35,
-      "day": 0.01
+      "day": 0.08
     },
     {
       "symbol": "JPM",
       "name": "JPMorgan Chase & Co",
       "weight": 10.7,
-      "day": -0.94
+      "day": -0.95
     },
     {
       "symbol": "V",
@@ -1774,13 +1774,13 @@
       "symbol": "MA",
       "name": "Mastercard Inc Class A",
       "weight": 6.7,
-      "day": -0.99
+      "day": -0.97
     },
     {
       "symbol": "BAC",
       "name": "Bank of America Corp",
       "weight": 3.95,
-      "day": -1.12
+      "day": -1.04
     },
     {
       "symbol": "WFC",
@@ -1792,13 +1792,13 @@
       "symbol": "GS",
       "name": "The Goldman Sachs Group Inc",
       "weight": 3.02,
-      "day": -1.27
+      "day": -1.28
     },
     {
       "symbol": "MS",
       "name": "Morgan Stanley",
       "weight": 2.57,
-      "day": -1.46
+      "day": -1.45
     },
     {
       "symbol": "C",
@@ -1810,7 +1810,7 @@
       "symbol": "BLK",
       "name": "BlackRock Inc",
       "weight": 2.09,
-      "day": -1.52
+      "day": -1.49
     }
   ],
   "XLU": [
@@ -1818,7 +1818,7 @@
       "symbol": "NEE",
       "name": "NextEra Energy Inc",
       "weight": 12.99,
-      "day": -1.28
+      "day": -1.22
     },
     {
       "symbol": "SO",
@@ -1830,7 +1830,7 @@
       "symbol": "DUK",
       "name": "Duke Energy Corp",
       "weight": 7.48,
-      "day": -0.74
+      "day": -0.71
     },
     {
       "symbol": "CEG",
@@ -1848,7 +1848,7 @@
       "symbol": "D",
       "name": "Dominion Energy Inc",
       "weight": 4.39,
-      "day": -1.22
+      "day": -1.21
     },
     {
       "symbol": "SRE",
@@ -1892,13 +1892,13 @@
       "symbol": "HD",
       "name": "The Home Depot Inc",
       "weight": 5.67,
-      "day": -1.86
+      "day": -1.78
     },
     {
       "symbol": "MCD",
       "name": "McDonald's Corp",
       "weight": 4.61,
-      "day": -0.5
+      "day": -0.49
     },
     {
       "symbol": "TJX",
@@ -1910,7 +1910,7 @@
       "symbol": "LOW",
       "name": "Lowe's Companies Inc",
       "weight": 3.35,
-      "day": -2.06
+      "day": -2.02
     },
     {
       "symbol": "SBUX",
@@ -1942,13 +1942,13 @@
       "symbol": "WELL",
       "name": "Welltower Inc",
       "weight": 11.72,
-      "day": -0.48
+      "day": -0.52
     },
     {
       "symbol": "PLD",
       "name": "Prologis Inc",
       "weight": 7.98,
-      "day": -1.55
+      "day": -1.56
     },
     {
       "symbol": "EQIX",
@@ -1960,7 +1960,7 @@
       "symbol": "AMT",
       "name": "American Tower Corp",
       "weight": 5.7,
-      "day": -2.04
+      "day": -2.06
     },
     {
       "symbol": "SPG",
@@ -1972,7 +1972,7 @@
       "symbol": "PSA",
       "name": "Public Storage",
       "weight": 5.04,
-      "day": -1.07
+      "day": -1.12
     },
     {
       "symbol": "VMRK",
@@ -1990,13 +1990,13 @@
       "symbol": "VTR",
       "name": "Ventas Inc",
       "weight": 4.37,
-      "day": -1.05
+      "day": -1.06
     },
     {
       "symbol": "CBRE",
       "name": "CBRE Group Inc Class A",
       "weight": 4.35,
-      "day": -1.6
+      "day": -1.62
     }
   ],
   "XLP": [
@@ -2016,31 +2016,31 @@
       "symbol": "PG",
       "name": "Procter & Gamble Co",
       "weight": 8.01,
-      "day": -0.86
+      "day": -0.83
     },
     {
       "symbol": "KO",
       "name": "Coca-Cola Co",
       "weight": 7.4,
-      "day": -0.67
+      "day": -0.62
     },
     {
       "symbol": "PM",
       "name": "Philip Morris International Inc",
       "weight": 5.68,
-      "day": -0.62
+      "day": -0.64
     },
     {
       "symbol": "MO",
       "name": "Altria Group Inc",
       "weight": 4.53,
-      "day": -0.72
+      "day": -0.67
     },
     {
       "symbol": "CL",
       "name": "Colgate-Palmolive Co",
       "weight": 4.51,
-      "day": -1.68
+      "day": -1.67
     },
     {
       "symbol": "TGT",
@@ -2072,7 +2072,7 @@
       "symbol": "NEM",
       "name": "Newmont Corp",
       "weight": 6.14,
-      "day": -1.53
+      "day": -1.5
     },
     {
       "symbol": "VMC",
@@ -2084,7 +2084,7 @@
       "symbol": "ECL",
       "name": "Ecolab Inc",
       "weight": 5.29,
-      "day": -0.85
+      "day": -0.82
     },
     {
       "symbol": "SHW",
@@ -2096,25 +2096,25 @@
       "symbol": "CRH",
       "name": "CRH PLC",
       "weight": 5.02,
-      "day": -2.02
+      "day": -2.06
     },
     {
       "symbol": "APD",
       "name": "Air Products and Chemicals Inc",
       "weight": 5.01,
-      "day": -1.24
+      "day": -1.17
     },
     {
       "symbol": "MLM",
       "name": "Martin Marietta Materials Inc",
       "weight": 4.99,
-      "day": -1.45
+      "day": -1.37
     },
     {
       "symbol": "NUE",
       "name": "Nucor Corp",
       "weight": 4.67,
-      "day": -1.97
+      "day": -2.01
     },
     {
       "symbol": "STLD",
@@ -2140,19 +2140,19 @@
       "symbol": "COP",
       "name": "ConocoPhillips",
       "weight": 7.37,
-      "day": -0.82
+      "day": -0.84
     },
     {
       "symbol": "PSX",
       "name": "Phillips 66",
       "weight": 4.43,
-      "day": -0.67
+      "day": -0.65
     },
     {
       "symbol": "MPC",
       "name": "Marathon Petroleum Corp",
       "weight": 4.37,
-      "day": -0.11
+      "day": -0.12
     },
     {
       "symbol": "WMB",
@@ -2182,7 +2182,7 @@
       "symbol": "KMI",
       "name": "Kinder Morgan Inc Class P",
       "weight": 3.31,
-      "day": -0.19
+      "day": -0.18
     }
   ],
   "XLV": [
@@ -2202,13 +2202,13 @@
       "symbol": "ABBV",
       "name": "AbbVie Inc",
       "weight": 7.73,
-      "day": -1.06
+      "day": -1.03
     },
     {
       "symbol": "MRK",
       "name": "Merck & Co Inc",
       "weight": 5.27,
-      "day": -0.63
+      "day": -0.64
     },
     {
       "symbol": "UNH",
@@ -2238,13 +2238,13 @@
       "symbol": "ABT",
       "name": "Abbott Laboratories",
       "weight": 2.76,
-      "day": 4.15
+      "day": 4.17
     },
     {
       "symbol": "PFE",
       "name": "Pfizer Inc",
       "weight": 2.45,
-      "day": -0.49
+      "day": -0.45
     }
   ],
   "RSPT": [
@@ -2258,7 +2258,7 @@
       "symbol": "ACN",
       "name": "Accenture PLC Class A",
       "weight": 1.96,
-      "day": 0.24
+      "day": 0.23
     },
     {
       "symbol": "ROP",
@@ -2270,7 +2270,7 @@
       "symbol": "TYL",
       "name": "Tyler Technologies Inc",
       "weight": 1.75,
-      "day": -0.08
+      "day": -0.16
     },
     {
       "symbol": "OKTA",
@@ -2294,7 +2294,7 @@
       "symbol": "MSI",
       "name": "Motorola Solutions Inc",
       "weight": 1.72,
-      "day": -0.04
+      "day": -0.01
     },
     {
       "symbol": "ADSK",
@@ -2320,13 +2320,13 @@
       "symbol": "DIS",
       "name": "The Walt Disney Co",
       "weight": 6.13,
-      "day": -0.52
+      "day": -0.47
     },
     {
       "symbol": "OMC",
       "name": "Omnicom Group Inc",
       "weight": 5.74,
-      "day": 0.52
+      "day": 0.53
     },
     {
       "symbol": "TTWO",
@@ -2344,13 +2344,13 @@
       "symbol": "LYV",
       "name": "Live Nation Entertainment Inc",
       "weight": 5.37,
-      "day": -0.59
+      "day": -0.61
     },
     {
       "symbol": "NYT",
       "name": "New York Times Co Class A",
       "weight": 5.34,
-      "day": -0.3
+      "day": -0.32
     },
     {
       "symbol": "CMCSA",
@@ -2376,7 +2376,7 @@
       "symbol": "ALLE",
       "name": "Allegion PLC",
       "weight": 1.48,
-      "day": -0.65
+      "day": -0.64
     },
     {
       "symbol": "VLTO",
@@ -2388,25 +2388,25 @@
       "symbol": "PNR",
       "name": "Pentair PLC",
       "weight": 1.46,
-      "day": -2.17
+      "day": -2.19
     },
     {
       "symbol": "MAS",
       "name": "Masco Corp",
       "weight": 1.46,
-      "day": -0.92
+      "day": -0.95
     },
     {
       "symbol": "DD",
       "name": "DuPont de Nemours Inc",
       "weight": 1.42,
-      "day": -0.89
+      "day": -0.86
     },
     {
       "symbol": "LUV",
       "name": "Southwest Airlines Co",
       "weight": 1.41,
-      "day": 2.24
+      "day": 2.22
     },
     {
       "symbol": "SWK",
@@ -2430,7 +2430,7 @@
       "symbol": "GNRC",
       "name": "Generac Holdings Inc",
       "weight": 1.38,
-      "day": -0.13
+      "day": -0.12
     }
   ],
   "RSPF": [
@@ -2438,13 +2438,13 @@
       "symbol": "CBOE",
       "name": "Cboe Global Markets Inc",
       "weight": 1.61,
-      "day": 0.76
+      "day": 0.66
     },
     {
       "symbol": "MRSH",
       "name": "Marsh",
       "weight": 1.59,
-      "day": -1.05
+      "day": -1.06
     },
     {
       "symbol": "FISV",
@@ -2462,13 +2462,13 @@
       "symbol": "EG",
       "name": "Everest Group Ltd",
       "weight": 1.53,
-      "day": 0.34
+      "day": 0.31
     },
     {
       "symbol": "MA",
       "name": "Mastercard Inc Class A",
       "weight": 1.53,
-      "day": -0.99
+      "day": -0.97
     },
     {
       "symbol": "V",
@@ -2486,7 +2486,7 @@
       "symbol": "AIZ",
       "name": "Assurant Inc",
       "weight": 1.51,
-      "day": -0.08
+      "day": -0.09
     },
     {
       "symbol": "CME",
@@ -2506,7 +2506,7 @@
       "symbol": "CCL",
       "name": "Carnival Corporation Ltd",
       "weight": 2.53,
-      "day": 1.24
+      "day": 1.27
     },
     {
       "symbol": "HAS",
@@ -2518,7 +2518,7 @@
       "symbol": "RCL",
       "name": "Royal Caribbean Group",
       "weight": 2.47,
-      "day": 1.15
+      "day": 1.16
     },
     {
       "symbol": "HLT",
@@ -2536,25 +2536,25 @@
       "symbol": "RL",
       "name": "Ralph Lauren Corp Class A",
       "weight": 2.4,
-      "day": -0.96
+      "day": -0.93
     },
     {
       "symbol": "LOW",
       "name": "Lowe's Companies Inc",
       "weight": 2.39,
-      "day": -2.06
+      "day": -2.02
     },
     {
       "symbol": "NCLH",
       "name": "Norwegian Cruise Line Holdings Ltd",
       "weight": 2.36,
-      "day": 1.99
+      "day": 2.04
     },
     {
       "symbol": "DRI",
       "name": "Darden Restaurants Inc",
       "weight": 2.34,
-      "day": 0.36
+      "day": 0.37
     }
   ],
   "RSPU": [
@@ -2568,37 +2568,37 @@
       "symbol": "ED",
       "name": "Consolidated Edison Inc",
       "weight": 3.49,
-      "day": -1.09
+      "day": -1.08
     },
     {
       "symbol": "EIX",
       "name": "Edison International",
       "weight": 3.44,
-      "day": -1.02
+      "day": -1.0
     },
     {
       "symbol": "AWK",
       "name": "American Water Works Co Inc",
       "weight": 3.42,
-      "day": -1.26
+      "day": -1.25
     },
     {
       "symbol": "DUK",
       "name": "Duke Energy Corp",
       "weight": 3.42,
-      "day": -0.74
+      "day": -0.71
     },
     {
       "symbol": "NI",
       "name": "NiSource Inc",
       "weight": 3.4,
-      "day": -1.66
+      "day": -1.65
     },
     {
       "symbol": "AEE",
       "name": "Ameren Corp",
       "weight": 3.38,
-      "day": -1.15
+      "day": -1.18
     },
     {
       "symbol": "EVRG",
@@ -2636,7 +2636,7 @@
       "symbol": "CCI",
       "name": "Crown Castle Inc",
       "weight": 3.75,
-      "day": -2.04
+      "day": -2.01
     },
     {
       "symbol": "HST",
@@ -2648,7 +2648,7 @@
       "symbol": "PSA",
       "name": "Public Storage",
       "weight": 3.75,
-      "day": -1.07
+      "day": -1.12
     },
     {
       "symbol": "CSGP",
@@ -2660,19 +2660,19 @@
       "symbol": "KIM",
       "name": "Kimco Realty Corp",
       "weight": 3.59,
-      "day": -1.45
+      "day": -1.47
     },
     {
       "symbol": "AMT",
       "name": "American Tower Corp",
       "weight": 3.49,
-      "day": -2.04
+      "day": -2.06
     },
     {
       "symbol": "WELL",
       "name": "Welltower Inc",
       "weight": 3.45,
-      "day": -0.48
+      "day": -0.52
     },
     {
       "symbol": "UDR",
@@ -2698,7 +2698,7 @@
       "symbol": "MTD",
       "name": "Mettler-Toledo International Inc",
       "weight": 1.99,
-      "day": -0.88
+      "day": -0.86
     },
     {
       "symbol": "GEHC",
@@ -2710,19 +2710,19 @@
       "symbol": "A",
       "name": "Agilent Technologies Inc",
       "weight": 1.88,
-      "day": -0.75
+      "day": -0.77
     },
     {
       "symbol": "CRL",
       "name": "Charles River Laboratories International Inc",
       "weight": 1.87,
-      "day": -0.23
+      "day": -0.29
     },
     {
       "symbol": "RVTY",
       "name": "Revvity Inc",
       "weight": 1.87,
-      "day": -1.22
+      "day": -1.24
     },
     {
       "symbol": "LLY",
@@ -2754,13 +2754,13 @@
       "symbol": "PPG",
       "name": "PPG Industries Inc",
       "weight": 4.83,
-      "day": -1.58
+      "day": -1.59
     },
     {
       "symbol": "ECL",
       "name": "Ecolab Inc",
       "weight": 4.75,
-      "day": -0.85
+      "day": -0.82
     },
     {
       "symbol": "LIN",
@@ -2778,31 +2778,31 @@
       "symbol": "AVY",
       "name": "Avery Dennison Corp",
       "weight": 4.66,
-      "day": -0.88
+      "day": -0.86
     },
     {
       "symbol": "PKG",
       "name": "Packaging Corp of America",
       "weight": 4.63,
-      "day": -2.19
+      "day": -2.17
     },
     {
       "symbol": "BALL",
       "name": "Ball Corp",
       "weight": 4.57,
-      "day": -1.57
+      "day": -1.51
     },
     {
       "symbol": "MLM",
       "name": "Martin Marietta Materials Inc",
       "weight": 4.51,
-      "day": -1.45
+      "day": -1.37
     },
     {
       "symbol": "CRH",
       "name": "CRH PLC",
       "weight": 4.5,
-      "day": -2.02
+      "day": -2.06
     }
   ],
   "RSPS": [
@@ -2834,7 +2834,7 @@
       "symbol": "PG",
       "name": "Procter & Gamble Co",
       "weight": 3.42,
-      "day": -0.86
+      "day": -0.83
     },
     {
       "symbol": "COST",
@@ -2846,7 +2846,7 @@
       "symbol": "KR",
       "name": "The Kroger Co",
       "weight": 3.36,
-      "day": -0.56
+      "day": -0.54
     },
     {
       "symbol": "CHD",
@@ -2858,7 +2858,7 @@
       "symbol": "EL",
       "name": "The Estee Lauder Companies Inc Class A",
       "weight": 3.29,
-      "day": -1.24
+      "day": -1.2
     },
     {
       "symbol": "STZ",
@@ -2884,13 +2884,13 @@
       "symbol": "KMI",
       "name": "Kinder Morgan Inc Class P",
       "weight": 5.05,
-      "day": -0.19
+      "day": -0.18
     },
     {
       "symbol": "COP",
       "name": "ConocoPhillips",
       "weight": 5.01,
-      "day": -0.82
+      "day": -0.84
     },
     {
       "symbol": "TRGP",
@@ -2914,19 +2914,19 @@
       "symbol": "EQT",
       "name": "EQT Corp",
       "weight": 4.72,
-      "day": -1.32
+      "day": -1.3
     },
     {
       "symbol": "PSX",
       "name": "Phillips 66",
       "weight": 4.68,
-      "day": -0.67
+      "day": -0.65
     },
     {
       "symbol": "MPC",
       "name": "Marathon Petroleum Corp",
       "weight": 4.61,
-      "day": -0.11
+      "day": -0.12
     }
   ],
   "TAN": [
@@ -2952,7 +2952,7 @@
       "symbol": "HASI",
       "name": "HA Sustainable Infrastructure Capital Inc",
       "weight": 5.83,
-      "day": -2.15
+      "day": -2.17
     },
     {
       "symbol": "ENPH",
@@ -2970,7 +2970,7 @@
       "symbol": "CWEN",
       "name": "Clearway Energy Inc Class C",
       "weight": 4.7,
-      "day": -1.98
+      "day": -1.96
     },
     {
       "symbol": "RUN",
@@ -2996,7 +2996,7 @@
       "symbol": "DFIN",
       "name": "Donnelley Financial Solutions Inc",
       "weight": 2.23,
-      "day": -1.35
+      "day": -1.48
     },
     {
       "symbol": "TW",
@@ -3008,7 +3008,7 @@
       "symbol": "CBOE",
       "name": "Cboe Global Markets Inc",
       "weight": 2.06,
-      "day": 0.76
+      "day": 0.66
     },
     {
       "symbol": "MORN",
@@ -3032,13 +3032,13 @@
       "symbol": "FDS",
       "name": "FactSet Research Systems Inc",
       "weight": 1.93,
-      "day": 0.33
+      "day": 0.28
     },
     {
       "symbol": "MSCI",
       "name": "MSCI Inc",
       "weight": 1.93,
-      "day": -0.16
+      "day": -0.21
     },
     {
       "symbol": "ICE",
@@ -3094,7 +3094,7 @@
       "symbol": "MSM",
       "name": "MSC Industrial Direct Co Inc Class A",
       "weight": 2.79,
-      "day": -1.88
+      "day": -1.89
     },
     {
       "symbol": "AMZN",
@@ -3112,7 +3112,7 @@
       "symbol": "RVLV",
       "name": "Revolve Group Inc Class A",
       "weight": 2.75,
-      "day": -4.4
+      "day": -4.5
     }
   ],
   "JETS": [
@@ -3120,7 +3120,7 @@
       "symbol": "LUV",
       "name": "Southwest Airlines Co",
       "weight": 12.49,
-      "day": 2.24
+      "day": 2.22
     },
     {
       "symbol": "DAL",
@@ -3156,7 +3156,7 @@
       "symbol": "ALK",
       "name": "Alaska Air Group Inc",
       "weight": 3.22,
-      "day": 1.66
+      "day": 1.63
     },
     {
       "symbol": "JBLU",
@@ -3348,13 +3348,13 @@
       "symbol": "NET",
       "name": "Cloudflare Inc",
       "weight": 4.3,
-      "day": 4.9
+      "day": 4.84
     },
     {
       "symbol": "RBRK",
       "name": "Rubrik Inc Class A Shares",
       "weight": 2.79,
-      "day": 10.16
+      "day": 10.17
     },
     {
       "symbol": "FFIV",
@@ -3392,7 +3392,7 @@
       "symbol": "CNP",
       "name": "CenterPoint Energy Inc",
       "weight": 6.54,
-      "day": -1.73
+      "day": -1.74
     },
     {
       "symbol": "LNT",
@@ -3404,7 +3404,7 @@
       "symbol": "NI",
       "name": "NiSource Inc",
       "weight": 4.95,
-      "day": -1.66
+      "day": -1.65
     },
     {
       "symbol": "ETR",
@@ -3448,19 +3448,19 @@
       "symbol": "EMR",
       "name": "Emerson Electric Co",
       "weight": 1.8,
-      "day": -1.31
+      "day": -1.3
     },
     {
       "symbol": "ROK",
       "name": "Rockwell Automation Inc",
       "weight": 1.77,
-      "day": -1.48
+      "day": -1.52
     },
     {
       "symbol": "JBTM",
       "name": "JBT Marel Corp",
       "weight": 1.7,
-      "day": -1.57
+      "day": -1.6
     },
     {
       "symbol": "G1A.DE",
@@ -3528,7 +3528,7 @@
       "symbol": "CRM",
       "name": "Salesforce Inc",
       "weight": 3.65,
-      "day": -2.13
+      "day": -2.14
     },
     {
       "symbol": "ADBE",
@@ -3546,7 +3546,7 @@
       "symbol": "NOW",
       "name": "ServiceNow Inc",
       "weight": 3.18,
-      "day": 0.93
+      "day": 0.96
     }
   ],
   "WCLD": [
@@ -3596,7 +3596,7 @@
       "symbol": "BILL",
       "name": "BILL Holdings Inc Ordinary Shares",
       "weight": 1.97,
-      "day": 0.07
+      "day": 0.06
     },
     {
       "symbol": "SAIL",
@@ -3616,19 +3616,19 @@
       "symbol": "GE",
       "name": "GE Aerospace",
       "weight": 21.61,
-      "day": -0.9
+      "day": -0.86
     },
     {
       "symbol": "RTX",
       "name": "RTX Corp",
       "weight": 16.84,
-      "day": 0.15
+      "day": 0.16
     },
     {
       "symbol": "BA",
       "name": "Boeing Co",
       "weight": 6.68,
-      "day": -0.18
+      "day": -0.17
     },
     {
       "symbol": "LMT",
@@ -3640,7 +3640,7 @@
       "symbol": "NOC",
       "name": "Northrop Grumman Corp",
       "weight": 4.98,
-      "day": 0.84
+      "day": 0.86
     },
     {
       "symbol": "TDG",
@@ -3652,13 +3652,13 @@
       "symbol": "GD",
       "name": "General Dynamics Corp",
       "weight": 4.73,
-      "day": 0.62
+      "day": 0.63
     },
     {
       "symbol": "HWM",
       "name": "Howmet Aerospace Inc",
       "weight": 4.37,
-      "day": -1.0
+      "day": -0.99
     },
     {
       "symbol": "HONA",
@@ -3684,7 +3684,7 @@
       "symbol": "EMR",
       "name": "Emerson Electric Co",
       "weight": 3.72,
-      "day": -1.31
+      "day": -1.3
     },
     {
       "symbol": "DE",
@@ -3696,13 +3696,13 @@
       "symbol": "NUE",
       "name": "Nucor Corp",
       "weight": 3.56,
-      "day": -1.97
+      "day": -2.01
     },
     {
       "symbol": "CRH",
       "name": "CRH PLC",
       "weight": 3.26,
-      "day": -2.02
+      "day": -2.06
     },
     {
       "symbol": "UNP",
@@ -3726,13 +3726,13 @@
       "symbol": "PH",
       "name": "Parker Hannifin Corp",
       "weight": 3.13,
-      "day": -0.85
+      "day": -0.84
     },
     {
       "symbol": "NSC",
       "name": "Norfolk Southern Corp",
       "weight": 3.11,
-      "day": -0.99
+      "day": -1.01
     }
   ],
   "BLOK": [
@@ -3758,7 +3758,7 @@
       "symbol": "XYZ",
       "name": "Block Inc Class A",
       "weight": 3.01,
-      "day": -0.26
+      "day": -0.21
     },
     {
       "symbol": "COIN",
@@ -3794,7 +3794,7 @@
       "symbol": "IBM",
       "name": "International Business Machines Corp",
       "weight": 2.7,
-      "day": 0.39
+      "day": 0.38
     }
   ],
   "AIQ": [
@@ -3888,7 +3888,7 @@
       "symbol": "MSI",
       "name": "Motorola Solutions Inc",
       "weight": 4.64,
-      "day": -0.04
+      "day": -0.01
     },
     {
       "symbol": "CMCSA",
@@ -3950,7 +3950,7 @@
       "symbol": "LYV",
       "name": "Live Nation Entertainment Inc",
       "weight": 4.93,
-      "day": -0.59
+      "day": -0.61
     },
     {
       "symbol": "SYY",
@@ -3980,7 +3980,7 @@
       "symbol": "LION",
       "name": "Lionsgate Studios Corp Ordinary Shares - New",
       "weight": 3.33,
-      "day": -0.87
+      "day": -0.9
     }
   ],
   "FDN": [
@@ -4036,13 +4036,13 @@
       "symbol": "NET",
       "name": "Cloudflare Inc",
       "weight": 3.98,
-      "day": 4.9
+      "day": 4.84
     },
     {
       "symbol": "CRM",
       "name": "Salesforce Inc",
       "weight": 3.9,
-      "day": -2.13
+      "day": -2.14
     }
   ],
   "KBE": [
@@ -4056,7 +4056,7 @@
       "symbol": "RKT",
       "name": "Rocket Companies Inc Ordinary Shares Class A",
       "weight": 1.08,
-      "day": -3.98
+      "day": -4.01
     },
     {
       "symbol": "BANF",
@@ -4068,13 +4068,13 @@
       "symbol": "CRBG",
       "name": "Corebridge Financial Inc",
       "weight": 1.05,
-      "day": -1.45
+      "day": -1.51
     },
     {
       "symbol": "EQH",
       "name": "Equitable Holdings Inc",
       "weight": 1.05,
-      "day": -1.62
+      "day": -1.64
     },
     {
       "symbol": "FCNCA",
@@ -4086,13 +4086,13 @@
       "symbol": "CUBI",
       "name": "Customers Bancorp Inc",
       "weight": 1.03,
-      "day": -1.43
+      "day": -1.38
     },
     {
       "symbol": "WD",
       "name": "Walker & Dunlop Inc",
       "weight": 1.03,
-      "day": -2.93
+      "day": -2.89
     },
     {
       "symbol": "VLY",
@@ -4148,7 +4148,7 @@
       "symbol": "INSW",
       "name": "International Seaways Inc",
       "weight": 4.48,
-      "day": -1.32
+      "day": -1.31
     },
     {
       "symbol": "MAERSK-B.CO",
@@ -4242,7 +4242,7 @@
       "symbol": "UCB",
       "name": "United Community Banks Inc",
       "weight": 1.19,
-      "day": -1.91
+      "day": -1.95
     },
     {
       "symbol": "EBC",
@@ -4254,7 +4254,7 @@
       "symbol": "GBCI",
       "name": "Glacier Bancorp Inc",
       "weight": 1.16,
-      "day": -2.83
+      "day": -2.85
     },
     {
       "symbol": "OZK",
@@ -4298,7 +4298,7 @@
       "symbol": "KSS",
       "name": "Kohl's Corp",
       "weight": 2.12,
-      "day": -3.1
+      "day": -3.15
     },
     {
       "symbol": "UPBD",
@@ -4360,7 +4360,7 @@
       "symbol": "ABT",
       "name": "Abbott Laboratories",
       "weight": 17.29,
-      "day": 4.15
+      "day": 4.17
     },
     {
       "symbol": "ISRG",
@@ -4372,7 +4372,7 @@
       "symbol": "MDT",
       "name": "Medtronic PLC",
       "weight": 10.91,
-      "day": -0.41
+      "day": -0.4
     },
     {
       "symbol": "IDXX",
@@ -4384,13 +4384,13 @@
       "symbol": "EW",
       "name": "Edwards Lifesciences Corp",
       "weight": 4.98,
-      "day": -1.01
+      "day": -0.99
     },
     {
       "symbol": "BDX",
       "name": "Becton Dickinson & Co",
       "weight": 4.93,
-      "day": -0.27
+      "day": -0.3
     },
     {
       "symbol": "SYK",
@@ -4408,13 +4408,13 @@
       "symbol": "RMD",
       "name": "ResMed Inc",
       "weight": 4.37,
-      "day": -0.73
+      "day": -0.76
     },
     {
       "symbol": "BSX",
       "name": "Boston Scientific Corp",
       "weight": 4.07,
-      "day": -1.45
+      "day": -1.48
     }
   ],
   "DRIV": [
@@ -4476,7 +4476,7 @@
       "symbol": "WAB",
       "name": "Westinghouse Air Brake Technologies Corp",
       "weight": 2.04,
-      "day": -0.89
+      "day": -0.81
     }
   ],
   "MSOS": [
@@ -4516,7 +4516,7 @@
       "symbol": "RDDT",
       "name": "Reddit Inc Class A Shares",
       "weight": 6.25,
-      "day": -0.12
+      "day": -0.07
     },
     {
       "symbol": "SPOT",
@@ -4560,7 +4560,7 @@
       "symbol": "XYZ",
       "name": "Block Inc Class A",
       "weight": 9.53,
-      "day": -0.26
+      "day": -0.21
     },
     {
       "symbol": "SHOP",
@@ -4584,7 +4584,7 @@
       "symbol": "TOST",
       "name": "Toast Inc Class A",
       "weight": 4.9,
-      "day": 0.15
+      "day": 0.12
     },
     {
       "symbol": "PLTR",
@@ -4596,7 +4596,7 @@
       "symbol": "CRCL",
       "name": "Circle Internet Group Inc Ordinary Shares - Class A",
       "weight": 4.29,
-      "day": -3.75
+      "day": -3.66
     },
     {
       "symbol": "COIN",
@@ -4616,7 +4616,7 @@
       "symbol": "NUE",
       "name": "Nucor Corp",
       "weight": 7.75,
-      "day": -1.97
+      "day": -2.01
     },
     {
       "symbol": "BHP",
@@ -4628,13 +4628,13 @@
       "symbol": "RIO",
       "name": "Rio Tinto PLC ADR",
       "weight": 6.37,
-      "day": -1.53
+      "day": -1.52
     },
     {
       "symbol": "RS",
       "name": "Reliance Inc",
       "weight": 5.78,
-      "day": -1.23
+      "day": -1.21
     },
     {
       "symbol": "VALE",
@@ -4646,7 +4646,7 @@
       "symbol": "MT",
       "name": "ArcelorMittal SA Depository Receipt",
       "weight": 5.55,
-      "day": -0.9
+      "day": -0.93
     },
     {
       "symbol": "STLD",
@@ -4702,7 +4702,7 @@
       "symbol": "CRCL",
       "name": "Circle Internet Group Inc Ordinary Shares - Class A",
       "weight": 3.51,
-      "day": -3.75
+      "day": -3.66
     },
     {
       "symbol": "SHOP",
@@ -4726,7 +4726,7 @@
       "symbol": "XYZ",
       "name": "Block Inc Class A",
       "weight": 2.79,
-      "day": -0.26
+      "day": -0.21
     }
   ],
   "XTN": [
@@ -4734,25 +4734,25 @@
       "symbol": "RXO",
       "name": "RXO Inc",
       "weight": 4.09,
-      "day": -0.29
+      "day": -0.27
     },
     {
       "symbol": "GXO",
       "name": "GXO Logistics Inc",
       "weight": 3.48,
-      "day": -0.59
+      "day": -0.61
     },
     {
       "symbol": "LUV",
       "name": "Southwest Airlines Co",
       "weight": 3.38,
-      "day": 2.24
+      "day": 2.22
     },
     {
       "symbol": "R",
       "name": "Ryder System Inc",
       "weight": 3.3,
-      "day": -1.17
+      "day": -1.1
     },
     {
       "symbol": "LYFT",
@@ -4764,7 +4764,7 @@
       "symbol": "UPS",
       "name": "United Parcel Service Inc Class B",
       "weight": 3.22,
-      "day": -1.23
+      "day": -1.22
     },
     {
       "symbol": "CAR",
@@ -4788,7 +4788,7 @@
       "symbol": "EXPD",
       "name": "Expeditors International of Washington Inc",
       "weight": 2.97,
-      "day": -0.35
+      "day": -0.33
     }
   ],
   "XME": [
@@ -4796,19 +4796,19 @@
       "symbol": "RS",
       "name": "Reliance Inc",
       "weight": 6.78,
-      "day": -1.23
+      "day": -1.21
     },
     {
       "symbol": "NUE",
       "name": "Nucor Corp",
       "weight": 6.38,
-      "day": -1.97
+      "day": -2.01
     },
     {
       "symbol": "CLF",
       "name": "Cleveland-Cliffs Inc",
       "weight": 6.31,
-      "day": -1.12
+      "day": -1.09
     },
     {
       "symbol": "RGLD",
@@ -4832,25 +4832,25 @@
       "symbol": "NEM",
       "name": "Newmont Corp",
       "weight": 5.21,
-      "day": -1.53
+      "day": -1.5
     },
     {
       "symbol": "AA",
       "name": "Alcoa Corp",
       "weight": 4.57,
-      "day": -3.68
+      "day": -3.67
     },
     {
       "symbol": "MP",
       "name": "MP Materials Corp Ordinary Shares - Class A",
       "weight": 4.35,
-      "day": -1.74
+      "day": -1.68
     },
     {
       "symbol": "MTRN",
       "name": "Materion Corp",
       "weight": 4.34,
-      "day": -1.2
+      "day": -1.11
     }
   ],
   "KIE": [
@@ -4858,7 +4858,7 @@
       "symbol": "RYAN",
       "name": "Ryan Specialty Holdings Inc Class A",
       "weight": 2.2,
-      "day": -1.18
+      "day": -1.2
     },
     {
       "symbol": "PLMR",
@@ -4870,7 +4870,7 @@
       "symbol": "MRSH",
       "name": "Marsh",
       "weight": 2.14,
-      "day": -1.05
+      "day": -1.06
     },
     {
       "symbol": "KMPR",
@@ -4888,7 +4888,7 @@
       "symbol": "EG",
       "name": "Everest Group Ltd",
       "weight": 2.06,
-      "day": 0.34
+      "day": 0.31
     },
     {
       "symbol": "SIGI",
@@ -4900,13 +4900,13 @@
       "symbol": "AIZ",
       "name": "Assurant Inc",
       "weight": 2.03,
-      "day": -0.08
+      "day": -0.09
     },
     {
       "symbol": "BRO",
       "name": "Brown & Brown Inc",
       "weight": 2.03,
-      "day": -1.33
+      "day": -1.35
     },
     {
       "symbol": "BWIN",
@@ -4982,13 +4982,13 @@
       "symbol": "WELL",
       "name": "Welltower Inc",
       "weight": 10.42,
-      "day": -0.48
+      "day": -0.52
     },
     {
       "symbol": "PLD",
       "name": "Prologis Inc",
       "weight": 8.07,
-      "day": -1.55
+      "day": -1.56
     },
     {
       "symbol": "SPG",
@@ -5000,7 +5000,7 @@
       "symbol": "AMT",
       "name": "American Tower Corp",
       "weight": 4.79,
-      "day": -2.04
+      "day": -2.06
     },
     {
       "symbol": "EQIX",
@@ -5024,7 +5024,7 @@
       "symbol": "PSA",
       "name": "Public Storage",
       "weight": 4.0,
-      "day": -1.07
+      "day": -1.12
     },
     {
       "symbol": "VMRK",
@@ -5036,7 +5036,7 @@
       "symbol": "VTR",
       "name": "Ventas Inc",
       "weight": 3.19,
-      "day": -1.05
+      "day": -1.06
     }
   ],
   "GDX": [
@@ -5050,7 +5050,7 @@
       "symbol": "NEM",
       "name": "Newmont Corp",
       "weight": 11.44,
-      "day": -1.53
+      "day": -1.5
     },
     {
       "symbol": "ABX.TO",
@@ -5074,13 +5074,13 @@
       "symbol": "AU",
       "name": "Anglogold Ashanti PLC",
       "weight": 4.77,
-      "day": -1.91
+      "day": -1.9
     },
     {
       "symbol": "GFI",
       "name": "Gold Fields Ltd ADR",
       "weight": 4.26,
-      "day": -1.29
+      "day": -1.22
     },
     {
       "symbol": "K.TO",
@@ -5112,7 +5112,7 @@
       "symbol": "MA",
       "name": "Mastercard Inc Class A",
       "weight": 7.33,
-      "day": -0.99
+      "day": -0.97
     },
     {
       "symbol": "PYPL",
@@ -5124,13 +5124,13 @@
       "symbol": "AXP",
       "name": "American Express Co",
       "weight": 6.03,
-      "day": -1.42
+      "day": -1.44
     },
     {
       "symbol": "COF",
       "name": "Capital One Financial Corp",
       "weight": 5.41,
-      "day": -1.62
+      "day": -1.65
     },
     {
       "symbol": "FISV",
@@ -5142,25 +5142,25 @@
       "symbol": "CPAY",
       "name": "Corpay Inc",
       "weight": 5.22,
-      "day": -0.71
+      "day": -0.69
     },
     {
       "symbol": "GPN",
       "name": "Global Payments Inc",
       "weight": 4.88,
-      "day": -2.19
+      "day": -2.14
     },
     {
       "symbol": "XYZ",
       "name": "Block Inc Class A",
       "weight": 4.51,
-      "day": -0.26
+      "day": -0.21
     },
     {
       "symbol": "TOST",
       "name": "Toast Inc Class A",
       "weight": 4.5,
-      "day": 0.15
+      "day": 0.12
     }
   ],
   "XOP": [
@@ -5186,7 +5186,7 @@
       "symbol": "COP",
       "name": "ConocoPhillips",
       "weight": 3.04,
-      "day": -0.82
+      "day": -0.84
     },
     {
       "symbol": "CVX",
@@ -5210,7 +5210,7 @@
       "symbol": "CNX",
       "name": "CNX Resources Corp",
       "weight": 2.91,
-      "day": -0.85
+      "day": -0.82
     },
     {
       "symbol": "AR",
@@ -5222,7 +5222,7 @@
       "symbol": "EQT",
       "name": "EQT Corp",
       "weight": 2.85,
-      "day": -1.32
+      "day": -1.3
     }
   ],
   "VNQ": [
@@ -5236,13 +5236,13 @@
       "symbol": "WELL",
       "name": "Welltower Inc",
       "weight": 9.32,
-      "day": -0.48
+      "day": -0.52
     },
     {
       "symbol": "PLD",
       "name": "Prologis Inc",
       "weight": 6.4,
-      "day": -1.55
+      "day": -1.56
     },
     {
       "symbol": "EQIX",
@@ -5254,7 +5254,7 @@
       "symbol": "AMT",
       "name": "American Tower Corp",
       "weight": 4.57,
-      "day": -2.04
+      "day": -2.06
     },
     {
       "symbol": "SPG",
@@ -5272,7 +5272,7 @@
       "symbol": "PSA",
       "name": "Public Storage",
       "weight": 2.98,
-      "day": -1.07
+      "day": -1.12
     },
     {
       "symbol": "O",
@@ -5392,7 +5392,7 @@
       "symbol": "BE",
       "name": "Bloom Energy Corp Class A",
       "weight": 6.03,
-      "day": 0.87
+      "day": 0.89
     },
     {
       "symbol": "AXIA3.SA",
@@ -5404,7 +5404,7 @@
       "symbol": "ORA",
       "name": "Ormat Technologies Inc",
       "weight": 3.01,
-      "day": -1.86
+      "day": -1.89
     },
     {
       "symbol": "9502.T",
@@ -5430,7 +5430,7 @@
       "symbol": "CDE",
       "name": "Coeur Mining Inc",
       "weight": 10.19,
-      "day": -3.74
+      "day": -3.7
     },
     {
       "symbol": "HL",
@@ -5466,7 +5466,7 @@
       "symbol": "EXK",
       "name": "Endeavour Silver Corp",
       "weight": 4.13,
-      "day": -2.77
+      "day": -2.71
     },
     {
       "symbol": "OR.TO",
@@ -5478,7 +5478,7 @@
       "symbol": "BVN",
       "name": "Compania De Minas Buenaventura SAA ADR",
       "weight": 3.05,
-      "day": -2.67
+      "day": -2.7
     },
     {
       "symbol": "TFPM.TO",
@@ -5492,13 +5492,13 @@
       "symbol": "WELL",
       "name": "Welltower Inc",
       "weight": 23.04,
-      "day": -0.48
+      "day": -0.52
     },
     {
       "symbol": "PSA",
       "name": "Public Storage",
       "weight": 8.47,
-      "day": -1.07
+      "day": -1.12
     },
     {
       "symbol": "VMRK",
@@ -5510,7 +5510,7 @@
       "symbol": "VTR",
       "name": "Ventas Inc",
       "weight": 6.77,
-      "day": -1.05
+      "day": -1.06
     },
     {
       "symbol": "EXR",
@@ -5522,7 +5522,7 @@
       "symbol": "ESS",
       "name": "Essex Property Trust Inc",
       "weight": 4.26,
-      "day": -1.46
+      "day": -1.44
     },
     {
       "symbol": "INVH",
@@ -5534,19 +5534,19 @@
       "symbol": "SUI",
       "name": "Sun Communities Inc",
       "weight": 3.44,
-      "day": -1.79
+      "day": -1.81
     },
     {
       "symbol": "DOC",
       "name": "Healthpeak Properties Inc",
       "weight": 3.42,
-      "day": -1.11
+      "day": -1.06
     },
     {
       "symbol": "OHI",
       "name": "Omega Healthcare Investors Inc",
       "weight": 3.4,
-      "day": -1.01
+      "day": -1.04
     }
   ],
   "LIT": [
@@ -5554,7 +5554,7 @@
       "symbol": "RIO",
       "name": "Rio Tinto PLC ADR",
       "weight": 19.64,
-      "day": -1.53
+      "day": -1.52
     },
     {
       "symbol": "TSLA",
@@ -5628,25 +5628,25 @@
       "symbol": "ALLE",
       "name": "Allegion PLC",
       "weight": 3.92,
-      "day": -0.65
+      "day": -0.64
     },
     {
       "symbol": "MAS",
       "name": "Masco Corp",
       "weight": 3.87,
-      "day": -0.92
+      "day": -0.95
     },
     {
       "symbol": "CSL",
       "name": "Carlisle Companies Inc",
       "weight": 3.79,
-      "day": -1.0
+      "day": -1.02
     },
     {
       "symbol": "LOW",
       "name": "Lowe's Companies Inc",
       "weight": 3.7,
-      "day": -2.06
+      "day": -2.02
     },
     {
       "symbol": "SKY",
@@ -5658,7 +5658,7 @@
       "symbol": "HD",
       "name": "The Home Depot Inc",
       "weight": 3.56,
-      "day": -1.86
+      "day": -1.78
     },
     {
       "symbol": "IBP",
@@ -5670,7 +5670,7 @@
       "symbol": "SSD",
       "name": "Simpson Manufacturing Co Inc",
       "weight": 3.47,
-      "day": -1.39
+      "day": -1.34
     }
   ],
   "XHE": [
@@ -5678,13 +5678,13 @@
       "symbol": "ENOV",
       "name": "Enovis Corp",
       "weight": 2.29,
-      "day": -1.94
+      "day": -2.08
     },
     {
       "symbol": "GKOS",
       "name": "Glaukos Corp",
       "weight": 2.27,
-      "day": -0.62
+      "day": -0.56
     },
     {
       "symbol": "IDXX",
@@ -5720,7 +5720,7 @@
       "symbol": "EW",
       "name": "Edwards Lifesciences Corp",
       "weight": 1.89,
-      "day": -1.01
+      "day": -0.99
     },
     {
       "symbol": "ISRG",
@@ -5732,7 +5732,7 @@
       "symbol": "BDX",
       "name": "Becton Dickinson & Co",
       "weight": 1.87,
-      "day": -0.27
+      "day": -0.3
     }
   ],
   "PBJ": [
@@ -5740,7 +5740,7 @@
       "symbol": "KR",
       "name": "The Kroger Co",
       "weight": 6.0,
-      "day": -0.56
+      "day": -0.54
     },
     {
       "symbol": "KDP",
@@ -5752,7 +5752,7 @@
       "symbol": "KO",
       "name": "Coca-Cola Co",
       "weight": 5.48,
-      "day": -0.67
+      "day": -0.62
     },
     {
       "symbol": "SBUX",
@@ -5776,7 +5776,7 @@
       "symbol": "ADM",
       "name": "Archer-Daniels-Midland Co",
       "weight": 4.43,
-      "day": -0.83
+      "day": -0.88
     },
     {
       "symbol": "CTVA",
@@ -5788,7 +5788,7 @@
       "symbol": "SAM",
       "name": "Boston Beer Co Inc Class A",
       "weight": 3.19,
-      "day": -2.93
+      "day": -2.88
     },
     {
       "symbol": "COKE",
@@ -5822,7 +5822,7 @@
       "symbol": "COP",
       "name": "ConocoPhillips",
       "weight": 5.13,
-      "day": -0.82
+      "day": -0.84
     },
     {
       "symbol": "EOG",
@@ -5852,13 +5852,13 @@
       "symbol": "OXY",
       "name": "Occidental Petroleum Corp",
       "weight": 4.2,
-      "day": -0.95
+      "day": -0.94
     },
     {
       "symbol": "EQT",
       "name": "EQT Corp",
       "weight": 4.15,
-      "day": -1.32
+      "day": -1.3
     },
     {
       "symbol": "APA",
@@ -6008,7 +6008,7 @@
       "symbol": "SEI",
       "name": "Solaris Energy Infrastructure Inc Class A",
       "weight": 4.26,
-      "day": -2.86
+      "day": -2.93
     },
     {
       "symbol": "VAL",
@@ -6032,13 +6032,13 @@
       "symbol": "RIG",
       "name": "Transocean Ltd",
       "weight": 3.97,
-      "day": -2.92
+      "day": -3.13
     },
     {
       "symbol": "NE",
       "name": "Noble Corp PLC Class A",
       "weight": 3.91,
-      "day": -2.82
+      "day": -2.8
     },
     {
       "symbol": "HAL",
@@ -6088,7 +6088,7 @@
       "symbol": "FTI",
       "name": "TechnipFMC PLC",
       "weight": 6.21,
-      "day": -1.7
+      "day": -1.72
     },
     {
       "symbol": "TS",
@@ -6100,13 +6100,13 @@
       "symbol": "RIG",
       "name": "Transocean Ltd",
       "weight": 4.92,
-      "day": -2.92
+      "day": -3.13
     },
     {
       "symbol": "SEI",
       "name": "Solaris Energy Infrastructure Inc Class A",
       "weight": 4.87,
-      "day": -2.86
+      "day": -2.93
     },
     {
       "symbol": "WFRD",
@@ -6118,13 +6118,13 @@
       "symbol": "NOV",
       "name": "NOV Inc",
       "weight": 4.05,
-      "day": -1.34
+      "day": -1.28
     },
     {
       "symbol": "NE",
       "name": "Noble Corp PLC Class A",
       "weight": 3.97,
-      "day": -2.82
+      "day": -2.8
     }
   ],
   "PPH": [
@@ -6138,31 +6138,31 @@
       "symbol": "MRK",
       "name": "Merck & Co Inc",
       "weight": 11.83,
-      "day": -0.63
+      "day": -0.64
     },
     {
       "symbol": "NVO",
       "name": "Novo Nordisk AS ADR",
       "weight": 5.54,
-      "day": -1.22
+      "day": -1.19
     },
     {
       "symbol": "MCK",
       "name": "McKesson Corp",
       "weight": 4.98,
-      "day": -0.18
+      "day": -0.14
     },
     {
       "symbol": "PFE",
       "name": "Pfizer Inc",
       "weight": 4.71,
-      "day": -0.49
+      "day": -0.45
     },
     {
       "symbol": "COR",
       "name": "Cencora Inc",
       "weight": 4.53,
-      "day": -0.26
+      "day": -0.28
     },
     {
       "symbol": "TEVA.TA",
@@ -6274,7 +6274,7 @@
       "symbol": "OKLO",
       "name": "Oklo Inc Class A Shares",
       "weight": 4.48,
-      "day": -3.98
+      "day": -3.86
     },
     {
       "symbol": "UEC",
@@ -6398,7 +6398,7 @@
       "symbol": "MP",
       "name": "MP Materials Corp Ordinary Shares - Class A",
       "weight": 7.03,
-      "day": -1.74
+      "day": -1.68
     },
     {
       "symbol": "PLS.AX",
@@ -6448,7 +6448,7 @@
       "symbol": "CDE",
       "name": "Coeur Mining Inc",
       "weight": 9.65,
-      "day": -3.74
+      "day": -3.7
     },
     {
       "symbol": "OR.TO",
@@ -6472,7 +6472,7 @@
       "symbol": "PE&OLES.MX",
       "name": "Industrias Penoles SAB de CV",
       "weight": 4.31,
-      "day": -0.6
+      "day": -0.61
     },
     {
       "symbol": "SSRM.TO",
@@ -6504,7 +6504,7 @@
       "symbol": "MSI",
       "name": "Motorola Solutions Inc",
       "weight": 4.09,
-      "day": -0.04
+      "day": -0.01
     },
     {
       "symbol": "GSAT",
@@ -6534,7 +6534,7 @@
       "symbol": "CALX",
       "name": "Calix Inc",
       "weight": 3.37,
-      "day": -0.87
+      "day": -0.84
     },
     {
       "symbol": "IRDM",
@@ -6554,7 +6554,7 @@
       "symbol": "CDLR.OL",
       "name": "Cadeler PLC",
       "weight": 4.58,
-      "day": null
+      "day": 3.45
     },
     {
       "symbol": "ARRY",
@@ -6590,7 +6590,7 @@
       "symbol": "ORA",
       "name": "Ormat Technologies Inc",
       "weight": 2.04,
-      "day": -1.86
+      "day": -1.89
     },
     {
       "symbol": "ITRI",
@@ -6616,7 +6616,7 @@
       "symbol": "NET",
       "name": "Cloudflare Inc",
       "weight": 2.13,
-      "day": 4.9
+      "day": 4.84
     },
     {
       "symbol": "ESTC",
@@ -6690,7 +6690,7 @@
       "symbol": "ADM",
       "name": "Archer-Daniels-Midland Co",
       "weight": 6.33,
-      "day": -0.83
+      "day": -0.88
     },
     {
       "symbol": "NTR.TO",
@@ -6702,13 +6702,13 @@
       "symbol": "CF",
       "name": "CF Industries Holdings Inc",
       "weight": 3.52,
-      "day": -2.23
+      "day": -2.26
     },
     {
       "symbol": "CNH",
       "name": "CNH Industrial NV",
       "weight": 3.03,
-      "day": -2.62
+      "day": -2.57
     },
     {
       "symbol": "6326.T",
@@ -6726,7 +6726,7 @@
       "symbol": "BG",
       "name": "Bunge Global SA",
       "weight": 2.19,
-      "day": -0.48
+      "day": -0.49
     },
     {
       "symbol": "MOWI.OL",
@@ -6746,7 +6746,7 @@
       "symbol": "HEI",
       "name": "Heico Corp",
       "weight": 3.41,
-      "day": 0.47
+      "day": 0.44
     },
     {
       "symbol": "SARO",
@@ -6764,13 +6764,13 @@
       "symbol": "HII",
       "name": "Huntington Ingalls Industries Inc",
       "weight": 3.38,
-      "day": -0.16
+      "day": -0.1
     },
     {
       "symbol": "NOC",
       "name": "Northrop Grumman Corp",
       "weight": 3.37,
-      "day": 0.84
+      "day": 0.86
     },
     {
       "symbol": "LHX",
@@ -6820,7 +6820,7 @@
       "symbol": "UPS",
       "name": "United Parcel Service Inc Class B",
       "weight": 5.09,
-      "day": -1.23
+      "day": -1.22
     },
     {
       "symbol": "DAL",
@@ -6832,13 +6832,13 @@
       "symbol": "FDX",
       "name": "FedEx Corp",
       "weight": 4.55,
-      "day": -1.44
+      "day": -1.41
     },
     {
       "symbol": "NSC",
       "name": "Norfolk Southern Corp",
       "weight": 4.5,
-      "day": -0.99
+      "day": -1.01
     },
     {
       "symbol": "UAL",
@@ -6856,7 +6856,7 @@
       "symbol": "EXPD",
       "name": "Expeditors International of Washington Inc",
       "weight": 3.48,
-      "day": -0.35
+      "day": -0.33
     }
   ],
   "ITB": [
@@ -6864,7 +6864,7 @@
       "symbol": "DHI",
       "name": "D.R. Horton Inc",
       "weight": 17.93,
-      "day": -2.58
+      "day": -2.6
     },
     {
       "symbol": "PHM",
@@ -6882,25 +6882,25 @@
       "symbol": "NVR",
       "name": "NVR Inc",
       "weight": 6.88,
-      "day": -1.52
+      "day": -1.39
     },
     {
       "symbol": "LOW",
       "name": "Lowe's Companies Inc",
       "weight": 4.87,
-      "day": -2.06
+      "day": -2.02
     },
     {
       "symbol": "HD",
       "name": "The Home Depot Inc",
       "weight": 4.68,
-      "day": -1.86
+      "day": -1.78
     },
     {
       "symbol": "TOL",
       "name": "Toll Brothers Inc",
       "weight": 4.66,
-      "day": -2.44
+      "day": -2.42
     },
     {
       "symbol": "SHW",
@@ -6912,7 +6912,7 @@
       "symbol": "MAS",
       "name": "Masco Corp",
       "weight": 3.53,
-      "day": -0.92
+      "day": -0.95
     },
     {
       "symbol": "CVCO",
@@ -6926,7 +6926,7 @@
       "symbol": "AU",
       "name": "Anglogold Ashanti PLC",
       "weight": 12.22,
-      "day": -1.91
+      "day": -1.9
     },
     {
       "symbol": "GFI.JO",
@@ -7012,13 +7012,13 @@
       "symbol": "PAM",
       "name": "Pampa Energia SA ADR",
       "weight": 4.79,
-      "day": -0.68
+      "day": -0.71
     },
     {
       "symbol": "BMA",
       "name": "Banco Macro SA ADR",
       "weight": 4.28,
-      "day": -0.54
+      "day": -0.58
     },
     {
       "symbol": "ANDINA-B",
@@ -7036,7 +7036,7 @@
       "symbol": "CEPU",
       "name": "Central Puerto SA ADR rep 10 Shs",
       "weight": 3.75,
-      "day": -1.05
+      "day": -0.89
     },
     {
       "symbol": "FVI.TO",
@@ -7236,7 +7236,7 @@
       "symbol": "RY",
       "name": "Royal Bank of Canada",
       "weight": 8.79,
-      "day": -0.69
+      "day": -0.71
     },
     {
       "symbol": "TD",
@@ -7290,7 +7290,7 @@
       "symbol": "BN",
       "name": "Brookfield Corp Registered Shs -A- Limited Vtg",
       "weight": 2.79,
-      "day": -0.49
+      "day": -0.51
     }
   ],
   "GREK": [
@@ -8104,25 +8104,25 @@
       "symbol": "GMEXICOB.MX",
       "name": "Grupo Mexico SAB de CV Class B",
       "weight": 12.96,
-      "day": 0.04
+      "day": -0.13
     },
     {
       "symbol": "GFNORTEO.MX",
       "name": "Grupo Financiero Banorte SAB de CV Class O",
       "weight": 11.23,
-      "day": 0.58
+      "day": 0.34
     },
     {
       "symbol": "FEMSAUBD.MX",
       "name": "Fomento Economico Mexicano SAB de CV Units Cons. Of 1 Shs-B- And 4 Shs-D-",
       "weight": 9.31,
-      "day": -0.5
+      "day": -0.58
     },
     {
       "symbol": "AMXB.MX",
       "name": "America Movil SAB de CV Ordinary Shares - Class B",
       "weight": 8.12,
-      "day": 0.28
+      "day": 0.24
     },
     {
       "symbol": "CEMEXCPO.MX",
@@ -8134,31 +8134,31 @@
       "symbol": "WALMEX.MX",
       "name": "Wal - Mart de Mexico SAB de CV",
       "weight": 4.24,
-      "day": -0.81
+      "day": -0.79
     },
     {
       "symbol": "GAPB.MX",
       "name": "Grupo Aeroportuario del Pacifico SAB de CV Class B",
       "weight": 3.81,
-      "day": -1.69
+      "day": -1.75
     },
     {
       "symbol": "PE&OLES.MX",
       "name": "Industrias Penoles SAB de CV",
       "weight": 3.2,
-      "day": -0.6
+      "day": -0.61
     },
     {
       "symbol": "AC.MX",
       "name": "Arca Continental SAB de CV Class B Ordinary Shares",
       "weight": 3.04,
-      "day": 0.01
+      "day": -0.21
     },
     {
       "symbol": "GCARSOA1.MX",
       "name": "Grupo Carso SAB de CV Class A1",
       "weight": 2.78,
-      "day": -0.98
+      "day": -1.27
     }
   ],
   "ECH": [
@@ -8364,7 +8364,7 @@
       "symbol": "SE",
       "name": "Sea Ltd ADR",
       "weight": 5.07,
-      "day": -2.03
+      "day": -2.07
     },
     {
       "symbol": "S68.SI",
@@ -8618,7 +8618,7 @@
       "symbol": "PETR3.SA",
       "name": "Petroleo Brasileiro SA Petrobras",
       "weight": 6.34,
-      "day": -0.55
+      "day": -0.92
     },
     {
       "symbol": "B3SA3.SA",
@@ -8648,7 +8648,7 @@
       "symbol": "EMBJ3.SA",
       "name": "Embraer SA",
       "weight": 3.07,
-      "day": 0.1
+      "day": 0.41
     }
   ],
   "TUR": [
