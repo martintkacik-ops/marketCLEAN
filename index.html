@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=90;
+<script>var BUILD=91;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -10,7 +10,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=98">
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=99">
 <link rel="stylesheet" href="phone.css?v=21"><link rel="stylesheet" href="tablet.css?v=30"><link rel="stylesheet" href="pc.css?v=12"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
@@ -2013,7 +2013,7 @@ badge.addEventListener('click',function(e){e.stopPropagation();
 });
 // small status next to the heat map title: green "live hh:mm:ss" while ticks are reaching the tiles, else the snapshot time
 (function(){var el=document.getElementById('hmLive');if(!el)return;setInterval(function(){var t=window.HMLIVE;
-  if(t&&Date.now()-t<120000){el.style.color=window.swActive&&window.swActive()?'var(--blue)':'var(--green)';el.textContent='\u25CF live '+new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+  if(t&&Date.now()-t<120000){el.style.color=window.swActive&&window.swActive()?'var(--blue)':'var(--green)';el.textContent='\u25CF LIVE '+new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
   else{el.style.color='';var a=(window.MARKET_DATA||{}).asOf;el.textContent=a?'snapshot '+a.slice(11)+' ET':''}},1000)})();
 import('./live-overlay-v2.js').then(function(m){
   SYM=collect();var list=Array.from(SYM.keys());lastKey=list.join(',');
@@ -2422,7 +2422,7 @@ function chart(s){if(W){try{W.remove()}catch(e){}W=null}var el=$('ck-chart');el.
  var L=LightweightCharts,lt=document.documentElement.getAttribute('data-theme')==='light',bg=lt?'#ffffff':'#0f0f0f',tx=lt?'#4b5563':'#a6a6a6',gr=lt?'rgba(0,0,0,.07)':'rgba(242,242,242,0.1)',bd=lt?'#d9dce1':'#26262a',lb=lt?'#4b5563':'#2a2a2a';
  W=L.createChart(el,{autoSize:!cut,width:el.clientWidth,height:el.clientHeight+cut,handleScroll:{mouseWheel:true,vertTouchDrag:true},handleScale:{mouseWheel:true},layout:{background:{type:'solid',color:bg},textColor:tx,attributionLogo:false,fontSize:PH.matches?9:12},grid:{vertLines:{color:gr},horzLines:{color:gr}},
   crosshair:{mode:L.CrosshairMode.Normal,vertLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:lb},horzLine:{style:L.LineStyle.Dashed,color:tx,labelBackgroundColor:lb}},
-  rightPriceScale:{borderColor:bd,scaleMargins:{top:.03,bottom:.19}},timeScale:{borderColor:bd,rightOffset:6,timeVisible:false}});
+  rightPriceScale:{borderColor:bd,scaleMargins:{top:.03,bottom:.19}},timeScale:{borderColor:bd,rightOffset:12,timeVisible:false}});
  if(el.__ro){el.__ro.disconnect();el.__ro=null}
  if(cut){var c=W;el.__ro=new ResizeObserver(function(){if(W===c&&el.clientWidth&&el.clientHeight)c.resize(el.clientWidth,el.clientHeight+cut)});el.__ro.observe(el)}
  axisZoom(el);buildTF();buildSet(el)}
@@ -2460,13 +2460,15 @@ function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=Ligh
  MSER=MAS.map(function(m){var ls=W.addSeries(L.LineSeries,{color:m.c,lineWidth:m.w,lineStyle:m.d?L.LineStyle.LargeDashed:L.LineStyle.Solid,lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:false});var d=maSeries(b,m);ls.setData(d);return {s:ls,last:d.length?d[d.length-1].value:null,pl:null}});
  MAS.forEach(function(m,i){applyMA(i)});
  applyExt();
- var n=b.length;W.timeScale().setVisibleLogicalRange({from:Math.max(0,n-(intr?130:170)),to:n+6});
+ var n=b.length;W.timeScale().setVisibleLogicalRange({from:Math.max(0,n-(intr?130:170)),to:n+12});
  var rc=document.createElement('button');rc.type='button';rc.className='ck-rc';rc.title='Recenter chart';rc.setAttribute('aria-label','Recenter chart');
  rc.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M6 2v4.6h4.6"/></svg>';
  var wr=W,ho=$('ck-chart'),old=ho.querySelector('.ck-rc');if(old)old.remove();ho.appendChild(rc);
  rc.style.bottom=((W.timeScale().height()||26)-axCut()+32)+'px';
- rc.onclick=function(){if(W!==wr)return;W.priceScale('right').applyOptions({autoScale:true});W.timeScale().setVisibleLogicalRange({from:Math.max(0,n-(intr?130:170)),to:n+6});requestAnimationFrame(function(){requestAnimationFrame(function(){if(W===wr)W.priceScale('right').applyOptions({autoScale:false})})})};
- var w0=W;requestAnimationFrame(function(){requestAnimationFrame(function(){if(W===w0){try{W.priceScale('right').applyOptions({autoScale:false})}catch(e){}}})})}
+ rc.onclick=function(){if(W!==wr)return;W.priceScale('right').applyOptions({autoScale:true});headroom();W.timeScale().setVisibleLogicalRange({from:Math.max(0,n-(intr?130:170)),to:n+12});requestAnimationFrame(function(){requestAnimationFrame(function(){if(W===wr)W.priceScale('right').applyOptions({autoScale:false})})})};
+ var headroom=function(){var box=ho.getBoundingClientRect(),low=30;['ck-ohlc','ck-vals'].forEach(function(id){var e=$(id);if(e&&e.offsetHeight){var y=e.getBoundingClientRect().bottom-box.top;if(y<box.height*.3)low=Math.max(low,y)}});
+  var ph=ho.clientHeight-(wr.timeScale().height()||26);if(ph>0)wr.priceScale('right').applyOptions({scaleMargins:{top:Math.min(.25,(Math.max(low,38)+8)/ph),bottom:.19}})};
+ var w0=W;requestAnimationFrame(function(){requestAnimationFrame(function(){if(W===w0){try{headroom();W.priceScale('right').applyOptions({autoScale:false})}catch(e){}}})})}
 var FMP_KEY='';/* optional: paste a free key from financialmodelingprep.com to fill sector/industry when your Apps Script doesn't return them */
 var PROF={};
 function pickProf(d){var g=function(){for(var i=0;i<arguments.length;i++){var v=d[arguments[i]];if(v!=null&&v!=='')return v}return null};
@@ -3139,13 +3141,13 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
 #ck-info{display:none}
 </style>
 <script>
-(function(){var root=document.documentElement,top=document.querySelector('#pg-chart .ck-top'),tabs=document.querySelector('#pg-chart .ck-tabs'),star=document.getElementById('ck-starw'),mq=matchMedia('(orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px)');if(!top||!tabs||!star)return;
+(function(){var root=document.documentElement,top=document.querySelector('#pg-chart .ck-top'),tabs=document.querySelector('#pg-chart .ck-tabs'),star=document.getElementById('ck-starw'),mq=matchMedia('(orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px)'),mp=matchMedia('(max-width:1100px) and (orientation:portrait)');if(!top||!tabs||!star)return;
  var i=document.createElement('button');i.type='button';i.id='ck-info';i.innerHTML='<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.2"/><path d="M7 6.4v3.8M7 3.9v.1"/></svg>';i.title='About';i.setAttribute('aria-label','About this company');i.onclick=function(){document.getElementById('ck-tab-about').click()};
- function set(){var on=mq.matches&&root.classList.contains('pop-chart')&&!root.classList.contains('pop-embed');
+ function set(){var on=(mp.matches||mq.matches&&root.classList.contains('pop-chart'))&&!root.classList.contains('pop-embed');
   if(on===(star.parentNode===top))return;
-  if(on){top.insertBefore(i,document.getElementById('ck-nm').nextSibling);top.appendChild(star)}else{tabs.appendChild(star);i.remove()}
+  if(on){top.insertBefore(i,document.getElementById('ck-nm').nextSibling);if(matchMedia('(max-width:700px) and (orientation:portrait)').matches)top.insertBefore(star,i.nextSibling);else top.appendChild(star)}else{tabs.appendChild(star);i.remove()}
   requestAnimationFrame(function(){window.dispatchEvent(new Event('resize'))})}
- new MutationObserver(set).observe(root,{attributes:true,attributeFilter:['class']});mq.addEventListener('change',set);set()})();
+ new MutationObserver(set).observe(root,{attributes:true,attributeFilter:['class']});mq.addEventListener('change',set);mp.addEventListener('change',set);set()})();
 </script>
 <script>
 /* portrait: a tap on > wins over the scroll thumb's touch area lying on top of it */
@@ -3431,4 +3433,27 @@ html #wl-ov .wl-item.wl-asking{height:auto;padding:4px 0}
 html #wl-ov .wl-item.wl-asking span{color:var(--text);white-space:normal}
 html #wl-ov .wl-danger{border:1px solid var(--red);color:var(--red)}
 </style>
+<script>
+/* top bar tickers open their chart (not 5Y or CL) */
+(function(){var tb=document.getElementById('topbar');if(!tb)return;
+ tb.addEventListener('click',function(e){var d=e.target.closest('.pair>div');if(!d||!window.hmChartOpen)return;var t=d.querySelector('b').textContent.trim();if(t==='5Y'||t==='CL')return;
+  var pg=document.getElementById('pg-chart');if(!pg.hidden&&window.chartGo)window.chartGo(t);else window.hmChartOpen(t)})})();
+/* a refresh comes back to the same page and tab */
+(function(){var root=document.documentElement,K='mv-view';if(root.classList.contains('pop-embed'))return;
+ function q(s){return document.querySelector(s)}
+ function val(s,a){var e=q(s);return e?e.getAttribute(a):null}
+ window.addEventListener('pagehide',function(){var pg=[].filter.call(document.querySelectorAll('main[id^="pg-"]'),function(m){return !m.hidden})[0];if(!pg)return;
+  try{sessionStorage.setItem(K,JSON.stringify({p:pg.id.slice(3).replace('viewer','market'),m:val('#vw-tabs .tab.active','data-g'),w:val('#wtabs .tab.active','data-t'),r:val('#rstabs .rtab.active','data-t'),b:val('.sb.on','data-b'),s:q('#ck-tk').textContent.trim(),pop:root.classList.contains('pop-chart'),from:window.__ckFrom||null,y:window.scrollY}))}catch(e){}});
+ var nav=performance.getEntriesByType('navigation')[0],v=null;try{v=JSON.parse(sessionStorage.getItem(K)||'null')}catch(e){}
+ if(!v||!nav||nav.type!=='reload')return;
+ function tap(sel,a,x){var e=[].filter.call(document.querySelectorAll(sel),function(n){return n.getAttribute(a)===x})[0];if(e)e.click();return !!e}
+ setTimeout(function(){
+  if(v.w)tap('#wtabs .tab','data-t',v.w);
+  if(v.r)tap('#rstabs .rtab','data-t',v.r);
+  if(v.p==='chart'){if(v.from)window.showPage(v.from);if(v.pop&&window.hmChartOpen)window.hmChartOpen(v.s);else window.chartGo(v.s);if(v.from)window.__ckFrom=v.from}
+  else if(v.p==='breadth'){if(!tap('.sb','data-b',v.b))window.showPage('breadth')}
+  else window.showPage(v.p);
+  var n=0;(function again(){if(v.p==='market'&&v.m&&!tap('#vw-tabs .tab','data-g',v.m)&&n++<20)return setTimeout(again,250);setTimeout(function(){window.scrollTo(0,v.y||0)},250)})();
+ },60)})();
+</script>
 </body></html>
