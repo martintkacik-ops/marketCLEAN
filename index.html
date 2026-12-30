@@ -2010,7 +2010,7 @@ async function swPoll(){
   swBusy=false;setBadge(yState);
 }
 window.swActive=function(){return Date.now()-swOK<45000};
-setTimeout(swPoll,2000);setInterval(swPoll,15000);
+setTimeout(swPoll,2000);setInterval(swPoll,5000);
 // tap the LIVE label to enter or replace the key (easier than the address on tablets and phones)
 badge.style.cursor='pointer';
 badge.addEventListener('click',function(e){e.stopPropagation();
