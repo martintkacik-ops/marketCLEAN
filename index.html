@@ -2002,6 +2002,14 @@ async function swPoll(){
   swBusy=false;setBadge(yState);
 }
 setTimeout(swPoll,2000);setInterval(swPoll,15000);
+// tap the LIVE label to enter or replace the key (easier than the address on tablets and phones)
+badge.style.cursor='pointer';
+badge.addEventListener('click',function(e){e.stopPropagation();
+  var k=prompt(swKey?'Schwab key is saved. Enter a new one to replace it:':'Enter your Schwab DASH_KEY:');
+  if(!k||!(k=k.trim()))return;
+  swKey=k;try{localStorage.setItem('sw-key',k)}catch(x){}
+  swPoll().then(function(){alert(Date.now()-swOK<45000?'Connected to Schwab.':'No Schwab prices received. Check the key, or log in to Schwab again.')});
+});
 // small status next to the heat map title: green "live hh:mm:ss" while ticks are reaching the tiles, else the snapshot time
 (function(){var el=document.getElementById('hmLive');if(!el)return;setInterval(function(){var t=window.HMLIVE;
   if(t&&Date.now()-t<120000){el.style.color='var(--green)';el.textContent='\u25CF live '+new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
