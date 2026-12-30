@@ -349,3 +349,9 @@ html #wl-ov .wl-foot .wl-btn{border-width:1px;border-radius:4px}
   #ks-del[hidden]{display:none}
   #ks-del svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 }
+
+/* slide-reveal trash can: grey rounded square, same outline can as PC */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+  html #ks-del.tb{border:solid transparent;border-width:1px 4px;border-radius:9px/6px;background:color-mix(in srgb,var(--text) 22%,var(--panel)) padding-box;color:var(--text)}
+  html #ks-del.tb svg{stroke-width:1.6}
+}
