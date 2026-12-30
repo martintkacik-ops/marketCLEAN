@@ -63,7 +63,7 @@
   html.pop-chart #ks-wll td.c-pin svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;transform:rotate(45deg)}
   html.pop-chart #ks-wll tbody tr{cursor:pointer}
   html.pop-chart #ks-wll tr.on td{background:linear-gradient(var(--hover),var(--hover)),var(--panel)}
-  html.pop-chart #ks-wll tr.on td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
+  html.pop-chart #ks-wll tr.on td:first-child{box-shadow:inset 2px 0 0 var(--amber)}
   html.pop-chart #ks-wll th i{font-style:normal;margin-left:3px}
   html.pop-chart #ks-wll th button{display:inline-flex;align-items:center;justify-content:center;width:18px;height:22px;margin:-6px 0;padding:0;border:0;background:none;color:var(--amber);cursor:pointer;vertical-align:middle}
   html.pop-chart #ks-wll th button svg{width:5px;height:8px}
@@ -185,4 +185,14 @@ html #wl-ov .wl-box{box-shadow:0 0 17px 2.4px rgba(255,255,255,.45),0 7px 22px r
   #ks-del{position:absolute;z-index:6;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;border:0;border-radius:4px;background:#e5353f;color:#fff;cursor:pointer}
   #ks-del[hidden]{display:none}
   #ks-del svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}
+
+@media (min-width:1101px) and (hover:hover) and (pointer:fine){
+  /* + / - : same small square as the theme toggle */
+  html.pop-chart body #ks-wlp>#wl-add{box-sizing:border-box;width:22px;height:22px;top:8px;border:1px solid var(--border);border-radius:6px;font-size:16px}
+  html.pop-chart body #ks-wlp>#wl-add:hover{border-color:#2d2d2d}
+  /* row hover trash can: thin outline; grey square only when the mouse is on it */
+  html.pop-chart #ks-del.hv{height:25px!important;margin-top:1px;border-radius:5px;color:var(--text);background:linear-gradient(var(--hover),var(--hover)),var(--panel)}
+  html.pop-chart #ks-del.hv:hover{background:color-mix(in srgb,var(--text) 22%,var(--panel))}
+  html.pop-chart #ks-del.hv svg{width:16px;height:16px;stroke-width:1.6}
 }

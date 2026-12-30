@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=88;
+<script>var BUILD=89;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=97">
-<link rel="stylesheet" href="phone.css?v=21"><link rel="stylesheet" href="tablet.css?v=29"><link rel="stylesheet" href="pc.css?v=11"></head><body>
+<link rel="stylesheet" href="phone.css?v=21"><link rel="stylesheet" href="tablet.css?v=29"><link rel="stylesheet" href="pc.css?v=12"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><script>
@@ -3216,12 +3216,17 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
 (function(){var panel=document.getElementById('ks-wlp'),box=document.getElementById('ks-wll'),sel=panel&&panel.querySelector('#ks-sel2');
  if(!box||!sel)return;var pc=matchMedia('(min-width:1101px) and (hover:hover) and (pointer:fine)'),W=48,open=null,hov=null,d=null,block=0;
  var b=document.createElement('button');b.type='button';b.id='ks-del';b.hidden=true;
- b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg>';panel.appendChild(b);
+ var BIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg>',
+  CAN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M9 6.5V4.8q0-.8.8-.8h4.4q.8 0 .8.8v1.7M6 6.5l1.3 12.5q.1 1 1.1 1h7.2q1 0 1.1-1L18 6.5"/></svg>';
+ b.innerHTML=BIN;panel.appendChild(b);
+ new MutationObserver(function(){if(b.hidden)unlit()}).observe(b,{attributes:true,attributeFilter:['hidden']});
  function name(tr){var c=tr&&tr.querySelector('td.c-ticker');return c?c.textContent:null}
  function row(t){return [].filter.call(box.querySelectorAll('tbody tr'),function(r){return name(r)===t})[0]}
  function slide(tr,x,anim){[].forEach.call(tr.children,function(td){td.style.transition=anim?'transform .18s':'none';td.style.transform=x?'translateX('+x+'px)':''})}
  function place(tr,w,left){var r=tr.getBoundingClientRect(),p=panel.getBoundingClientRect();b.hidden=false;b.style.top=(r.top-p.top-panel.clientTop)+'px';b.style.height=r.height+'px';b.style.width=w+'px';
-  b.style.left=left?(box.getBoundingClientRect().left-p.left-panel.clientLeft)+'px':'auto';b.style.right=left?'auto':'4px';b.title='Remove '+name(tr);b.setAttribute('aria-label',b.title)}
+  b.style.left=left?(box.getBoundingClientRect().left-p.left-panel.clientLeft)+'px':'auto';b.style.right=left?'auto':'4px';b.title='Remove '+name(tr);b.setAttribute('aria-label',b.title);
+  unlit();b.classList.toggle('hv',!left);b.innerHTML=left?BIN:CAN;if(!left)tr.classList.add('hov')}
+ function unlit(){[].forEach.call(box.querySelectorAll('tr.hov'),function(r){r.classList.remove('hov')})}
  function close(){var tr=open&&row(open);if(tr)slide(tr,0,true);open=null;hov=null;b.hidden=true}
  function start(e,x,y){var tr=e.target.closest('tbody tr');if(!name(tr)||box.scrollLeft>0)return;d={t:name(tr),x:x,y:y,base:open===name(tr)?W:0,on:false,now:0}}
  function move(x,y,e){if(!d)return;var dx=x-d.x,dy=y-d.y;
