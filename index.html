@@ -350,17 +350,25 @@ const hdrC=c=>'<b>'+c[0]+'</b><span>1D &middot; 15m</span><span class="'+(c[4]<0
 /* v13: compact index cards. Sparkline uses real intraday closes when data.js provides MARKET_DATA.intra[ticker]
    (5-min = ~78 points, or 1-min = ~390), otherwise falls back to the last 26 daily closes (no time axis then). */
 const INTRA=(window.MARKET_DATA||{}).intra||{};
+const MIN1={};
 const spk=(S,i)=>{const raw=INTRA[IN[i][0]];let v,slots,ti=false;
  if(raw&&raw.length>=20){v=raw.map(x=>Array.isArray(x)?+x[x.length-1]:(x&&typeof x==='object'?+x.c:+x)).filter(isFinite);slots=v.length>100?390:78;ti=true}
  else{v=S.d.slice(-26).map(x=>x.c);slots=v.length}
- const mn=Math.min(...v),mx=Math.max(...v),Y=y=>40-(y-mn)/((mx-mn)||1)*37,d=v.map((y,k)=>(k?'L':'M')+(k/(slots-1)*100).toFixed(2)+' '+Y(y).toFixed(1)).join(' '),xe=((v.length-1)/(slots-1)*100).toFixed(2);
+ let xs=v.map((y,k)=>k);const L=MIN1[IN[i][0]];
+ if(L){const st=ti&&v.length>100?1:5,ms=Object.keys(L.p).map(Number).sort((a,b)=>a-b),last=ms[ms.length-1];
+  let base=ti?v.map((y,k)=>[k*st,y]):[];if(base.length&&base[base.length-1][0]>last+15)base=[];
+  const pts=base.filter(p=>p[0]<ms[0]).concat(ms.map(m=>[m,L.p[m]]));xs=pts.map(p=>p[0]);v=pts.map(p=>p[1]);slots=390;ti=true}
+ const mn=Math.min(...v),mx=Math.max(...v),Y=y=>40-(y-mn)/((mx-mn)||1)*37,d=v.map((y,k)=>(k?'L':'M')+(xs[k]/(slots-1)*100).toFixed(2)+' '+Y(y).toFixed(1)).join(' '),xe=(xs[xs.length-1]/(slots-1)*100).toFixed(2);
  const ax=ti?[['10',.5],['12',2.5],['2',4.5],['4',6.5]].map(([t,hr],j)=>'<span style="left:'+(hr*60/390*100)+'%"'+(j===3?' class="e"':'')+'>'+t+'</span>').join(''):'';
- return'<svg class="sp" viewBox="0 0 100 43" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".5"/><stop offset=".15" stop-color="currentColor" stop-opacity=".33"/><stop offset=".3" stop-color="currentColor" stop-opacity=".19"/><stop offset=".5" stop-color="currentColor" stop-opacity=".08"/><stop offset=".72" stop-color="currentColor" stop-opacity=".025"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L'+xe+' 43 L0 43Z" fill="url(#sg'+i+')"/><line x1="0" x2="100" y1="42.5" y2="42.5" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="ax">'+ax+'</div>'};
+ return'<svg class="sp" viewBox="0 0 100 43" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".5"/><stop offset=".15" stop-color="currentColor" stop-opacity=".33"/><stop offset=".3" stop-color="currentColor" stop-opacity=".19"/><stop offset=".5" stop-color="currentColor" stop-opacity=".08"/><stop offset=".72" stop-color="currentColor" stop-opacity=".025"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L'+xe+' 43 L'+(xs[0]/(slots-1)*100)+' 43Z" fill="url(#sg'+i+')"/><line x1="0" x2="100" y1="42.5" y2="42.5" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><div class="ax">'+ax+'</div>'};
 function paintH(){document.getElementById('hcharts').innerHTML=CH.map((c,i)=>{const cl=c[4]<0?'neg':'pos';return'<div class="hcell ch" data-i="'+i+'"><div class="tx"><div class="tk">'+c[0]+' <i class="tri '+cl+'">'+(c[4]<0?'\u25BC':'\u25B2')+'</i></div><div class="pri">'+c[3].toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</div><div class="pcg '+cl+'">'+(c[5]<0?'-':'+')+Math.abs(c[5]).toFixed(2)+'%</div></div><div class="cv '+cl+'">'+spk(SER[i],i)+'</div></div>'}).join('');}
 paintH();
 /* live prices on the index cards; the sparkline itself is built from data.js only */
 window.sparkLive=function(m){var hit=false;
   CH.forEach(function(c){var u=m.get(c[0]);if(!u||!(u.p>0))return;hit=true;
+   var t=u.t>1e11?+u.t:u.t*1000;
+   if(Math.abs(Date.now()-t)<180000&&inRTH(t,959)){var k=etClock(t),day=new Date(t).toDateString();
+    if(!MIN1[c[0]]||MIN1[c[0]].day!==day)MIN1[c[0]]={day:day,p:{}};MIN1[c[0]].p[k.min-570]=u.p}
    c[3]=u.p;if(u.cp!=null){c[5]=u.cp;c[4]=u.p-u.p/(1+u.cp/100);c[2]=u.p-c[4]}});
   if(hit)paintH()};
 let cur=-1;const fN=v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),fV=v=>v>=1e9?(v/1e9).toFixed(2)+'B':(v/1e6).toFixed(2)+'M',sg=v=>(v>0?'+':'')+v.toFixed(2)+'%';
@@ -2237,7 +2245,7 @@ function buildSet(el){var g=document.createElement('button');g.type='button';g.c
   /* inside the pop-up, taps on its top bar or backdrop close the menus too */
   if(window.parent!==window)try{var pd=window.parent.document;pd.addEventListener('pointerdown',shut,true);window.addEventListener('pagehide',function(){pd.removeEventListener('pointerdown',shut,true)})}catch(e){}}}
 var STY='candles';try{STY=localStorage.getItem('ckstyle')==='bars'?'bars':'candles'}catch(e){}
-var TF='1d',DAILY=null,TFS=['1w','1d','4h','1h','30m','15m','5m'],IVMAP={'5m':['5m',30],'15m':['15m',55],'30m':['30m',55],'1h':['1h',180],'4h':['1h',360]};
+var TF='1d',DAILY=null,TFS=['1w','1d','4h','1h','30m','15m','5m'],IVMAP={'5m':['5m',15],'15m':['15m',15],'30m':['30m',15],'1h':['1h',180],'4h':['1h',360]};
 var NYF=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'});
 function nyShift(t){var p={};NYF.formatToParts(new Date(t*1000)).forEach(function(x){p[x.type]=+x.value});return Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)/1000}
 function normIV(a){var o=[];for(var i=0;i<a.length;i++){var x=a[i],t=null;
@@ -2428,10 +2436,10 @@ function chart(s){if(W){try{W.remove()}catch(e){}W=null}var el=$('ck-chart');el.
  axisZoom(el);buildTF();buildSet(el)}
 /* grey blocks behind pre-market and after-hours candles (times are New York wall clock); same fill as the rectangle tool */
 function shadeExt(chart,series,b){
- var mid=TF==='4h'?7200:0,ext=b.map(function(x){var m=(x.date+mid)%86400;return m<34200||m>=57600});
+ var mid=TF==='4h'?7200:0,isExt=function(x){var m=(x.date+mid)%86400;return m<34200||m>=57600};
  function draw(target){if(!SHON)return;target.useMediaCoordinateSpace(function(o){var c=o.context,ts=chart.timeScale(),half=ts.options().barSpacing/2,from=null,to=null;
   c.fillStyle=document.documentElement.getAttribute('data-theme')==='light'?'rgba(0,0,0,.055)':'rgba(255,255,255,.055)';
-  for(var i=0;i<=b.length;i++){var x=i<b.length&&ext[i]?ts.timeToCoordinate(b[i].date):null;
+  for(var i=0;i<=b.length;i++){var x=i<b.length&&isExt(b[i])?ts.timeToCoordinate(b[i].date):null;
    if(x!=null){if(from===null)from=x-half;to=x+half}else if(from!==null){c.fillRect(from,0,to-from,o.mediaSize.height);from=null}}})}
  var view={zOrder:function(){return 'bottom'},renderer:function(){return {draw:draw}}};
  series.attachPrimitive({attached:function(p){SHUP=p.requestUpdate},paneViews:function(){return [view]}})}
@@ -2585,7 +2593,8 @@ function liveTick(s,u,ph){
  if(ph){ // pre / after hours: move against the last regular close
   var l=LD.bars[LD.bars.length-1];
   if((ph==='post')!==(l.date===today()))return;
-  paintAH(u.p,(u.p/l.close-1)*100,ph);return}
+  paintAH(u.p,(u.p/l.close-1)*100,ph);
+  if(W&&W.__cs&&W.__sym===cur&&STEP[W.__tf])liveIntra(u.p);return}
  if(Date.now()-lastTick<1000)return;lastTick=Date.now();
  liveBar(u.p);redraw()}
 window.CK_LIVE={symbol:function(){return pg.hidden?null:(cur||null)},tick:liveTick};
