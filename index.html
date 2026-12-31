@@ -1,4 +1,11 @@
 <!doctype html><html lang="en"><head><script>if(/[?&]pop=/.test(location.search)){document.documentElement.className+=' pop-embed pop-wait';if(/[?&]bare=1/.test(location.search))document.documentElement.className+=' pop-bare';try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mp-theme')||'dark')}catch(e){}}</script>
+<script>/* refresh on another page: stay blank until it is restored, so Home does not flash */
+(function(){try{var r=document.documentElement,n=performance.getEntriesByType('navigation')[0],v=JSON.parse(sessionStorage.getItem('mv-view')||'null');
+ if(r.classList.contains('pop-embed')||!n||n.type!=='reload'||!v||v.p==='home')return;
+ var t=localStorage.getItem('mp-theme');if(t)r.setAttribute('data-theme',t);
+ r.classList.add('mv-restoring');setTimeout(function(){r.classList.remove('mv-restoring')},5000)}catch(e){}})();</script>
+<style>html.mv-restoring body{opacity:0!important}</style>
+
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
@@ -2554,7 +2561,7 @@ function rsPane(b,vs,vl){var wr=W,sym=cur,tf=TF,ho=$('ck-chart'),ser=null,run=0;
  function show(){if(W!==wr)return;var id=++run,vol=PANE==='vol'||PANE==='both',rs=PANE==='rs'||PANE==='both';
   btn.forEach(function(x){var on=x.m===PANE;x.setAttribute('aria-pressed',on);x.style.cssText='padding:2px 8px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:'+(on?'#5478e4':'var(--panel)')+';color:'+(on?'#fff':'var(--text)')});
   vs.applyOptions({visible:vol,color:'#089981'});if(vl)vl.applyOptions({visible:vol});
-  window.__pb=vol||rs?.27:.06;W.priceScale('right').applyOptions({scaleMargins:{top:W.priceScale('right').options().scaleMargins.top,bottom:window.__pb}});
+  window.__pb=.27;W.priceScale('right').applyOptions({scaleMargins:{top:W.priceScale('right').options().scaleMargins.top,bottom:window.__pb}});
   W.priceScale('vol').applyOptions({scaleMargins:{top:.77,bottom:0}});
   if(ser){W.removeSeries(ser);ser=null}lab.textContent='';
   if(!rs)return;
@@ -3592,6 +3599,7 @@ html #wl-ov .wl-danger{border:1px solid var(--red);color:var(--red)}
   if(v.p==='chart'){if(v.from)window.showPage(v.from);if(v.pop&&window.hmChartOpen)window.hmChartOpen(v.s);else window.chartGo(v.s);if(v.from)window.__ckFrom=v.from}
   else if(v.p==='breadth'){if(!tap('.sb','data-b',v.b))window.showPage('breadth')}
   else window.showPage(v.p);
+  root.classList.remove('mv-restoring');
   var n=0;(function again(){if(v.p==='market'&&v.m&&!tap('#vw-tabs .tab','data-g',v.m)&&n++<20)return setTimeout(again,250);setTimeout(function(){window.scrollTo(0,v.y||0)},250)})();
  },60)})();
 </script>
@@ -3613,9 +3621,6 @@ html #wl-ov .wl-newrow button{display:flex;align-items:center;justify-content:ce
 html.ck-tools .ck-rssw button{display:none!important}
 </style>
 <style>
-/* + / - watchlist button: amber ring so it can be seen */
-html body #pg-chart#pg-chart h3.ck-kst>#ks-add#ks-add,html body #ks-wlp#ks-wlp>#wl-add#wl-add{box-sizing:border-box;width:24px;height:24px;padding:0;align-items:center;justify-content:center;border:1.5px solid var(--amber);border-radius:50%;background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber);font-size:18px;font-weight:600;line-height:1}
-@media (max-width:1100px) and (orientation:portrait){html body #pg-chart#pg-chart h3.ck-kst>#ks-add#ks-add{display:flex}}
 /* landscape tablet / PC: never a + / - with Key Stats */
 @media (orientation:landscape){#ks-add#ks-add,#pg-chart .ck-grid:not(.wl) #wl-add#wl-add,#pg-chart .ck-grid.min #wl-add#wl-add{display:none!important}}
 /* phone portrait: Vol and RS sit left of the dividing line in the Key Stats header */
