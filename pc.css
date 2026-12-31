@@ -193,6 +193,6 @@ html #wl-ov .wl-box{box-shadow:0 0 17px 2.4px rgba(255,255,255,.45),0 7px 22px r
   html.pop-chart body #ks-wlp>#wl-add:hover{border-color:#2d2d2d}
   /* row hover trash can: thin outline; grey square only when the mouse is on it */
   html.pop-chart #ks-del.hv{height:25px!important;margin-top:1px;border-radius:5px;color:var(--text);background:linear-gradient(var(--hover),var(--hover)),var(--panel)}
-  html.pop-chart #ks-del.hv:hover{background:color-mix(in srgb,var(--text) 22%,var(--panel))}
+  html.pop-chart #ks-del.hv:hover{border:1px solid transparent;background-clip:padding-box!important;background:color-mix(in srgb,var(--text) 22%,var(--panel))}
   html.pop-chart #ks-del.hv svg{width:16px;height:16px;stroke-width:1.6}
 }

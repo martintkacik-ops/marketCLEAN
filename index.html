@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=93;
+<script>var BUILD=94;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=99">
-<link rel="stylesheet" href="phone.css?v=21"><link rel="stylesheet" href="tablet.css?v=34"><link rel="stylesheet" href="pc.css?v=12"></head><body>
+<link rel="stylesheet" href="phone.css?v=21"><link rel="stylesheet" href="tablet.css?v=34"><link rel="stylesheet" href="pc.css?v=13"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><script>
@@ -3248,6 +3248,7 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   function width(k){return k==='pin'?22:k==='ticker'?58:k==='name'?(names?150:34):k==='day'?68:/^rs/.test(k)?48:64}
   function draw(){if(mode!=='wl'||min||!mq.matches||pg.hidden)return;
     var h=chart.offsetHeight+'px';if(panel.style.height!==h)panel.style.height=h;
+    key=get('wl-sort');asc=get('wl-asc')!=='0';
     var k=list(),a=lists(),titles=a.map(function(x){return (window.WN&&WN[x])||x}),rows=wOrd(k),cur=tt.textContent.trim().toUpperCase();
     var cs=cols(),tmp=document.createElement('tbody');tmp.innerHTML=wRowsHTML(rows,k);
     var n=JSON.stringify([k,titles,cur,names,key,asc,pick,PINS[k],cs.map(function(c){return c.k}),tmp.innerHTML]);if(n===sig)return;sig=n;
@@ -3264,7 +3265,7 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
     var hr=el('tr','',el('thead','',tb));
     all.forEach(function(c){var th=el('th','',hr);th.className='c-'+c.k;if(c.k==='pin')return;th.textContent=c.k==='name'?(names?'Name':'N'):c.label;
       if(key===c.k)el('i','',th).textContent=asc?'\u25b2':'\u25bc';
-      th.onclick=function(){asc=key===c.k?!asc:c.k==='ticker'||c.k==='name';key=c.k;draw()};
+      th.onclick=function(){asc=key===c.k?!asc:c.k==='ticker'||c.k==='name';key=c.k;put('wl-sort',key);put('wl-asc',asc?'1':'0');wkey=key;wasc=asc;wrender();draw()};
       if(c.k==='name'){var b=el('button','',th);b.setAttribute('aria-label',names?'Hide names':'Show names');
         b.innerHTML='<svg viewBox="7 3 11 18" aria-hidden="true"><path d="'+(names?'M16 5l-7 7 7 7':'M9 5l7 7-7 7')+'" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         b.onclick=function(e){e.stopPropagation();names=!names;put('ks-names',names?'1':'0');draw()}}});
