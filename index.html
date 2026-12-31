@@ -2489,7 +2489,7 @@ function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=Ligh
  var UP='#37a57a',DN=(getComputedStyle(document.documentElement).getPropertyValue('--red')||'').trim();DN='#c2303c';
  var intr=typeof b[0].date==='number';W.applyOptions({timeScale:{timeVisible:intr,secondsVisible:false}});
  var pop=document.documentElement.classList.contains('pop-embed'),CU=UP,CD=DN;
- var cs=curSty()==='bars'?W.addSeries(L.BarSeries,{upColor:CU,downColor:CD,thinBars:false}):W.addSeries(L.CandlestickSeries,{upColor:CU,downColor:CD,borderVisible:false,wickUpColor:CU,wickDownColor:CD});
+ var cs=curSty()==='bars'?W.addSeries(L.BarSeries,{upColor:'#089981',downColor:'#f23645',thinBars:false}):W.addSeries(L.CandlestickSeries,{upColor:'#089981',downColor:'#f23645',borderVisible:false,wickUpColor:'#089981',wickDownColor:'#f23645'});
  cs.setData(b.map(function(x){return {time:x.date,open:x.open,high:x.high,low:x.low,close:x.close}}));
  if(intr)shadeExt(W,cs,b);
  drawInit(W,cs,b,cur,$('ck-chart'));
@@ -3124,7 +3124,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
   nb.style.left=col.style.left;nb.style.width=col.offsetWidth+'px'}
  function pick(x){window.chartGo(x);setTimeout(draw,0)}
  function step(d){var t=ticks();if(!t.length)return;var i=t.indexOf(cur());pick(t[i<0?0:(i+d+t.length)%t.length])}
- function setEye(v){eyeOn=v;card.classList.toggle('ks-on',v);eye.classList.toggle('on',v);eye.setAttribute('aria-pressed',String(v));sig='';vis();window.dispatchEvent(new Event('resize'));if(window.ksStats)window.ksStats();if(v)draw()}
+ function setEye(v){eyeOn=v;put('ks-eye-on',v?'1':'0');card.classList.toggle('ks-on',v);eye.classList.toggle('on',v);eye.setAttribute('aria-pressed',String(v));sig='';vis();window.dispatchEvent(new Event('resize'));if(window.ksStats)window.ksStats();if(v)draw()}
  eye.onclick=function(){setEye(!eyeOn)};
  sel.onclick=function(e){e.stopPropagation();if(menu.classList.toggle('on')){menu.textContent='';keys().forEach(function(k){var b=el('button','',menu);b.textContent=name(k);if(k===list())b.className='on';b.onclick=function(){put('ks-list',k);menu.classList.remove('on');if(eyeOn)draw();else setEye(true)}});
    var r=ch.getBoundingClientRect();menu.style.left=Math.max(4,r.left)+'px';menu.style.top=Math.max(8,Math.min(r.top+r.height/2,innerHeight-menu.offsetHeight-8))+'px'}};
@@ -3137,7 +3137,9 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
  new MutationObserver(vis).observe(pg,{attributes:true,attributeFilter:['hidden']});
  new MutationObserver(function(){if(!pg.hidden)draw()}).observe(tt,{childList:true,characterData:true,subtree:true});
  if(window.ResizeObserver)new ResizeObserver(function(){if(!pg.hidden)draw()}).observe(ch);
- window.addEventListener('resize',function(){menu.classList.remove('on');if(!pg.hidden)draw()});vis()})();
+ window.addEventListener('resize',function(){menu.classList.remove('on');if(!pg.hidden)draw()});
+ /* portrait tablet: the list is on unless it was switched off with the eye; phone keeps its last choice */
+ var saved=get('ks-eye-on');if(saved==='1'||(saved===null&&matchMedia('(min-width:701px) and (max-width:1100px) and (orientation:portrait)').matches))setEye(true);else vis()})();
 </script>
 <script>
 /* Key Stats: leveraged ETFs for the charted ticker (LETF column data first, then fund names in us-etfs.json) */
