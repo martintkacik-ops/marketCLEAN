@@ -3528,5 +3528,10 @@ html #wl-ov .wl-new[hidden],html #wl-ov .wl-newrow[hidden]{display:none}
 html #wl-ov .wl-newrow{display:flex;align-items:center;flex:none;box-sizing:border-box;overflow:hidden}
 html #wl-ov .wl-newrow input{flex:1;min-width:0;width:100%;margin:0;border:0;background:transparent;color:var(--text);height:100%;box-sizing:border-box;padding:0 8px;font-size:16px;outline:0}
 html #wl-ov .wl-newrow button{flex:none;width:36px;height:100%;margin:0;padding:0;border:0;background:none;color:var(--amber);font-size:22px;font-weight:800;cursor:pointer}
+html #wl-ov .wl-newrow{align-items:stretch;border-color:var(--border)!important}
+html #wl-ov .wl-newrow{transition:border-color .15s,box-shadow .15s}
+html #wl-ov .wl-newrow:focus-within{border-color:var(--blue)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+html #wl-ov .wl-newrow input{height:100%!important;min-height:0!important;margin:0!important;padding:0 8px!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;background:transparent!important}
+html #wl-ov .wl-newrow button{display:flex;align-items:center;justify-content:center;height:auto;min-height:0;line-height:1}
 </style>
 </body></html>
