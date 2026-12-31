@@ -3399,7 +3399,16 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   var sub=el('div','wl-sub',m);el('b','',sub,'Watchlists');el('b','',sub,'Managed watchlist');
   var cols=el('div','wl-cols',m),left=el('div','wl-left',cols),body=el('div','wl-body',cols);
   var mk=el('button','wl-new',left,'+ Create New Watchlist'),nw1=el('div','wl-newrow',left),nn=el('input','',nw1),go=el('button','',nw1,'+');nn.placeholder='List name';nn.maxLength=30;nn.setAttribute('aria-label','New watchlist name');go.type='button';go.setAttribute('aria-label','Create watchlist');nw1.hidden=true;
-  mk.onclick=function(){mk.hidden=true;nw1.hidden=false;body.classList.add('wl-blank');nn.focus()};
+  mk.onclick=function(){var w=mk.offsetWidth,h=mk.offsetHeight,c=getComputedStyle(mk);
+   Object.assign(nw1.style,{width:w+'px',height:h+'px',margin:c.margin,border:c.border,borderRadius:c.borderRadius,alignSelf:c.alignSelf});
+   mk.hidden=true;nw1.hidden=false;blank();nn.focus()};
+  /* hide the old list's details; labels, fields and buttons stay, inactive until + */
+  function blank(){body.querySelectorAll('.wl-mng .wl-cur,.wl-dn').forEach(function(x){x.textContent=''});
+   body.querySelectorAll('input').forEach(function(x){if(x.type!=='file')x.value=''});
+   body.querySelectorAll('.wl-tk,.wl-sug,.wl-msg').forEach(function(x){x.textContent=''});
+   body.querySelectorAll('.wl-ask').forEach(function(x){x.hidden=true});
+   body.querySelectorAll('label').forEach(function(x){x.textContent=x.textContent.replace(/ \(\d+\)$/,'')});
+   list.querySelectorAll('.cur').forEach(function(x){x.classList.remove('cur')});body.inert=true}
   function create(){var v=nn.value.trim();if(!v){nn.focus();return}var k='L'+Date.now();wdata[k]=[];WN[k]=v;put('mp-wl-names',WN);saveIds();wSave(k);addButtons(k);id=k;select(k);draw('Created '+v)}
   go.onclick=create;
   nn.onkeydown=function(e){if(e.key==='Enter')create();else if(e.key==='Escape'){e.stopPropagation();draw()}};
@@ -3516,9 +3525,8 @@ html #wl-ov .wl-danger{border:1px solid var(--red);color:var(--red)}
 </script>
 <style>
 html #wl-ov .wl-new[hidden],html #wl-ov .wl-newrow[hidden]{display:none}
-html #wl-ov .wl-newrow{display:flex;align-items:center;flex:none;border:1px solid var(--amber);border-radius:8px;overflow:hidden}
-html #wl-ov .wl-newrow input{flex:1;min-width:0;width:100%;margin:0;border:0;background:transparent;color:var(--text);padding:8px;font-size:16px;outline:0}
-html #wl-ov .wl-newrow button{flex:none;width:36px;height:36px;margin:0;padding:0;border:0;background:none;color:var(--amber);font-size:22px;font-weight:800;cursor:pointer}
-html #wl-ov .wl-body.wl-blank>*{visibility:hidden}
+html #wl-ov .wl-newrow{display:flex;align-items:center;flex:none;box-sizing:border-box;overflow:hidden}
+html #wl-ov .wl-newrow input{flex:1;min-width:0;width:100%;margin:0;border:0;background:transparent;color:var(--text);height:100%;box-sizing:border-box;padding:0 8px;font-size:16px;outline:0}
+html #wl-ov .wl-newrow button{flex:none;width:36px;height:100%;margin:0;padding:0;border:0;background:none;color:var(--amber);font-size:22px;font-weight:800;cursor:pointer}
 </style>
 </body></html>
