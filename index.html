@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=94;
+<script>var BUILD=95;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -2509,6 +2509,7 @@ function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=Ligh
   W.__va=function(){var va=[],sm=0;vb.forEach(function(x,i){sm+=+x.volume;if(i>=VN)sm-=+vb[i-VN].volume;if(i>=VN-1)va.push({time:x.date,value:sm/VN})});vl.setData(va)};W.__va()}
  W.__vol=function(){setVol();if(W.__va)W.__va();W.__show()};
  MB=b;mkMA();
+ rsPane(b,vs,typeof vl!=='undefined'?vl:null);
  applyExt();
  var n=b.length;W.timeScale().setVisibleLogicalRange({from:Math.max(0,n-(intr?130:170)),to:n+12});
  var rc=document.createElement('button');rc.type='button';rc.className='ck-rc';rc.title='Recenter chart';rc.setAttribute('aria-label','Recenter chart');
@@ -2517,9 +2518,59 @@ function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=Ligh
  rc.style.bottom=((W.timeScale().height()||26)-axCut()+32)+'px';
  rc.onclick=function(){if(W!==wr)return;W.priceScale('right').applyOptions({autoScale:true});headroom();W.timeScale().setVisibleLogicalRange({from:Math.max(0,n-(intr?130:170)),to:n+12});requestAnimationFrame(function(){requestAnimationFrame(function(){if(W===wr)W.priceScale('right').applyOptions({autoScale:false})})})};
  var headroom=function(){var box=ho.getBoundingClientRect(),low=30;['ck-ohlc','ck-vals'].forEach(function(id){var e=$(id);if(e&&e.offsetHeight){var y=e.getBoundingClientRect().bottom-box.top;if(y<box.height*.3)low=Math.max(low,y)}});
-  var ph=ho.clientHeight-(wr.timeScale().height()||26);if(ph>0)wr.priceScale('right').applyOptions({scaleMargins:{top:Math.min(.25,(Math.max(low,38)+8)/ph),bottom:.19}})};
+  var ph=ho.clientHeight-(wr.timeScale().height()||26);if(ph>0)wr.priceScale('right').applyOptions({scaleMargins:{top:Math.min(.25,(Math.max(low,38)+8)/ph),bottom:window.__pb||.19}})};
  try{headroom()}catch(e){}
  var w0=W;requestAnimationFrame(function(){requestAnimationFrame(function(){if(W===w0){try{headroom();W.priceScale('right').applyOptions({autoScale:false})}catch(e){}}})})}
+/* RS vs SPY strip: Vol | RS | Both */
+var PANE='vol';try{PANE=localStorage.getItem('ckpane')||'vol'}catch(e){}
+var RSC={};
+function rsLong(s){var c=RSC[s];if(c&&Date.now()-c.t<6e5)return c.p;
+ var p=fetch(APPS+'?symbol='+encodeURIComponent(s)+'&days=800',{cache:'no-store',signal:AbortSignal.timeout(15000)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){if(!d.bars||!d.bars.length)throw new Error('no bars');return d.bars});
+ RSC[s]={t:Date.now(),p:p};p.catch(function(){delete RSC[s]});return p}
+function rsData(b,sym,tf){
+ if(tf==='1d'||tf==='1w')return Promise.all([rsLong(sym),rsLong('SPY')]).then(function(a){
+  var m={};a[0].concat(DAILY).forEach(function(x){m[x.date]=x});
+  var st=Object.keys(m).sort().map(function(k){return m[k]});
+  return tf==='1w'?[weekly(st),weekly(a[1])]:[st,a[1]]});
+ var iv=IVMAP[tf];return barsIV('SPY',iv[0],iv[1]).then(function(x){return [b,tf==='4h'?agg4h(x):x]})}
+function rsCalc(st,spy,tf){var m={},o=[];spy.forEach(function(x){m[x.date]=x.close});
+ st.forEach(function(x){if(m[x.date])o.push({time:x.date,value:x.close/m[x.date]*100,high:x.high})});
+ var e=o.length?o[0].value:0,W1=tf==='1w',N=W1?[52,26,13]:tf==='1d'?[252,126,63]:[];
+ o.forEach(function(x,i){var av;if(W1){var q=o.slice(Math.max(0,i-9),i+1);av=q.reduce(function(t,v){return t+v.value},0)/q.length}else{e+=(x.value-e)*2/22;av=e}
+  x.up=x.value>=av;x.mk=null;
+  N.some(function(n,k){if(i<n)return false;var r=-Infinity,h=-Infinity;for(var j=i-n;j<i;j++){r=Math.max(r,o[j].value);h=Math.max(h,o[j].high)}
+   if(x.value<=r)return false;x.mk={k:k,c:x.high>h?'#0e93a8':'#9c36b5'};return true})});
+ return o}
+function rsMarks(chart,series,pts){var view={renderer:function(){return {draw:function(tg){tg.useMediaCoordinateSpace(function(s){var c=s.context,ts=chart.timeScale();c.save();c.lineWidth=2;
+ pts.forEach(function(p){if(!p.mk)return;var x=ts.timeToCoordinate(p.time),y=series.priceToCoordinate(p.value);if(x==null||y==null)return;c.fillStyle=c.strokeStyle=p.mk.c;c.beginPath();
+  if(p.mk.k===0){c.arc(x,y,3,0,7);c.fill()}else{c.moveTo(x-4,y);c.lineTo(x+4,y);if(p.mk.k===1){c.moveTo(x,y-4);c.lineTo(x,y+4)}c.stroke()}});c.restore()})}}}};
+ series.attachPrimitive({paneViews:function(){return [view]}})}
+function rsPane(b,vs,vl){var wr=W,sym=cur,tf=TF,ho=$('ck-chart'),ser=null,run=0;
+ var old=ho.querySelector('.ck-rssw');if(old)old.remove();
+ var el=document.createElement('div');el.className='ck-rssw';el.style.cssText='position:absolute;left:6px;bottom:calc(26px + (100% - 26px) * .25);z-index:6;display:flex;gap:4px;align-items:center;font:11px Inter,sans-serif;color:var(--muted)';
+ var btn=[['vol','Vol'],['rs','RS'],['both','Both']].map(function(m){var x=document.createElement('button');x.type='button';x.textContent=m[1];x.onpointerdown=function(e){e.stopPropagation()};
+  x.onclick=function(e){e.stopPropagation();PANE=m[0];try{localStorage.setItem('ckpane',PANE)}catch(_){}show()};x.m=m[0];el.appendChild(x);return x});
+ var lab=document.createElement('span');el.appendChild(lab);ho.appendChild(el);
+ function show(){if(W!==wr)return;var id=++run,vol=PANE!=='rs',rs=PANE!=='vol';
+  btn.forEach(function(x){var on=x.m===PANE;x.setAttribute('aria-pressed',on);x.style.cssText='padding:2px 8px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:'+(on?'#5478e4':'var(--panel)')+';color:'+(on?'#fff':'var(--text)')});
+  vs.applyOptions({visible:vol,color:'#089981'});if(vl)vl.applyOptions({visible:vol});
+  window.__pb=.27;W.priceScale('right').applyOptions({scaleMargins:{top:W.priceScale('right').options().scaleMargins.top,bottom:.27}});
+  W.priceScale('vol').applyOptions({scaleMargins:{top:.77,bottom:0}});
+  if(ser){W.removeSeries(ser);ser=null}lab.textContent='';
+  if(!rs)return;
+  if(sym==='SPY'){lab.textContent='RS vs SPY is flat for SPY';return}
+  lab.textContent='Loading RS\u2026';
+  rsData(b,sym,tf).then(function(a){if(W!==wr||id!==run)return;
+   var all=rsCalc(a[0],a[1],tf),have={};b.forEach(function(x){have[x.date]=1});
+   var pts=all.filter(function(p){return have[p.time]});if(!pts.length){lab.textContent='No matching SPY data';return}
+   ser=W.addSeries(LightweightCharts.LineSeries,{priceScaleId:'rs',lineWidth:2,lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:false});
+   W.priceScale('rs').applyOptions({scaleMargins:{top:.77,bottom:.02}});
+   ser.setData(pts.map(function(p,i){return {time:p.time,value:p.value,color:(pts[i+1]||p).up?'#5478e4':'#c92a4b'}}));
+   rsMarks(W,ser,pts);
+   var need=tf==='1w'?53:tf==='1d'?253:0;
+   lab.textContent='RS vs SPY '+pts[pts.length-1].value.toFixed(2)+(all.length<need?' \u00b7 short history':'');
+  }).catch(function(e){if(W===wr&&id===run)lab.textContent='RS unavailable: '+e.message})}
+ show()}
 var FMP_KEY='';/* optional: paste a free key from financialmodelingprep.com to fill sector/industry when your Apps Script doesn't return them */
 var PROF={};
 function pickProf(d){var g=function(){for(var i=0;i<arguments.length;i++){var v=d[arguments[i]];if(v!=null&&v!=='')return v}return null};
