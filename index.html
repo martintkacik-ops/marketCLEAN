@@ -2486,7 +2486,7 @@ function shadeExt(chart,series,b){
  var view={zOrder:function(){return 'bottom'},renderer:function(){return {draw:draw}}};
  series.attachPrimitive({attached:function(p){SHUP=p.requestUpdate},paneViews:function(){return [view]}})}
 function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=LightweightCharts;
- var UP='#37a57a',DN=(getComputedStyle(document.documentElement).getPropertyValue('--red')||'').trim();DN='#c2303c';
+ var UP='#089981',DN=(getComputedStyle(document.documentElement).getPropertyValue('--red')||'').trim();DN='#f23645';
  var intr=typeof b[0].date==='number';W.applyOptions({timeScale:{timeVisible:intr,secondsVisible:false}});
  var pop=document.documentElement.classList.contains('pop-embed'),CU=UP,CD=DN;
  var cs=curSty()==='bars'?W.addSeries(L.BarSeries,{upColor:CU,downColor:CD,thinBars:false}):W.addSeries(L.CandlestickSeries,{upColor:CU,downColor:CD,borderVisible:false,wickUpColor:CU,wickDownColor:CD});
