@@ -3398,9 +3398,11 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
   var head=el('div','wl-head',m);var ht=el('b','wl-title',head,'Watchlists edit');el('span','wl-count',ht,'('+keys().length+')');var x=el('button','wl-x',head,'\u00d7');x.setAttribute('aria-label','Close');x.onclick=close;
   var sub=el('div','wl-sub',m);el('b','',sub,'Watchlists');el('b','',sub,'Managed watchlist');
   var cols=el('div','wl-cols',m),left=el('div','wl-left',cols),body=el('div','wl-body',cols);
-  var mk=el('button','wl-new',left,'+ Create New Watchlist'),nn=el('input','',left);nn.placeholder='List name, then Enter';nn.maxLength=30;nn.hidden=true;
-  mk.onclick=function(){nn.hidden=!nn.hidden;if(!nn.hidden)nn.focus()};
-  nn.onkeydown=function(e){var v=nn.value.trim();if(e.key!=='Enter'||!v)return;var k='L'+Date.now();wdata[k]=[];WN[k]=v;put('mp-wl-names',WN);saveIds();wSave(k);addButtons(k);id=k;select(k);draw('Created '+v)};
+  var mk=el('button','wl-new',left,'+ Create New Watchlist'),nw1=el('div','wl-newrow',left),nn=el('input','',nw1),go=el('button','',nw1,'+');nn.placeholder='List name';nn.maxLength=30;nn.setAttribute('aria-label','New watchlist name');go.type='button';go.setAttribute('aria-label','Create watchlist');nw1.hidden=true;
+  mk.onclick=function(){mk.hidden=true;nw1.hidden=false;body.classList.add('wl-blank');nn.focus()};
+  function create(){var v=nn.value.trim();if(!v){nn.focus();return}var k='L'+Date.now();wdata[k]=[];WN[k]=v;put('mp-wl-names',WN);saveIds();wSave(k);addButtons(k);id=k;select(k);draw('Created '+v)}
+  go.onclick=create;
+  nn.onkeydown=function(e){if(e.key==='Enter')create();else if(e.key==='Escape'){e.stopPropagation();draw()}};
   var find=el('input','wl-find',left);find.placeholder='Search\u2026';
   var list=el('div','wl-list',left);
   keys().forEach(function(k){var r=el('button','wl-item'+(k===id?' cur':''),list);el('span','',r,nm(k));el('em','',r,'('+wdata[k].length+')');r.onclick=function(){id=k;select(k);draw()}});
@@ -3512,4 +3514,11 @@ html #wl-ov .wl-danger{border:1px solid var(--red);color:var(--red)}
   var n=0;(function again(){if(v.p==='market'&&v.m&&!tap('#vw-tabs .tab','data-g',v.m)&&n++<20)return setTimeout(again,250);setTimeout(function(){window.scrollTo(0,v.y||0)},250)})();
  },60)})();
 </script>
+<style>
+html #wl-ov .wl-new[hidden],html #wl-ov .wl-newrow[hidden]{display:none}
+html #wl-ov .wl-newrow{display:flex;align-items:center;flex:none;border:1px solid var(--amber);border-radius:8px;overflow:hidden}
+html #wl-ov .wl-newrow input{flex:1;min-width:0;width:100%;margin:0;border:0;background:transparent;color:var(--text);padding:8px;font-size:16px;outline:0}
+html #wl-ov .wl-newrow button{flex:none;width:36px;height:36px;margin:0;padding:0;border:0;background:none;color:var(--amber);font-size:22px;font-weight:800;cursor:pointer}
+html #wl-ov .wl-body.wl-blank>*{visibility:hidden}
+</style>
 </body></html>
