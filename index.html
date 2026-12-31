@@ -2492,7 +2492,7 @@ function shadeExt(chart,series,b){
    if(x!=null){if(from===null)from=x-half;to=x+half}else if(from!==null){c.fillRect(from,0,to-from,o.mediaSize.height);from=null}}})}
  var view={zOrder:function(){return 'bottom'},renderer:function(){return {draw:draw}}};
  series.attachPrimitive({attached:function(p){SHUP=p.requestUpdate},paneViews:function(){return [view]}})}
-function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=LightweightCharts;
+function plot(b){if(W&&W.__plotted)chart(cur);if(!W||typeof LightweightCharts==='undefined')return;W.__plotted=true;var L=LightweightCharts;
  var UP='#37a57a',DN=(getComputedStyle(document.documentElement).getPropertyValue('--red')||'').trim();DN='#c2303c';
  var intr=typeof b[0].date==='number';W.applyOptions({timeScale:{timeVisible:intr,secondsVisible:false}});
  var pop=document.documentElement.classList.contains('pop-embed'),CU=UP,CD=DN;
@@ -2529,7 +2529,7 @@ function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=Ligh
  try{headroom()}catch(e){}
  var w0=W;requestAnimationFrame(function(){requestAnimationFrame(function(){if(W===w0){try{headroom();W.priceScale('right').applyOptions({autoScale:false})}catch(e){}}})})}
 /* RS vs SPY strip: Vol | RS | Both */
-var PANE='vol';try{PANE=localStorage.getItem('ckpane')||'vol'}catch(e){}
+var PANE='vol';try{PANE=sessionStorage.getItem('ckpane')||'vol'}catch(e){}
 var RSC={};
 function rsLong(s){var c=RSC[s];if(c&&Date.now()-c.t<6e5)return c.p;
  var p=fetch(APPS+'?symbol='+encodeURIComponent(s)+'&days=800',{cache:'no-store',signal:AbortSignal.timeout(15000)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){if(!d.bars||!d.bars.length)throw new Error('no bars');return d.bars});
@@ -2556,7 +2556,7 @@ function rsPane(b,vs,vl){var wr=W,sym=cur,tf=TF,ho=$('ck-chart'),ser=null,run=0;
  var old=ho.querySelector('.ck-rssw');if(old)old.remove();
  var el=document.createElement('div');el.className='ck-rssw';el.style.cssText='position:absolute;left:6px;bottom:calc(26px + (100% - 26px) * .25);z-index:6;display:flex;gap:4px;align-items:center;font:11px Inter,sans-serif;color:var(--muted)';
  var btn=[['vol','Vol'],['rs','RS'],['both','Both']].map(function(m){var x=document.createElement('button');x.type='button';x.textContent=m[1];x.onpointerdown=function(e){e.stopPropagation()};
-  x.onclick=function(e){e.stopPropagation();PANE=m[0];try{localStorage.setItem('ckpane',PANE)}catch(_){}show()};x.m=m[0];el.appendChild(x);return x});
+  x.onclick=function(e){e.stopPropagation();PANE=m[0];try{sessionStorage.setItem('ckpane',PANE)}catch(_){}show()};x.m=m[0];el.appendChild(x);return x});
  var lab=document.createElement('span');el.appendChild(lab);ho.appendChild(el);
  function show(){if(W!==wr)return;var id=++run,vol=PANE==='vol'||PANE==='both',rs=PANE==='rs'||PANE==='both';
   btn.forEach(function(x){var on=x.m===PANE;x.setAttribute('aria-pressed',on);x.style.cssText='padding:2px 8px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:'+(on?'#5478e4':'var(--panel)')+';color:'+(on?'#fff':'var(--text)')});
@@ -2580,7 +2580,7 @@ function rsPane(b,vs,vl){var wr=W,sym=cur,tf=TF,ho=$('ck-chart'),ser=null,run=0;
  window.__ind={
   on:function(k){return PANE===k||PANE==='both'},
   axis:function(){return (wr.timeScale().height()||26)-axCut()},
-  toggle:function(k){var v=this.on('vol'),r=this.on('rs');if(k==='vol')v=!v;else r=!r;PANE=v&&r?'both':v?'vol':r?'rs':'none';try{localStorage.setItem('ckpane',PANE)}catch(_){}show()}};
+  toggle:function(k){var v=this.on('vol'),r=this.on('rs');if(k==='vol')v=!v;else r=!r;PANE=v&&r?'both':v?'vol':r?'rs':'none';try{sessionStorage.setItem('ckpane',PANE)}catch(_){}show()}};
  show()}
 var FMP_KEY='';/* optional: paste a free key from financialmodelingprep.com to fill sector/industry when your Apps Script doesn't return them */
 var PROF={};
