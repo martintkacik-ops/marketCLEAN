@@ -2349,6 +2349,24 @@ function maSeries(b,m){var o=[],k=2/(m.p+1),e=null,sum=0;
  if(v!=null)o.push({time:b[i].date,value:v})}return o}
 /* drawing tools: trend line, rectangle, measure. Saved per ticker in this browser. */
 var DR={list:[],sel:-1,tmp:null};
+/* indicator button beside the drawing tool: drop-down with RS line and PckPvt on/off */
+function indInit(){
+ ['ck-indb','ck-indm'].forEach(function(id){var e=$(id);if(e)e.remove()});
+ var bt=document.createElement('button');bt.type='button';bt.id='ck-indb';bt.className='ck-gear';bt.title='Indicators';bt.setAttribute('aria-label','Indicators');
+ bt.innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 14.5h14M2.5 14.5v-3h2.5v3M6.8 14.5V9.5h2.5v5M11 14.5V7.5h2.5v7M2 8.5l4-4 2.5 2L14 1.5M10.8 1.5H14v3.2"/></svg>';
+ $('ck-ttlw').appendChild(bt);
+ var m=document.createElement('div');m.id='ck-indm';m.className='ck-dmenu';m.hidden=true;document.body.appendChild(m);
+ function paint(){m.textContent='';
+  [['RS line',!!(window.__ind&&window.__ind.on('rs')),function(){if(window.__ind)window.__ind.toggle('rs')}],
+   ['PckPvt',PPV,function(){PPV=!PPV;try{localStorage.setItem('ckpckpvt',PPV?'1':'0')}catch(e){}if(W&&W.__vol)W.__vol()}]].forEach(function(it){
+   var o=document.createElement('button');o.type='button';o.textContent=(it[1]?'\u2713 ':'\u2003 ')+it[0];o.setAttribute('aria-pressed',String(it[1]));
+   o.onclick=function(e){e.stopPropagation();it[2]();paint()};m.appendChild(o)})}
+ bt.onclick=function(e){e.stopPropagation();if(!m.hidden){m.hidden=true;return}paint();m.hidden=false;var r=bt.getBoundingClientRect();m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(6,Math.min(r.left,innerWidth-150))+'px'};
+ if(indInit.off)indInit.off();
+ var away=function(e){if(!e||!(m.contains(e.target)||bt.contains(e.target)))m.hidden=true},blur=function(){m.hidden=true},docs=[document];
+ try{if(parent!==window&&parent.document)docs.push(parent.document)}catch(e){}
+ docs.forEach(function(d){d.addEventListener('pointerdown',away,true)});window.addEventListener('blur',blur);
+ indInit.off=function(){docs.forEach(function(d){d.removeEventListener('pointerdown',away,true)});window.removeEventListener('blur',blur)}}
 function drawInit(chart,series,b,sym,host){
  var key='vw-draw:'+sym,req=function(){},ts=chart.timeScale();
  DR={list:[],sel:-1,tmp:null};try{DR.list=JSON.parse(localStorage.getItem(key)||localStorage.getItem('ckdraw:'+sym))||[]}catch(e){}
@@ -2385,6 +2403,7 @@ function drawInit(chart,series,b,sym,host){
  var pen=document.createElement('button');pen.type='button';pen.id='ck-pen';pen.className='ck-gear';pen.title='Drawing tools';pen.setAttribute('aria-label','Drawing tools');
  pen.innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 14l1-3.5L11 2.5 13.5 5l-8 8zM9.5 4l2.5 2.5"/></svg>';
  $('ck-ttlw').appendChild(pen);
+ indInit();
  function select(i){st.sel=i;del.hidden=i<0;req()}
  function stop(){var l=host.querySelector('.ck-dlayer');if(l)l.remove();st.tmp=null;pen.classList.remove('on');req()}
  function start(kind){stop();select(-1);pen.classList.add('on');
@@ -2492,6 +2511,11 @@ function shadeExt(chart,series,b){
    if(x!=null){if(from===null)from=x-half;to=x+half}else if(from!==null){c.fillRect(from,0,to-from,o.mediaSize.height);from=null}}})}
  var view={zOrder:function(){return 'bottom'},renderer:function(){return {draw:draw}}};
  series.attachPrimitive({attached:function(p){SHUP=p.requestUpdate},paneViews:function(){return [view]}})}
+/* pocket pivot: close above prior close, and volume above every down day's volume in the prior 10 (green) or 5 (blue) days */
+var PPV=false;try{PPV=localStorage.getItem('ckpckpvt')==='1'}catch(e){}
+function ppColor(b,i){var x=b[i];if(i<11||!(x.close>b[i-1].close))return null;
+ var top=function(n){var m=0;for(var j=i-n;j<i;j++)if(b[j].close<b[j-1].close)m=Math.max(m,+b[j].volume||0);return m};
+ var a=top(10),f=top(5);return a&&+x.volume>a?'#00e676':f&&+x.volume>f?'#2962ff':null}
 function plot(b){if(W&&W.__plotted)chart(cur);if(!W||typeof LightweightCharts==='undefined')return;W.__plotted=true;var L=LightweightCharts;
  var UP='#37a57a',DN=(getComputedStyle(document.documentElement).getPropertyValue('--red')||'').trim();DN='#c2303c';
  var intr=typeof b[0].date==='number';W.applyOptions({timeScale:{timeVisible:intr,secondsVisible:false}});
@@ -2511,7 +2535,7 @@ function plot(b){if(W&&W.__plotted)chart(cur);if(!W||typeof LightweightCharts===
  var vs=W.addSeries(L.HistogramSeries,{priceScaleId:'vol',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
  W.priceScale('vol').applyOptions({scaleMargins:{top:.82,bottom:0}});
  var vb;var setVol=function(){vb=b.filter(function(x){return x.volume!=null&&+x.volume>0});
- vs.setData(vb.map(function(x){return {time:x.date,value:+x.volume,color:x.close>=x.open?'#089981':'#f23645'}}))};setVol();
+ vs.setData(vb.map(function(x){return {time:x.date,value:+x.volume,color:(TF==='1d'&&PPV&&ppColor(b,ix[x.date]))||(x.close>=x.open?'#089981':'#f23645')}}))};setVol();
  W.__va=null;if((pop||PH.matches||TB.matches||matchMedia('(min-width:1101px) and (hover:hover) and (pointer:fine)').matches)&&TF==='1d'){var vl=W.addSeries(L.LineSeries,{priceScaleId:'vol',color:'#ff9800',lineWidth:.5,priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:false});
   W.__va=function(){var va=[],sm=0;vb.forEach(function(x,i){sm+=+x.volume;if(i>=VN)sm-=+vb[i-VN].volume;if(i>=VN-1)va.push({time:x.date,value:sm/VN})});vl.setData(va)};W.__va()}
  W.__vol=function(){setVol();if(W.__va)W.__va();W.__show()};
