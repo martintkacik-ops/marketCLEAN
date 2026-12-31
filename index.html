@@ -2551,10 +2551,10 @@ function rsPane(b,vs,vl){var wr=W,sym=cur,tf=TF,ho=$('ck-chart'),ser=null,run=0;
  var btn=[['vol','Vol'],['rs','RS'],['both','Both']].map(function(m){var x=document.createElement('button');x.type='button';x.textContent=m[1];x.onpointerdown=function(e){e.stopPropagation()};
   x.onclick=function(e){e.stopPropagation();PANE=m[0];try{localStorage.setItem('ckpane',PANE)}catch(_){}show()};x.m=m[0];el.appendChild(x);return x});
  var lab=document.createElement('span');el.appendChild(lab);ho.appendChild(el);
- function show(){if(W!==wr)return;var id=++run,vol=PANE!=='rs',rs=PANE!=='vol';
+ function show(){if(W!==wr)return;var id=++run,vol=PANE==='vol'||PANE==='both',rs=PANE==='rs'||PANE==='both';
   btn.forEach(function(x){var on=x.m===PANE;x.setAttribute('aria-pressed',on);x.style.cssText='padding:2px 8px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:'+(on?'#5478e4':'var(--panel)')+';color:'+(on?'#fff':'var(--text)')});
   vs.applyOptions({visible:vol,color:'#089981'});if(vl)vl.applyOptions({visible:vol});
-  window.__pb=.27;W.priceScale('right').applyOptions({scaleMargins:{top:W.priceScale('right').options().scaleMargins.top,bottom:.27}});
+  window.__pb=vol||rs?.27:.06;W.priceScale('right').applyOptions({scaleMargins:{top:W.priceScale('right').options().scaleMargins.top,bottom:window.__pb}});
   W.priceScale('vol').applyOptions({scaleMargins:{top:.77,bottom:0}});
   if(ser){W.removeSeries(ser);ser=null}lab.textContent='';
   if(!rs)return;
@@ -2569,7 +2569,11 @@ function rsPane(b,vs,vl){var wr=W,sym=cur,tf=TF,ho=$('ck-chart'),ser=null,run=0;
    rsMarks(W,ser,pts);
    var need=tf==='1w'?53:tf==='1d'?253:0;
    lab.textContent='RS vs SPY '+pts[pts.length-1].value.toFixed(2)+(all.length<need?' \u00b7 short history':'');
-  }).catch(function(e){if(W===wr&&id===run)lab.textContent='RS unavailable: '+e.message})}
+  }).catch(function(e){if(W===wr&&id===run)lab.textContent='RS unavailable: '+e.message})} /* hooks for the Vol / RS buttons in the drawing toolbar */
+ window.__ind={
+  on:function(k){return PANE===k||PANE==='both'},
+  axis:function(){return (wr.timeScale().height()||26)-axCut()},
+  toggle:function(k){var v=this.on('vol'),r=this.on('rs');if(k==='vol')v=!v;else r=!r;PANE=v&&r?'both':v?'vol':r?'rs':'none';try{localStorage.setItem('ckpane',PANE)}catch(_){}show()}};
  show()}
 var FMP_KEY='';/* optional: paste a free key from financialmodelingprep.com to fill sector/industry when your Apps Script doesn't return them */
 var PROF={};
@@ -3406,7 +3410,24 @@ html:not(.pop-embed) #pg-chart #ck-chart#ck-chart>.ck-nav{background:#0f0f0f}
     b.onclick=function(e){e.stopPropagation();var d=window.__draw;if(!d)return;
       if(t[0]==='clear'){if(armed){clearTimeout(armed);armed=0;b.classList.remove('arm');d.clear();on('cursor')}else{b.classList.add('arm');armed=setTimeout(function(){armed=0;b.classList.remove('arm')},2500)}return}
       if(t[0]==='cursor'){d.stop();on('cursor')}else{d.start(t[0]);on(t[0])}}});
-  on('cursor');new MutationObserver(function(){if(!host.querySelector('.ck-dlayer'))on('cursor')}).observe(host,{childList:true})})();
+  on('cursor');new MutationObserver(function(){if(!host.querySelector('.ck-dlayer'))on('cursor')}).observe(host,{childList:true});
+  /* RS and Vol on/off buttons: bottom of the toolbar, Vol sitting on the time axis */
+  var ind={};
+  [['rs','Relative strength vs SPY','<text x="12" y="16.5" text-anchor="middle" style="fill:currentColor;stroke:none;font:700 13px Inter,sans-serif">RS</text>'],
+   ['vol','Volume','<path d="M3 21h18M6 18v-6M12 18V4M18 18v-9"/>']].forEach(function(t){
+    var b=ind[t[0]]=document.createElement('button');b.type='button';b.title=t[1];b.setAttribute('aria-label',t[1]);
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+t[2]+'</svg>';bar.appendChild(b);
+    b.onclick=function(e){e.stopPropagation();if(window.__ind){window.__ind.toggle(t[0]);sync()}}});
+  function sync(){var I=window.__ind,shown=bar.offsetWidth>0;
+    /* the old strip buttons stay only where there is no toolbar (phone, portrait) */
+    document.documentElement.classList.toggle('ck-tools',shown);
+    if(!I||!shown)return;
+    for(var k in ind){var v=I.on(k);ind[k].classList.toggle('on',v);ind[k].setAttribute('aria-pressed',String(v));ind[k].style.position='relative';ind[k].style.top='0px'}
+    bar.style.overflow='visible';
+    var target=host.getBoundingClientRect().top+host.clientTop+host.clientHeight-I.axis(),
+      d=Math.max(0,Math.round(target-ind.vol.getBoundingClientRect().bottom));
+    ind.rs.style.top=ind.vol.style.top=d+'px'}
+  window.addEventListener('resize',sync);setInterval(sync,300);sync()})();
 </script>
 <script>
 /* PC chart pop-up: pencil on the watchlist panel opens "Manage watchlist" */
@@ -3585,4 +3606,41 @@ html #wl-ov .wl-newrow:focus-within{border-color:var(--blue)!important;box-shado
 html #wl-ov .wl-newrow input{height:100%!important;min-height:0!important;margin:0!important;padding:0 8px!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;background:transparent!important}
 html #wl-ov .wl-newrow button{display:flex;align-items:center;justify-content:center;height:auto;min-height:0;line-height:1}
 </style>
+<style>
+/* light mode: recent-ticker drop-down uses the Watchlist row shading */
+:root[data-theme="light"] .rtk button:hover,:root[data-theme="light"] .rtk button:active{background:var(--hover);color:var(--text)}
+/* Vol / RS live in the drawing toolbar when it is showing */
+html.ck-tools .ck-rssw button{display:none!important}
+</style>
+<style>
+/* + / - watchlist button: amber ring so it can be seen */
+html body #pg-chart#pg-chart h3.ck-kst>#ks-add#ks-add,html body #ks-wlp#ks-wlp>#wl-add#wl-add{box-sizing:border-box;width:24px;height:24px;padding:0;align-items:center;justify-content:center;border:1.5px solid var(--amber);border-radius:50%;background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber);font-size:18px;font-weight:600;line-height:1}
+@media (max-width:1100px) and (orientation:portrait){html body #pg-chart#pg-chart h3.ck-kst>#ks-add#ks-add{display:flex}}
+/* landscape tablet / PC: never a + / - with Key Stats */
+@media (orientation:landscape){#ks-add#ks-add,#pg-chart .ck-grid:not(.wl) #wl-add#wl-add,#pg-chart .ck-grid.min #wl-add#wl-add{display:none!important}}
+/* phone portrait: Vol and RS sit left of the dividing line in the Key Stats header */
+.ks-ind{display:none}
+@media (max-width:700px) and (orientation:portrait){
+ html:not(.pop-embed) .ck-rssw button{display:none!important}
+ html body #pg-chart#pg-chart h3.ck-kst>.ks-ind{display:flex;align-items:center;justify-content:center;flex:none;order:1;width:23px;height:24px;margin:0;padding:0;border:0;background:none;color:#8a8a8e;cursor:pointer}
+ html body #pg-chart#pg-chart h3.ck-kst>#ks-vol{margin-left:auto}
+ html body #pg-chart#pg-chart h3.ck-kst>#ks-pen#ks-pen{margin-left:0;padding-left:6px}
+ html body #pg-chart#pg-chart h3.ck-kst>#ks-ar#ks-ar{width:20px}
+ html body #pg-chart#pg-chart h3.ck-kst>#ks-sel#ks-sel{min-width:0;max-width:96px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+ .ks-ind svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ html body #pg-chart#pg-chart h3.ck-kst>.ks-ind.on{color:#f6b43a;filter:drop-shadow(0 0 4px rgba(246,180,58,.6))}
+}
+</style>
+<script>
+/* phone portrait: Vol / RS on-off buttons in the Key Stats header */
+(function(){var h=document.querySelector('#pg-chart h3.ck-kst');if(!h||document.documentElement.classList.contains('pop-embed'))return;
+ var B={};
+ [['vol','Volume','<path d="M3 21h18M6 18v-6M12 18V4M18 18v-9"/>'],
+  ['rs','Relative strength vs SPY','<text x="12" y="17" text-anchor="middle" style="fill:currentColor;stroke:none;font:700 15px Inter,sans-serif">RS</text>']].forEach(function(t){
+  var b=B[t[0]]=document.createElement('button');b.type='button';b.id='ks-'+t[0];b.className='ks-ind';b.title=t[1];b.setAttribute('aria-label',t[1]);
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+t[2]+'</svg>';h.appendChild(b);
+  b.onclick=function(e){e.stopPropagation();if(window.__ind){window.__ind.toggle(t[0]);sync()}}});
+ function sync(){var I=window.__ind;if(!I)return;for(var k in B){var v=I.on(k);B[k].classList.toggle('on',v);B[k].setAttribute('aria-pressed',String(v))}}
+ setInterval(sync,300);sync()})();
+</script>
 </body></html>
