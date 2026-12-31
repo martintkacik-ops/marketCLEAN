@@ -2,7 +2,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=91;
+<script>var BUILD=92;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -11,7 +11,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
 </script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=99">
-<link rel="stylesheet" href="phone.css?v=21"><link rel="stylesheet" href="tablet.css?v=32"><link rel="stylesheet" href="pc.css?v=12"></head><body>
+<link rel="stylesheet" href="phone.css?v=21"><link rel="stylesheet" href="tablet.css?v=33"><link rel="stylesheet" href="pc.css?v=12"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
 <div class="app"><script>
@@ -2504,7 +2504,7 @@ function plot(b){if(!W||typeof LightweightCharts==='undefined')return;var L=Ligh
  var vs=W.addSeries(L.HistogramSeries,{priceScaleId:'vol',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
  W.priceScale('vol').applyOptions({scaleMargins:{top:.82,bottom:0}});
  var vb;var setVol=function(){vb=b.filter(function(x){return x.volume!=null&&+x.volume>0});
- vs.setData(vb.map(function(x){return {time:x.date,value:+x.volume,color:x.close>=x.open?CU:CD}}))};setVol();
+ vs.setData(vb.map(function(x){return {time:x.date,value:+x.volume,color:x.close>=x.open?'#089981':'#f23645'}}))};setVol();
  W.__va=null;if((pop||PH.matches||TB.matches||matchMedia('(min-width:1101px) and (hover:hover) and (pointer:fine)').matches)&&TF==='1d'){var vl=W.addSeries(L.LineSeries,{priceScaleId:'vol',color:'#ff9800',lineWidth:.5,priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false,crosshairMarkerVisible:false});
   W.__va=function(){var va=[],sm=0;vb.forEach(function(x,i){sm+=+x.volume;if(i>=VN)sm-=+vb[i-VN].volume;if(i>=VN-1)va.push({time:x.date,value:sm/VN})});vl.setData(va)};W.__va()}
  W.__vol=function(){setVol();if(W.__va)W.__va();W.__show()};

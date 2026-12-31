@@ -368,3 +368,9 @@ html #wl-ov .wl-foot .wl-btn{border-width:1px;border-radius:4px}
   #ks-draw button.arm{background:var(--red);color:#fff}
   #ks-draw svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 }
+
+/* v92: keep the draw bar off the chart, and leave room for the ticker list when it is on */
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  html:not(.pop-embed) body main#pg-chart#pg-chart#pg-chart #ck-chart{margin-left:47px!important}
+  html:not(.pop-embed) body main#pg-chart#pg-chart#pg-chart .ck-card.ks-on>#ck-chart{margin-right:48px!important}
+}
