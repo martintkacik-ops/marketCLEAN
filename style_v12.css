@@ -2354,3 +2354,22 @@ html body #wl-ov .wl-list button.wl-item{box-sizing:border-box;padding-left:8px;
   html:not(.pop-embed) body #pg-chart .ck-top>#ck-starw{flex:none;margin:0}
   html:not(.pop-embed) body #pg-chart .ck-top .ck-wli{display:flex;align-items:center;gap:9px;width:100%;height:34px;padding:0 8px;border:0;border-radius:5px;background:none;color:var(--text);font:inherit;font-size:12px;cursor:pointer;text-align:left}
 }
+
+/* side menu: pinned lists + groups */
+#side #wsubs{display:none}
+#side.collapsed #wnav{display:none}
+#wnav button{display:flex;align-items:center;width:100%;height:32px;padding:0 10px;border:0;border-radius:6px;background:none;font:500 12.5px/1 inherit;font-family:inherit;color:var(--muted);text-align:left;cursor:pointer}
+#wnav button:hover{background:var(--side-hover);color:var(--text)}
+#wnav .subitem.on{background:var(--side-active);color:var(--text)}
+#wnav .sp-row{display:flex;align-items:center}
+#wnav .sp-row .sp{flex:0 0 28px;padding:0;justify-content:center}
+#wnav .sp svg{width:14px;height:14px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#wnav .sp-opt{padding-left:28px}
+#wnav .wg-top{border-top:1px solid var(--side-line);margin-top:6px;padding-top:6px}
+#wnav .wg{justify-content:space-between}
+#wnav .wg-title{color:var(--text);font-weight:700}
+#wnav .wg .car svg{display:block;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;transform:none}
+#wnav .wg[aria-expanded="true"] .car svg{transform:rotate(180deg)}
+#wnav .wg .car{transform:none}
+#wnav .wg-body{margin-left:12px;padding-left:8px;border-left:1px solid var(--side-line)}
+#wnav .wg-body[hidden]{display:none}
