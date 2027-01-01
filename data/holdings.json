@@ -868,7 +868,7 @@
       "symbol": "FLEX",
       "name": "Flex Ltd",
       "weight": 1.53,
-      "day": -0.03
+      "day": -0.02
     },
     {
       "symbol": "MU",
@@ -1730,7 +1730,7 @@
       "symbol": "CMCSA",
       "name": "Comcast Corp Class A",
       "weight": 4.91,
-      "day": -0.35
+      "day": -0.33
     },
     {
       "symbol": "TMUS",
@@ -2356,7 +2356,7 @@
       "symbol": "CMCSA",
       "name": "Comcast Corp Class A",
       "weight": 5.17,
-      "day": -0.35
+      "day": -0.33
     },
     {
       "symbol": "TKO",
@@ -2940,7 +2940,7 @@
       "symbol": "ENLT.TA",
       "name": "Enlight Renewable Energy Ltd",
       "weight": 8.91,
-      "day": -0.62
+      "day": -1.7
     },
     {
       "symbol": "FSLR",
@@ -2964,7 +2964,7 @@
       "symbol": "DORL.TA",
       "name": "Doral Group Renewable Eneryy Resources Ltd Ordinary Shares",
       "weight": 5.52,
-      "day": -0.46
+      "day": -1.33
     },
     {
       "symbol": "CWEN",
@@ -3894,7 +3894,7 @@
       "symbol": "CMCSA",
       "name": "Comcast Corp Class A",
       "weight": 4.2,
-      "day": -0.35
+      "day": -0.33
     },
     {
       "symbol": "TMUS",
@@ -5230,7 +5230,7 @@
       "symbol": "VRTPX",
       "name": "Vanguard Real Estate II Index",
       "weight": 14.56,
-      "day": -1.32
+      "day": -1.38
     },
     {
       "symbol": "WELL",
@@ -6174,7 +6174,7 @@
       "symbol": "TEVA.TA",
       "name": "Teva Pharmaceutical Industries Ltd",
       "weight": 4.4,
-      "day": 0.0
+      "day": -0.61
     },
     {
       "symbol": "GSK",
@@ -6472,7 +6472,7 @@
       "symbol": "PE&OLES.MX",
       "name": "Industrias Penoles SAB de CV",
       "weight": 4.31,
-      "day": 1.22
+      "day": 0.85
     },
     {
       "symbol": "SSRM.TO",
@@ -6516,7 +6516,7 @@
       "symbol": "CMCSA",
       "name": "Comcast Corp Class A",
       "weight": 3.58,
-      "day": -0.35
+      "day": -0.33
     },
     {
       "symbol": "VSAT",
@@ -8104,61 +8104,61 @@
       "symbol": "GMEXICOB.MX",
       "name": "Grupo Mexico SAB de CV Class B",
       "weight": 12.96,
-      "day": 3.1
+      "day": 3.25
     },
     {
       "symbol": "GFNORTEO.MX",
       "name": "Grupo Financiero Banorte SAB de CV Class O",
       "weight": 11.23,
-      "day": -1.24
+      "day": -1.45
     },
     {
       "symbol": "FEMSAUBD.MX",
       "name": "Fomento Economico Mexicano SAB de CV Units Cons. Of 1 Shs-B- And 4 Shs-D-",
       "weight": 9.31,
-      "day": -0.69
+      "day": -0.61
     },
     {
       "symbol": "AMXB.MX",
       "name": "America Movil SAB de CV Ordinary Shares - Class B",
       "weight": 8.12,
-      "day": -0.43
+      "day": -0.35
     },
     {
       "symbol": "CEMEXCPO.MX",
       "name": "Cemex SAB de CV Cert Part Ord Repr 2 Shs-A- & 1 Shs-B-",
       "weight": 4.67,
-      "day": -1.29
+      "day": -1.4
     },
     {
       "symbol": "WALMEX.MX",
       "name": "Wal - Mart de Mexico SAB de CV",
       "weight": 4.24,
-      "day": -0.08
+      "day": -0.14
     },
     {
       "symbol": "GAPB.MX",
       "name": "Grupo Aeroportuario del Pacifico SAB de CV Class B",
       "weight": 3.81,
-      "day": -1.37
+      "day": -1.23
     },
     {
       "symbol": "PE&OLES.MX",
       "name": "Industrias Penoles SAB de CV",
       "weight": 3.2,
-      "day": 1.22
+      "day": 0.85
     },
     {
       "symbol": "AC.MX",
       "name": "Arca Continental SAB de CV Class B Ordinary Shares",
       "weight": 3.04,
-      "day": -0.37
+      "day": -0.56
     },
     {
       "symbol": "GCARSOA1.MX",
       "name": "Grupo Carso SAB de CV Class A1",
       "weight": 2.78,
-      "day": -0.17
+      "day": -0.4
     }
   ],
   "ECH": [
@@ -8414,61 +8414,61 @@
       "symbol": "1120.SR",
       "name": "Al Rajhi Bank",
       "weight": 14.81,
-      "day": 1.04
+      "day": 0.26
     },
     {
       "symbol": "2222.SR",
       "name": "Saudi Arabian Oil Co",
       "weight": 13.22,
-      "day": 0.15
+      "day": 0.61
     },
     {
       "symbol": "1180.SR",
       "name": "Saudi National Bank",
       "weight": 8.96,
-      "day": -0.28
+      "day": 0.44
     },
     {
       "symbol": "1211.SR",
       "name": "Saudi Arabian Mining Co",
       "weight": 4.55,
-      "day": -0.09
+      "day": 0.28
     },
     {
       "symbol": "7010.SR",
       "name": "Saudi Telecom Co",
       "weight": 4.53,
-      "day": -0.97
+      "day": 0.69
     },
     {
       "symbol": "2010.SR",
       "name": "Saudi Basic Industries Corp",
       "weight": 3.52,
-      "day": -0.58
+      "day": -0.42
     },
     {
       "symbol": "1010.SR",
       "name": "Riyad Bank",
       "weight": 3.49,
-      "day": -0.5
+      "day": 0.1
     },
     {
       "symbol": "2082.SR",
       "name": "ACWA Power Co",
       "weight": 3.17,
-      "day": 0.36
+      "day": -0.42
     },
     {
       "symbol": "1060.SR",
       "name": "Saudi British Bank",
       "weight": 2.84,
-      "day": -0.06
+      "day": -0.13
     },
     {
       "symbol": "1150.SR",
       "name": "Alinma Bank",
       "weight": 2.75,
-      "day": -1.2
+      "day": 0.92
     }
   ],
   "INDA": [
@@ -8476,31 +8476,31 @@
       "symbol": "HDFCBANK.NS",
       "name": "HDFC Bank Ltd",
       "weight": 6.98,
-      "day": -2.23
+      "day": 1.94
     },
     {
       "symbol": "ICICIBANK.NS",
       "name": "ICICI Bank Ltd",
       "weight": 6.25,
-      "day": -1.83
+      "day": 0.73
     },
     {
       "symbol": "RELIANCE.NS",
       "name": "Reliance Industries Ltd",
       "weight": 5.57,
-      "day": -0.02
+      "day": 0.84
     },
     {
       "symbol": "BHARTIARTL.NS",
       "name": "Bharti Airtel Ltd",
       "weight": 4.22,
-      "day": 0.15
+      "day": 0.26
     },
     {
       "symbol": "INFY.NS",
       "name": "Infosys Ltd",
       "weight": 2.52,
-      "day": -0.05
+      "day": -0.15
     },
     {
       "symbol": "XTSLA",
@@ -8512,25 +8512,25 @@
       "symbol": "M&M.NS",
       "name": "Mahindra & Mahindra Ltd",
       "weight": 2.13,
-      "day": -1.57
+      "day": 2.27
     },
     {
       "symbol": "AXISBANK.BO",
       "name": "Axis Bank Ltd",
       "weight": 2.05,
-      "day": -0.37
+      "day": 0.37
     },
     {
       "symbol": "LT.NS",
       "name": "Larsen & Toubro Ltd",
       "weight": 1.98,
-      "day": 0.01
+      "day": 0.3
     },
     {
       "symbol": "KOTAKBANK.NS",
       "name": "Kotak Mahindra Bank Ltd",
       "weight": 1.96,
-      "day": -1.88
+      "day": 3.04
     }
   ],
   "EEM": [
@@ -8580,13 +8580,13 @@
       "symbol": "HDFCBANK.NS",
       "name": "HDFC Bank Ltd",
       "weight": 0.98,
-      "day": -2.23
+      "day": 1.94
     },
     {
       "symbol": "ICICIBANK.NS",
       "name": "ICICI Bank Ltd",
       "weight": 0.88,
-      "day": -1.83
+      "day": 0.73
     },
     {
       "symbol": "005935",
@@ -8656,61 +8656,61 @@
       "symbol": "ASELS.IS",
       "name": "Aselsan Elektronik Sanayi Ve Ticaret AS",
       "weight": 13.5,
-      "day": -0.69
+      "day": 3.04
     },
     {
       "symbol": "TUPRS.IS",
       "name": "Tupras-Turkiye Petrol Rafineleri AS",
       "weight": 11.48,
-      "day": -1.17
+      "day": 4.68
     },
     {
       "symbol": "BIMAS.IS",
       "name": "Bim Birlesik Magazalar AS",
       "weight": 10.39,
-      "day": -0.06
+      "day": 2.02
     },
     {
       "symbol": "KCHOL.IS",
       "name": "Koc Holding AS",
       "weight": 4.86,
-      "day": -0.32
+      "day": 1.36
     },
     {
       "symbol": "THYAO.IS",
       "name": "Turk Hava Yollari AO",
       "weight": 4.59,
-      "day": 2.08
+      "day": 0.29
     },
     {
       "symbol": "EREGL.IS",
       "name": "Eregli Demir Ve Celik Fabrikalari TAS",
       "weight": 3.71,
-      "day": 1.07
+      "day": 1.5
     },
     {
       "symbol": "TCELL.IS",
       "name": "Turkcell Iletisim Hizmetleri AS",
       "weight": 3.64,
-      "day": -0.06
+      "day": 0.9
     },
     {
       "symbol": "AKBNK.IS",
       "name": "Akbank TAS",
       "weight": 3.62,
-      "day": 1.6
+      "day": 1.33
     },
     {
       "symbol": "YKBNK.IS",
       "name": "Yapi Ve Kredi Bankasi AS",
       "weight": 3.56,
-      "day": 0.7
+      "day": 0.23
     },
     {
       "symbol": "ISCTR.IS",
       "name": "Turkiye Is Bankasi AS Class C",
       "weight": 2.7,
-      "day": -0.94
+      "day": 3.49
     }
   ],
   "EWH": [
