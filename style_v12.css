@@ -61,15 +61,9 @@
 .brand .pls{position:relative;isolation:isolate;display:inline-block}
 .brand .pico{height:1.05em;width:1.05em;margin-left:4px;vertical-align:-.14em;fill:none;stroke:var(--amber);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:700px){.brand{cursor:pointer}}
-/* PAGE B (RETIRING) CSS follows (rules for #pg-market). Some later lines list #pg-watch and #pg-market together - edit those, do not delete them. */
 /* market table: uniform numbers, tighter columns, free room on right */
-#pg-market .tablewrap table{table-layout:fixed;min-width:760px}
-#pg-market .tablewrap td.n{font-family:inherit;font-size:12px;font-weight:400;line-height:1.25;letter-spacing:0;font-variant-numeric:tabular-nums;padding:4px 5px;text-align:right}#pg-market .tablewrap td,#pg-market .tablewrap .ticker{font-size:12px}#pg-market .tablewrap .company{font-size:11px}
-#pg-market .tablewrap th:nth-child(1){width:64px}#pg-market .tablewrap th:nth-child(2){width:270px}
-#pg-market .tablewrap th:nth-child(n/**/+3):nth-child(-n/**/+9){width:64px}
-#pg-market .tablewrap th:nth-child(n/**/+3),#pg-market .tablewrap td:nth-child(n/**/+3){padding-left:5px;padding-right:5px}
-#pg-market .tablewrap td:nth-child(2){overflow:hidden;text-overflow:ellipsis}
-#st{font-size:12px;color:var(--amber)}#foot.sim{font-size:12px;color:var(--amber)}
+
+#st{font-size:12px;color:var(--amber)}
 /* breadth section 3: thin bars like home adv/decl */
 #pg-breadth .row{align-items:end;margin:2px 0}
 #pg-breadth .row>span{line-height:1}
@@ -96,12 +90,7 @@
 @media(max-width:900px){#pg-breadth .ig{grid-template-columns:1fr}}
 .topline{align-items:flex-start}.topline .hb{grid-template-columns:repeat(4,minmax(112px,1fr));gap:8px;width:min(700px,100%)}
 #pg-breadth{padding:22px 24px}#pg-breadth .pad{padding:10px 15px}
-#pg-breadth section#pg-market .tablewrap{padding:0;margin-bottom:12px;border:1px solid var(--border);border-radius:5px;background:var(--panel)}
-#pg-breadth #pg-market .tablewrap table{min-width:900px;table-layout:auto;border-collapse:collapse;width:100%}
-#pg-breadth #pg-market .tablewrap th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500;text-align:right;padding:8px 12px;background:var(--th);border:0;border-bottom:1px solid var(--border);white-space:nowrap}
-#pg-breadth #pg-market .tablewrap td{font-size:12px;line-height:1.25;padding:4px 12px;border:0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-#pg-breadth #pg-market .tablewrap th:first-child,#pg-breadth #pg-market .tablewrap td:first-child{text-align:left}
-#pg-breadth #pg-market .tablewrap tbody tr:hover,#pg-breadth #pg-market .tablewrap tr:hover td:not(.g):not(.r):not(.a){background:var(--hover)}
+
 #pg-breadth .row>span{font-size:12px}
 #pg-breadth .ig section{padding:0 0 10px;border-radius:5px}#pg-breadth .ig section.sc{padding:10px}
 #pg-breadth .ig section:not(.sc)>:not(h2){margin-left:15px;margin-right:15px}
@@ -181,12 +170,12 @@ select option{color:var(--text);background:var(--inp)}
 .wadd input{width:110px;padding:4px 8px;font-size:12px;text-transform:uppercase;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:4px;outline:none}
 .wadd input:focus{border-color:var(--blue)}
 .wadd button{padding:4px 10px;font-size:12px;background:color-mix(in srgb,var(--blue) 80%,#000);color:#e8f3fb;border:0;border-radius:4px;cursor:pointer}
-#wadd-msg,#madd-msg,
+#wadd-msg,
 #vwadd-msg{position:absolute;right:calc(100% + 8px);white-space:nowrap;font-size:11px;color:var(--amber)}
 .wdel{background:none;border:0;color:var(--muted);font-size:15px;line-height:1;cursor:pointer;padding:0 4px}
 .wdel:hover{color:var(--red)}
 .wadd[hidden]{display:none}
-#pg-watch .tablehead,#pg-market .tablehead,
+#pg-watch .tablehead,
 #pg-viewer .tablehead{position:relative}
 .wadd{position:absolute;top:50%;transform:translateY(-50%)}
 .wadd input::placeholder{text-transform:none}
@@ -306,7 +295,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .wadd input{width:130px;padding:0 10px}
 .wadd input:focus{border-color:var(--blue)}
 .wadd button{height:34px;padding:0 14px;border-radius:8px}
-@media(max-width:700px){.controls input{width:100%}#pg-watch .tablehead.wl2,#pg-market .tablehead.wl2,#pg-viewer .tablehead.wl2{padding-bottom:58px}}
+@media(max-width:700px){.controls input{width:100%}#pg-watch .tablehead.wl2,#pg-viewer .tablehead.wl2{padding-bottom:58px}}
 /* sub-menu: items sit off the vertical line, highlight is a rounded pill */
 .subs{padding-left:8px}
 .subitem{border-radius:8px;padding:6px 12px;margin-bottom:2px}
@@ -393,7 +382,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 
 /* ===== v9: add button inside input borders, rounded content corner, smaller page titles ===== */
 .wadd{align-items:center}
-.wadd button#wadd-btn,.wadd button#madd-btn,
+.wadd button#wadd-btn,
 .wadd button#vwadd-btn{height:calc(var(--ctl-h) - 2px)}
 .wadd button#wedit-btn,
 .wadd button#vwedit-btn{height:calc(var(--ctl-h) - 2px)}
@@ -407,20 +396,20 @@ header{border-top-left-radius:13px}
 }
 
 /* ===== v10: smaller Add button; menu color continues above the main page ===== */
-.wadd button#wadd-btn,.wadd button#madd-btn,.wadd button#wedit-btn,
+.wadd button#wadd-btn,.wadd button#wedit-btn,
 
 /* ===== v10: smaller Add button; menu color continues above the main page ===== */
 .wadd button#vwadd-btn,.wadd button#vwedit-btn{height:calc(var(--ctl-h) - 5px)}
-.wadd button#wadd-btn,.wadd button#madd-btn,
+.wadd button#wadd-btn,
 .wadd button#vwadd-btn{padding:0 12px;font-size:11.5px}
 @media(min-width:701px){.content{margin-top:12px;min-height:calc(100vh - 12px)}}
 
 /* ===== v11: outlined Add button; selected sub-tab = outline only ===== */
 :root{--sub-outline:#3a3a3a}
 :root[data-theme="light"]{--sub-outline:#cfd3d9}
-.wadd button#wadd-btn,.wadd button#madd-btn,
+.wadd button#wadd-btn,
 .wadd button#vwadd-btn{background:transparent;color:var(--blue);border:1px solid var(--blue);box-shadow:none}
-.wadd button#wadd-btn:hover,.wadd button#madd-btn:hover,
+.wadd button#wadd-btn:hover,
 .wadd button#vwadd-btn:hover{background:color-mix(in srgb,var(--blue) 14%,transparent);filter:none}
 .side .subitem{border:1px solid transparent;padding:5px 13px}
 .side .subitem:hover{padding-left:16px}
@@ -448,21 +437,9 @@ header{border-top-left-radius:13px}
 :root:not([data-theme="light"]) .side .item:hover,:root:not([data-theme="light"]) .side .subitem:hover,:root:not([data-theme="light"]) .side .item.on:hover{color:#fff}
 @media(min-width:701px){.side.collapsed{width:52px}}
 @media(max-width:700px){.side,.side.collapsed{width:240px}}
-/* PAGE B (RETIRING) CSS: main#pg-market surface rules */
 /* Market Pulse page surface */
-:root:not([data-theme="light"]) .content:has(main#pg-market:not([hidden])),:root:not([data-theme="light"]) .content:has(main#pg-market:not([hidden])) header{background:var(--ec-page)}
-:root:not([data-theme="light"]) main#pg-market{--panel:var(--ec-card);--th:var(--ec-th);--border:var(--ec-border);--line:var(--ec-border);--inp:var(--ec-search);--green:#10b981;--hover:rgba(255,255,255,.04)}
-main#pg-market h1{font-size:20px;font-weight:600;letter-spacing:0}
-main#pg-market .tablewrap{border-radius:10px}
-main#pg-market .tab{font-size:13px}
-:root:not([data-theme="light"]) main#pg-market .controls select{background-color:var(--ec-filter)}
+
 /* table: 11px / 600 headers, 31px rows, 13px cells */
-main#pg-market .tablewrap th{font-size:11px;font-weight:600;padding-top:7px;padding-bottom:7px}
-:root:not([data-theme="light"]) main#pg-market .tablewrap th{color:var(--ec-text2)}
-main#pg-market .tablewrap tbody tr{height:31px}
-main#pg-market .tablewrap tbody td,main#pg-market .tablewrap tbody td.n{font-size:13px;padding-top:0;padding-bottom:0;height:31px}
-main#pg-market .tablewrap td.company,main#pg-market .tablewrap .company{font-size:11px}
-main#pg-market .pos{font-weight:500}
 
 /* ===== v13: sidebar logo, accent colors, lighter sidebar vs deeper page (dark theme only where color) ===== */
 :root{--accent:#e0a82e;--accent-soft:rgba(224,168,46,.25);--icon-c:#e0a82e;--ec-page:#0a0a0a;--ec-card:#111111;--ec-active:rgba(255,255,255,.07)}
@@ -483,48 +460,45 @@ aside.side.collapsed .pin-top{gap:0}
 .side.collapsed .side-logo{opacity:0;max-width:0;pointer-events:none}
 }
 /* Add button + selected tab underline = accent */
-.wadd button#wadd-btn,.wadd button#madd-btn,
+.wadd button#wadd-btn,
 /* Add button + selected tab underline = accent */
 .wadd button#vwadd-btn{color:var(--accent);border-color:var(--accent);font-weight:600}
-.wadd button#wadd-btn:hover,.wadd button#madd-btn:hover,
+.wadd button#wadd-btn:hover,
 .wadd button#vwadd-btn:hover{background:rgba(224,168,46,.1)}
 .tab.active{border-bottom-color:var(--accent)}
 
-/* PAGE B (RETIRING) CSS: main#pg-market sizing rules */
 /* ===== v5: v2 fonts and sizes kept; only side offset + table background from v3 ===== */
-:root:not([data-theme="light"]) main#pg-market{--panel:var(--sidebar)}
-@media(min-width:701px){main#pg-market{max-width:none;margin:0;padding:22px 32px}}
+
+@media(min-width:701px){}
 
 /* ===== v6: Market Pulse search/period tweaks + sticky table headers ===== */
-@media(min-width:701px){main#pg-market .controls input{width:160px}}
-:root:not([data-theme="light"]) main#pg-market .controls select{color:#6f6f6f}
-:root:not([data-theme="light"]) main#pg-market .controls select option{color:#fff}
+@media(min-width:701px){}
+
 /* sticky column headers (Market Pulse, Watchlists, RS Ranking) */
-main#pg-market .tablewrap th,main#pg-watch .tablewrap th,#pg-rs th{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:inset 0 -1px 0 var(--border)}
+main#pg-watch .tablewrap th,#pg-rs th{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;box-shadow:inset 0 -1px 0 var(--border)}
 /* RS card was a scroll box, which blocks sticky; clip keeps rounded corners without scrolling */
 #pg-rs .rsw{overflow:clip}
 /* ===== v7: softer gold for tab underline + Add button; compact search matching the dropdown ===== */
 :root{--accent-ui:#c29a3a}
 :root[data-theme="light"]{--accent-ui:#a67c1a}
 .tab.active{border-bottom-color:var(--accent-ui)}
-.wadd button#wadd-btn,.wadd button#madd-btn,
+.wadd button#wadd-btn,
 .wadd button#vwadd-btn{color:var(--accent-ui);border-color:var(--accent-ui)}
-.wadd button#wadd-btn:hover,.wadd button#madd-btn:hover,
+.wadd button#wadd-btn:hover,
 .wadd button#vwadd-btn:hover{background:color-mix(in srgb,var(--accent-ui) 12%,transparent)}
 /* search ticker (main pages): fits its text + small padding, same look as the All performance dropdown */
-main .controls input#search,main .controls input#wsearch{width:104px;padding:0 10px;font-family:inherit;font-size:12px;font-weight:400;letter-spacing:normal;border-radius:8px;border:1px solid var(--border);background-color:var(--inp)}
-main .controls input#search::placeholder,main .controls input#wsearch::placeholder{color:var(--muted);opacity:1}
-:root:not([data-theme="light"]) main#pg-market .controls input#search{background-color:var(--ec-filter)}
-:root:not([data-theme="light"]) main#pg-market .controls input#search::placeholder{color:#6f6f6f}
+main .controls input#wsearch{width:104px;padding:0 10px;font-family:inherit;font-size:12px;font-weight:400;letter-spacing:normal;border-radius:8px;border:1px solid var(--border);background-color:var(--inp)}
+main .controls input#wsearch::placeholder{color:var(--muted);opacity:1}
+
 /* ===== v8: table scrolls inside its card so the header row stays fixed ===== */
-main#pg-market .tablewrap,main#pg-watch .tablewrap,#pg-rs .rsw{max-height:calc(100dvh - 190px);min-height:240px;overflow:auto;-webkit-overflow-scrolling:touch}
-main#pg-market .tablewrap th,main#pg-watch .tablewrap th,#pg-rs th{position:sticky;top:0;z-index:5;background-color:var(--th);box-shadow:inset 0 -1px 0 var(--border)}
+main#pg-watch .tablewrap,#pg-rs .rsw{max-height:calc(100dvh - 190px);min-height:240px;overflow:auto;-webkit-overflow-scrolling:touch}
+main#pg-watch .tablewrap th,#pg-rs th{position:sticky;top:0;z-index:5;background-color:var(--th);box-shadow:inset 0 -1px 0 var(--border)}
 /* ===== v9: slimmer main-page controls (font sizes unchanged) ===== */
 main .controls input,main .controls select,main .wadd input{height:28px;min-height:28px;max-height:28px}
-main .wadd button#wadd-btn,main .wadd button#madd-btn,
+main .wadd button#wadd-btn,
 main .wadd button#vwadd-btn{height:23px;min-height:23px;max-height:23px}
 /* ===== v10: footer count muted like company names; selected sub-tab = yellow glowing text (no shading/outline); touch devices get no hover shading ===== */
-footer #count,footer #wcount{color:var(--name)}
+footer #wcount{color:var(--name)}
 :root:root:root .side .subitem.on,:root:root:root .side .subitem.on:hover{background:transparent;border-color:transparent;box-shadow:none;padding-left:24px;color:var(--icon-c);font-weight:500;text-shadow:0 0 5px color-mix(in srgb,var(--icon-c) 35%,transparent)}
 @media (hover:none),(pointer:coarse){
 :root:root:root .side .subitem:not(.on):hover{background:transparent;padding-left:13px;text-shadow:none;color:var(--muted)}
@@ -533,15 +507,15 @@ footer #count,footer #wcount{color:var(--name)}
 /* ===== v11: logo word wrapper keeps "marketvibe" one word ===== */
 .brand .lw{color:inherit}
 /* ===== v12: table card hugs its rows (no forced minimum height); grows as tickers are added, scrolls at max-height ===== */
-main#pg-market .tablewrap,main#pg-watch .tablewrap,#pg-rs .rsw{min-height:0;height:auto}
+main#pg-watch .tablewrap,#pg-rs .rsw{min-height:0;height:auto}
 /* ===== v13: Watchlists search/period match Market Pulse; main page titles/subtitles a bit smaller and uniform ===== */
 :root:not([data-theme="light"]) main#pg-watch .controls select,:root:not([data-theme="light"]) main#pg-watch .controls input#wsearch{background-color:var(--ec-filter);border-color:var(--ec-border)}
 :root:not([data-theme="light"]) main#pg-watch .controls select{color:#6f6f6f}
 :root:not([data-theme="light"]) main#pg-watch .controls select option{color:#fff}
 :root:not([data-theme="light"]) main#pg-watch .controls input#wsearch{color:var(--text)}
 :root:not([data-theme="light"]) main#pg-watch .controls input#wsearch::placeholder{color:#6f6f6f}
-main#pg-market h1,main#pg-watch h1,main#pg-rs h1{font-size:19px;font-weight:600;letter-spacing:0;line-height:1.2;margin:0 0 4px}
-main#pg-market .topline .sub,main#pg-watch .topline .sub,main#pg-rs .topline .sub{font-size:11.5px}
+main#pg-watch h1,main#pg-rs h1{font-size:19px;font-weight:600;letter-spacing:0;line-height:1.2;margin:0 0 4px}
+main#pg-watch .topline .sub,main#pg-rs .topline .sub{font-size:11.5px}
 /* ===== v14: Watchlists, RS Ranking and Breadth share Market Pulse's x-position for title and tables (tablet/desktop) ===== */
 @media(min-width:701px){main#pg-watch,main#pg-rs,main#pg-breadth{max-width:none;margin:0;padding:22px 32px}}
 /* ===== v15: Breadth title matches other main titles; tap highlight yellow; Breadth tables 1 and 2 styled like Market Pulse tables ===== */
@@ -576,8 +550,8 @@ main .controls input#hsearch::placeholder{color:var(--muted);opacity:1}
 @media(min-width:701px){main#pg-home{max-width:none;margin:0;padding:22px 32px}}
 @media(max-width:700px){main#pg-home{padding:17px 12px}}
 /* ===== v17: tighter title/subtitle gap; Breadth group row + compact headers; Home period dropdown removed ===== */
-main#pg-market h1,main#pg-watch h1,main#pg-rs h1,main#pg-breadth h1{margin:0 0 1px}
-main#pg-market .topline .sub,main#pg-watch .topline .sub,main#pg-rs .topline .sub,main#pg-breadth .topline .sub,main#pg-home .topline .sub{line-height:14px;margin:0}
+main#pg-watch h1,main#pg-rs h1,main#pg-breadth h1{margin:0 0 1px}
+main#pg-watch .topline .sub,main#pg-rs .topline .sub,main#pg-breadth .topline .sub,main#pg-home .topline .sub{line-height:14px;margin:0}
 main#pg-home .hlogo{margin:0 0 1px;line-height:1.1}
 #pg-breadth #b1 th{padding:6px 8px}
 #pg-breadth #b1 tr.bgrp th{text-align:center;font-size:11px;letter-spacing:.06em;border-bottom:1px solid var(--border);padding:6px 8px}
@@ -706,7 +680,6 @@ aside.side .top,aside.side nav{margin-left:4px;margin-right:-4px}
 .wact-i:hover{background:var(--hover)}.wact-i small{color:var(--muted);margin-left:6px}
 @media(max-width:700px){.wtools{margin-left:auto}#pg-watch .tablehead.wl2,#pg-viewer .tablehead.wl2{flex-wrap:wrap}}
 
-
 /* ===== v7: Watchlist 4 polish - thin pin, flat toolbar icons, compact columns menu, quiet collapsed search ===== */
 #pg-watch .wpin svg{stroke-width:1.15}
 #pg-watch .wpin.on svg{fill:currentColor;fill-opacity:.4}
@@ -781,59 +754,21 @@ aside.side .top,aside.side nav{margin-left:4px;margin-right:-4px}
 .wfoot .g,.wfoot .g:hover{color:color-mix(in srgb,var(--accent-ui) 80%,transparent)}
 
 /* ===== v11: Watchlist 4 is the MASTER layout - all watchlists (+ Market Pulse, RS Ranking, Earnings, Breadth titles) follow it; calm, constant side-menu scrollbar ===== */
-main#pg-market .tablehead strong,main#pg-watch .tablehead strong,main#pg-rs .tablehead strong,main#pg-breadth .tablehead strong,main#pg-viewer .tablehead strong{font-size:12px;font-weight:400;letter-spacing:0}
-main#pg-market #note{display:none}
-main#pg-market footer{justify-content:flex-end;gap:14px}
-main#pg-market footer #foot{color:var(--amber)}
-main#pg-market .tablewrap tbody tr{height:27px}
-main#pg-market .tablewrap tbody td,main#pg-market .tablewrap tbody td.n{font-size:12px;padding-top:4px;padding-bottom:4px;height:27px}
-main#pg-market .tablewrap td,#earn-sec td,#pg-rs td{padding-top:4px;padding-bottom:4px}
-main#pg-market .tablewrap td.ticker,#earn-sec td.ticker{color:#e6e6e6;font-weight:700}
-:root[data-theme="light"] main#pg-market .tablewrap td.ticker,:root[data-theme="light"] #earn-sec td.ticker{color:var(--text)}
-main#pg-market .tablewrap td.n.pos,main#pg-market .tablewrap td.n.neg,#earn-sec .pos,#earn-sec .neg{font-weight:400}
+main#pg-watch .tablehead strong,main#pg-rs .tablehead strong,main#pg-breadth .tablehead strong,main#pg-viewer .tablehead strong{font-size:12px;font-weight:400;letter-spacing:0}
+
+#earn-sec td,#pg-rs td{padding-top:4px;padding-bottom:4px}
+#earn-sec td.ticker{color:#e6e6e6;font-weight:700}
+:root[data-theme="light"] #earn-sec td.ticker{color:var(--text)}
+#earn-sec .pos,#earn-sec .neg{font-weight:400}
 #earn-sec tbody tr,#pg-rs tbody tr{height:27px}
 
-:root:not([data-theme="light"]) main#pg-market{--panel:#161616;--th:#161616;--inp:#111111;--hover:rgba(255,255,255,.05)}
-/* PAGE B (RETIRING) CSS: #pg-market copies of the Watchlist controls (until the next PAGE A marker) */
 /* ===== v12: Watchlist controls (pin, expand, Columns, Actions, 6M/Year toggle) copied to Market Pulse; side menu scrollbar replaced by chevron arrows ===== */
-#pg-market:not(.wl4) .xa{display:none}
-#pg-market.wl4:not(.wl4x) .c6,#pg-market.wl4:not(.wl4x) .cy{display:none}
-#pg-market .wx{display:none}
-#pg-market.wl4:not(.wl4x) .wx[data-x="1"],#pg-market.wl4.wl4x .wx[data-x="0"]{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin:0 0 0 1px;padding:0;border:0;background:transparent;color:var(--amber);cursor:pointer;vertical-align:middle}
-#pg-market.wl4 .wx:hover{color:#ffd27a}
-#pg-market.wl4:not(.wl4x) .wx[data-x="1"],#pg-market.wl4.wl4x .wx[data-x="0"]{width:8px;height:11px;margin:0 0 0 3px}
-#pg-market .wx svg{display:block;width:5px;height:8px}
-#pg-market .wx svg path{stroke-width:3.4}
-#pg-market .uh{display:none!important}
-#pg-market td.ticker .tk{display:flex;align-items:center;gap:2px;min-height:18px}
-#pg-market .wexp,#pg-market .wpin{background:none;border:0;padding:0;margin:0;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
-#pg-market .wexp{width:14px;height:18px}
-#pg-market .wexp svg{width:8px;height:8px;fill:currentColor;transition:transform .15s}
-#pg-market .wexp.open svg{transform:rotate(90deg)}
-#pg-market .wexp:hover,#pg-market .wpin:hover{color:var(--text)}
-#pg-market .wpin{width:16px;height:18px;margin-left:5px;opacity:0;transition:opacity .12s}
-#pg-market .wpin svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(45deg)}
-#pg-market tr.sel .wpin,#pg-market .wpin.on{opacity:1}
-#pg-market .wpin.on{color:var(--amber)}
-#pg-market .wpin.on svg{fill:currentColor}
-@media(hover:hover){#pg-market tr:hover .wpin{opacity:1}}
-#pg-market tr.sel td{background:var(--hover)}
-#pg-market td.company{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#pg-market tr.wdet td{padding:10px 12px 12px 28px;text-align:left;background:var(--hover);white-space:normal}
-#pg-market .wdet-in{color:var(--muted);font-size:12px}
-#pg-market .wdet-in b{color:var(--text);font-weight:600;margin-right:6px}
-#pg-market .wpin svg{stroke-width:1.15}
-#pg-market .wpin.on svg{fill:currentColor;fill-opacity:.4}
-#pg-market .wpin{width:12px;height:16px;margin-left:4px}
-#pg-market .wpin svg{width:10px;height:10px}
-#pg-market .wpin.on{color:var(--amber)}
-#pg-market .wpin.on svg{fill:none;fill-opacity:0}
-#pg-market tr.sel .wpin:not(.on){opacity:0}
-@media(hover:hover){#pg-market tr.sel:hover .wpin:not(.on){opacity:1}}
-@media(hover:none){#pg-market tr.sel .wpin:not(.on){opacity:1}}
-#pg-market tr.pinlast td{border-bottom:2px solid color-mix(in srgb,var(--muted) 55%,transparent)}
-#pg-market .wtools .wtb{color:var(--muted);opacity:.55;font-family:inherit;font-size:12px;font-weight:400}
-#pg-market .wtools .wtb:hover,#pg-market .wtools .wtb.open{color:var(--text);opacity:1}
+
+@media(hover:hover){}
+
+@media(hover:hover){}
+@media(hover:none){}
+
 aside.side{scrollbar-width:none;-ms-overflow-style:none}
 aside.side::-webkit-scrollbar{display:none;width:0;height:0}
 .sarr{position:sticky;flex:0 0 0;height:0;z-index:6;pointer-events:none;overflow:visible}
@@ -872,19 +807,19 @@ aside.side::-webkit-scrollbar{display:none;width:0;height:0}
 #pg-rs .rsc{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 #pg-rs .rsx[aria-expanded="true"] .rsc{transform:rotate(180deg)}
 @media(hover:hover){#pg-rs .rst:hover{color:var(--text)}}
-#pg-market .wr,#pg-watch .wr{display:none}
-#pg-market.wl4:not(.wl4r) .wr[data-r="1"],#pg-market.wl4.wl4r .wr[data-r="0"],#pg-watch.wl4:not(.wl4r) .wr[data-r="1"],#pg-watch.wl4.wl4r .wr[data-r="0"]{display:inline-flex;align-items:center;justify-content:center;width:8px;height:11px;margin:0 0 0 3px;padding:0;border:0;background:transparent;color:var(--amber);cursor:pointer;vertical-align:middle}
-#pg-market .wr:hover,#pg-watch .wr:hover{color:#ffd27a}
-#pg-market .wr svg,#pg-watch .wr svg{display:block;width:5px;height:8px}
-#pg-market .rsa,#pg-watch .rsa{display:none}
-#pg-market.wl4.wl4r .rsa,#pg-watch.wl4.wl4r .rsa{display:table-cell}
-#pg-market.wl4.wl4r .tablewrap table,#pg-watch.wl4.wl4r .tablewrap table{min-width:1000px}
-#pg-market.wl4.wl4x.wl4r .tablewrap table,#pg-watch.wl4.wl4x.wl4r .tablewrap table{min-width:1134px}
+#pg-watch .wr{display:none}
+#pg-watch.wl4:not(.wl4r) .wr[data-r="1"],#pg-watch.wl4.wl4r .wr[data-r="0"]{display:inline-flex;align-items:center;justify-content:center;width:8px;height:11px;margin:0 0 0 3px;padding:0;border:0;background:transparent;color:var(--amber);cursor:pointer;vertical-align:middle}
+#pg-watch .wr:hover{color:#ffd27a}
+#pg-watch .wr svg{display:block;width:5px;height:8px}
+#pg-watch .rsa{display:none}
+#pg-watch.wl4.wl4r .rsa{display:table-cell}
+#pg-watch.wl4.wl4r .tablewrap table{min-width:1000px}
+#pg-watch.wl4.wl4x.wl4r .tablewrap table{min-width:1134px}
 #pg-watch.wl4 .tablewrap table th.xrs:nth-child(n){width:56px}
-#pg-market td.rsc-g,#pg-watch td.rsc-g{color:var(--green)}
-#pg-market td.rsc-b,#pg-watch td.rsc-b{color:var(--blue)}
-#pg-market td.rsc-a,#pg-watch td.rsc-a{color:var(--amber)}
-#pg-market td.rsc-r,#pg-watch td.rsc-r{color:var(--red)}
+#pg-watch td.rsc-g{color:var(--green)}
+#pg-watch td.rsc-b{color:var(--blue)}
+#pg-watch td.rsc-a{color:var(--amber)}
+#pg-watch td.rsc-r{color:var(--red)}
 
 /* ===== Progress: aligned sector tickers, bolder sector names, greener turquoise ===== */
 #pg-rs .rst{display:inline-block;width:32px;margin-right:8px;font-size:10px}
@@ -947,10 +882,10 @@ main#pg-viewer .tab{font-size:13px}
 /* softer gold used by the outlined buttons */
 :root{--vw-gold:#b08f3a}
 /* outlined gold buttons: 1.5px ring drawn as an inset shadow so the rounded corners stay smooth */
-.vw-btn,.wadd button#wadd-btn,.wadd button#madd-btn,.wadd button#vwadd-btn{border:0;color:var(--vw-gold);box-shadow:inset 0 0 0 1.5px var(--vw-gold)}
+.vw-btn,.wadd button#wadd-btn,.wadd button#vwadd-btn{border:0;color:var(--vw-gold);box-shadow:inset 0 0 0 1.5px var(--vw-gold)}
 .vw-btn{height:28px;padding:0 13px;background:transparent;border-radius:8px;font:inherit;font-size:12px;font-weight:600;line-height:1;cursor:pointer;transition:background-color .15s}
 .vw-btn:hover{background:rgba(176,143,58,.12)}
-.wadd button#wadd-btn,.wadd button#madd-btn,
+.wadd button#wadd-btn,
 .wadd button#vwadd-btn{padding-left:13px;padding-right:13px}
 .vw-legend{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px}
 .vw-legend:empty{display:none}
@@ -1096,12 +1031,11 @@ main#pg-breadth .topline>div:first-child,main#pg-rs .topline>div:first-child,mai
 @media(hover:none){#pg-viewer .wdel{opacity:1}}
 @media(max-width:700px){#pg-viewer .tablehead{flex-wrap:wrap;row-gap:8px}#pg-viewer .tablehead .wadd{order:5;flex:0 0 100%;justify-content:flex-end;margin:0}#pg-viewer .tablehead .wtools{margin-left:auto}}
 
-
 /* ===== v12b: Actions -> export icon; Watchlist/Market add-ticker row on phone matches Indices ===== */
 .wtb.wact svg{width:17px;height:17px}
 @media(max-width:700px){
-#pg-watch .tablehead.wl2,#pg-market .tablehead.wl2{padding-bottom:9px}
-#pg-watch .tablehead .wadd,#pg-market .tablehead .wadd{position:relative;top:auto;bottom:auto;left:auto;right:auto;transform:none;order:5;flex:0 0 100%;justify-content:flex-end;margin:0}
+#pg-watch .tablehead.wl2{padding-bottom:9px}
+#pg-watch .tablehead .wadd{position:relative;top:auto;bottom:auto;left:auto;right:auto;transform:none;order:5;flex:0 0 100%;justify-content:flex-end;margin:0}
 }
 
 /* ===== v15: calendar popup - follows app theme; Economic / Earnings toggle ===== */
@@ -1278,7 +1212,7 @@ table.h5tbl td:nth-child(2){color:var(--name);font-size:11px;max-width:190px;ove
 .sbar{position:fixed;width:4px;border-radius:999px;background:var(--side-active);opacity:0;transition:opacity .6s ease;z-index:60;pointer-events:none;display:none;touch-action:none}
 .sbar.show{opacity:1;transition:opacity .12s ease;pointer-events:auto;width:5px}
 @media(max-width:1024px),(hover:none),(pointer:coarse){
-:root .wadd button#wadd-btn,:root .wadd button#madd-btn,:root .wadd button#vwadd-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 13px;line-height:1;text-align:center;text-indent:0;letter-spacing:0;white-space:nowrap;-webkit-appearance:none;appearance:none;margin:0}
+:root .wadd button#wadd-btn,:root .wadd button#vwadd-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 13px;line-height:1;text-align:center;text-indent:0;letter-spacing:0;white-space:nowrap;-webkit-appearance:none;appearance:none;margin:0}
 }
 /* ===== v11b: solid cell above logo, sub-tab weight + alignment ===== */
 :root aside.side .pin{margin-top:-10px;padding-top:10px;top:-10px}
@@ -1341,23 +1275,21 @@ main#pg-watch .tablewrap th{font-size:11px;font-weight:600;text-transform:none;l
 #pg-breadth #b4 tbody tr:hover td.g,#pg-breadth #b4 tbody tr:hover td.r,#pg-breadth #b4 tbody tr.rss:hover td.g,#pg-breadth #b4 tbody tr.rss:hover td.r{background:var(--hover)}
 @media(max-width:700px){#pg-breadth #b4 th,#pg-breadth #b4 tr.bgrp th{font-size:10px}}
 @media(min-width:701px){
-main#pg-market .tablehead.wl2,main#pg-watch .tablehead.wl2{box-sizing:border-box;height:47px;align-items:center}
-main#pg-market .topline,main#pg-watch .topline{flex-wrap:nowrap}
-main#pg-market .topline>div:first-child,main#pg-watch .topline>div:first-child{flex:0 0 auto}
-main#pg-market .topline .controls,main#pg-watch .topline .controls{flex:0 1 auto;min-width:0}
-main#pg-market .topline .controls,main#pg-watch .topline .controls{flex-wrap:nowrap}
-main#pg-market .topline .controls select,main#pg-watch .topline .controls select,main#pg-market .topline .controls input,main#pg-watch .topline .controls input{min-width:0}
+main#pg-watch .tablehead.wl2{box-sizing:border-box;height:47px;align-items:center}
+main#pg-watch .topline{flex-wrap:nowrap}
+main#pg-watch .topline>div:first-child{flex:0 0 auto}
+main#pg-watch .topline .controls{flex:0 1 auto;min-width:0}
+main#pg-watch .topline .controls{flex-wrap:nowrap}
+main#pg-watch .topline .controls select,main#pg-watch .topline .controls input{min-width:0}
 }
 
 /* ===== v15: ticker column stays locked while a table is scrolled sideways ===== */
 main#pg-watch .tablewrap table th[data-key="ticker"],main#pg-watch .tablewrap table td:first-child,
-main#pg-market .tablewrap table th[data-key="ticker"],main#pg-market .tablewrap table td:first-child,
 #vw-table .ticker-table th:first-child,#vw-table .ticker-table td:first-child{position:sticky;left:0}
-main#pg-watch .tablewrap table td:first-child,main#pg-market .tablewrap table td:first-child,#vw-table .ticker-table td:first-child{z-index:3;background-color:var(--panel);box-shadow:1px 0 0 var(--border)}
-main#pg-watch .tablewrap table th[data-key="ticker"],main#pg-market .tablewrap table th[data-key="ticker"]{z-index:8;box-shadow:inset 0 -1px 0 var(--border),1px 0 0 var(--border)}
+main#pg-watch .tablewrap table td:first-child,#vw-table .ticker-table td:first-child{z-index:3;background-color:var(--panel);box-shadow:1px 0 0 var(--border)}
+main#pg-watch .tablewrap table th[data-key="ticker"]{z-index:8;box-shadow:inset 0 -1px 0 var(--border),1px 0 0 var(--border)}
 #vw-table .ticker-table th:first-child{z-index:8;box-shadow:1px 0 0 var(--border)}
-main#pg-watch .tablewrap tr.gap td:first-child,main#pg-market .tablewrap tr.gap td:first-child,#vw-table .ticker-table tr.gap-row td:first-child{position:static;box-shadow:none}
-
+main#pg-watch .tablewrap tr.gap td:first-child,#vw-table .ticker-table tr.gap-row td:first-child{position:static;box-shadow:none}
 
 /* ===================== v2 additions (index_v3) ===================== */
 /* 1. Top bar locked while the page scrolls */
@@ -1417,7 +1349,6 @@ main#pg-watch footer{position:sticky;left:0;width:var(--mw,auto);box-sizing:bord
 main#pg-watch .tablewrap table th[data-key="ticker"],main#pg-watch .tablewrap table td:first-child{left:1px}
 main#pg-watch .tablewrap tr.gap td:first-child{left:auto}
 
-
 /* ===================== v3 additions (index_v4) ===================== */
 /* 1. No sideways scrolling of the page or the side menu (circular finger motions no longer push the menu) */
 html{overflow-x:hidden;overscroll-behavior-x:none}
@@ -1440,7 +1371,6 @@ main#pg-home .topline{align-items:center}
       The 32px page margin left of the card is painted over (page colour) next to the Ticker column and the title row,
       so nothing shows through on the left. (.xs is switched on by a tiny script while the table is scrolled sideways.) */
 
-
 /* ===================== v6 additions (index_v7) ===================== */
 /* Left edge of the Watchlist card, drawn by the sticky title row and sticky Ticker column. These rules are ALWAYS on
    (no .xs switch), so a fast scroll can never show the table running past the card edge while a script catches up.
@@ -1452,7 +1382,6 @@ main#pg-watch .tablewrap table td:first-child::before,main#pg-watch .tablewrap t
 main#pg-watch .tablewrap tr.gap td:first-child::before{display:none}
 main#pg-watch .tablewrap table td:first-child{box-shadow:1px 0 0 var(--border),-1px 0 0 var(--border)}
 main#pg-watch .tablewrap table th[data-key="ticker"]{box-shadow:inset 0 -1px 0 var(--border),1px 0 0 var(--border),-1px 0 0 var(--border)}
-
 
 /* ===================== v7 additions (index_v8) ===================== */
 /* Home page is locked like Watchlists / RS Ranking: top bar stays put, only the page body scrolls under it */
@@ -1467,41 +1396,35 @@ main#pg-home:not([hidden]){flex:1 1 auto;min-height:0;overflow:auto;overscroll-b
 /* side menu: nothing may push it sideways */
 aside.side{overflow-x:hidden;overscroll-behavior-x:none}
 
-
 /* ===================== v8 additions (index_v9) ===================== */
 /* side menu: sized to the VISIBLE screen (100vh is taller than the screen on phones / when browser bars show),
    so the bottom items can be scrolled into view; a little room under the last item */
 aside.side{height:100vh;height:100dvh;max-height:100dvh;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 
-
 /* ===================== v9 additions (index_v10) ===================== */
 /* Market Pulse, Breadth and Chart Viewer are locked like Home / Watchlists / RS Ranking:
    the top bar stays put and only the page body scrolls under it */
-html:has(:is(#pg-market,#pg-breadth,#pg-viewer):not([hidden])),
-body:has(:is(#pg-market,#pg-breadth,#pg-viewer):not([hidden])){height:100%;overflow:hidden}
-.app:has(:is(#pg-market,#pg-breadth,#pg-viewer):not([hidden])){height:100dvh;min-height:0}
-.content:has(:is(#pg-market,#pg-breadth,#pg-viewer):not([hidden])){display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
-@media(min-width:701px){.content:has(:is(#pg-market,#pg-breadth,#pg-viewer):not([hidden])){height:calc(100dvh - 12px);min-height:0}}
-.content:has(:is(#pg-market,#pg-breadth,#pg-viewer):not([hidden])) header{flex:0 0 auto}
-main#pg-market:not([hidden]),main#pg-breadth:not([hidden]),main#pg-viewer:not([hidden]){flex:1 1 auto;min-height:0;width:100%;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html:has(:is(#pg-breadth,#pg-viewer):not([hidden])),
+body:has(:is(#pg-breadth,#pg-viewer):not([hidden])){height:100%;overflow:hidden}
+.app:has(:is(#pg-breadth,#pg-viewer):not([hidden])){height:100dvh;min-height:0}
+.content:has(:is(#pg-breadth,#pg-viewer):not([hidden])){display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
+@media(min-width:701px){.content:has(:is(#pg-breadth,#pg-viewer):not([hidden])){height:calc(100dvh - 12px);min-height:0}}
+.content:has(:is(#pg-breadth,#pg-viewer):not([hidden])) header{flex:0 0 auto}
+main#pg-breadth:not([hidden]),main#pg-viewer:not([hidden]){flex:1 1 auto;min-height:0;width:100%;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 
 /* Selected / hovered row: the sticky Ticker cell is opaque (so columns can slide under it) and used to hide the row
    highlight. The highlight is now laid over the cell's own colour, so the ticker matches the rest of the row. */
 /* hover: ticker cell uses the exact same overlay as the rest of the row (tbody tr:hover = rgba(255,255,255,.03)) */
 main#pg-watch .tablewrap tbody tr:hover td:first-child,
-main#pg-market .tablewrap tbody tr:hover td:first-child,
 #pg-viewer #vw-table .ticker-table tbody tr:hover td:first-child{background-image:linear-gradient(rgba(255,255,255,.03),rgba(255,255,255,.03))}
 /* selected / clicked: whole row incl. ticker = var(--hover) (unchanged look, declared after hover so it wins) */
 main#pg-watch .tablewrap tbody tr.sel td:first-child,
-main#pg-market .tablewrap tbody tr.sel td:first-child,
 #pg-viewer #vw-table .ticker-table tbody tr.active td:first-child{background-image:linear-gradient(var(--hover),var(--hover))}
-
 
 /* ===================== v10 additions (index_v11) ===================== */
 /* Row highlight is instant everywhere: the rows used to fade their background in (0.12s) while the sticky Ticker cell,
    whose highlight is a layered image that cannot fade, switched at once - so the row looked like it lagged behind. */
 tbody tr,tbody tr td{transition:none!important}
-
 
 /* ===================== v11 additions (index_v12): Home index cards ===================== */
 /* line under the logo / search row (same line as under "Sector Performance") */
@@ -1535,15 +1458,12 @@ main#pg-home .topline{padding-bottom:12px;margin-bottom:12px;border-bottom:1px s
 .hcold{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.hcold .card{padding:5px 6px}
 @media(max-width:900px){.hcold{grid-template-columns:1fr 1fr}}@media(max-width:560px){.hcold{grid-template-columns:1fr}}
 
-
 /* ===================== v12 additions (index_v13) ===================== */
 .hcell svg.sp{height:43px}
 .hcell .ax{min-height:10px}
 
-
 /* All page tabs (yellow underline) use the same size/weight as side-menu sub-tabs (e.g. Momentum under Breadth) */
-.tabs .tab,main#pg-market .tab,main#pg-viewer .tab,main#pg-watch .tab,.tab{font-size:12.5px;font-weight:500}
-
+.tabs .tab,main#pg-viewer .tab,main#pg-watch .tab,.tab{font-size:12.5px;font-weight:500}
 
 /* Price Chart (Lightweight Charts) */
 #pg-chart .ck-chart{position:relative}
@@ -1716,10 +1636,8 @@ header .hsbox{height:22px;min-height:0;max-height:none;padding:0 7px;gap:5px;bor
 header .hsbox .ic{width:12px;height:12px}
 header .hsbox input{font-size:11.5px;height:100%;padding:0;line-height:1}
 
-
 /* ===== v20: header search pill height 23.1px ===== */
 header .hsbox{height:23.1px}
-
 
 /* ===== v21: star pill (add to watchlist) + dropdown; cleaner About table ===== */
 #pg-chart .ck-starw{position:relative;z-index:60;display:inline-flex;align-self:center;margin-left:6px;flex:0 0 auto}
@@ -1750,7 +1668,6 @@ table.vw-holdtbl.ck-abtbl td:nth-child(1){width:98px;color:var(--muted);font-siz
 table.vw-holdtbl.ck-abtbl td:nth-child(2){color:var(--text);font-size:13px;font-weight:500}
 table.vw-holdtbl.ck-abtbl tr:first-child td:nth-child(2){font-size:14px;font-weight:600}
 table.vw-holdtbl.ck-abtbl tr:last-child td:nth-child(2){font-weight:400;font-size:12.5px;line-height:1.6;color:color-mix(in srgb,var(--text) 82%,var(--muted))}
-
 
 /* ===== v22: Chart + Trade Plan lock like the other pages (no page wiggle), pill/search tweaks, Home chart pop-up ===== */
 html:has(:is(#pg-chart,#pg-trade):not([hidden])),
@@ -1838,7 +1755,7 @@ html.pop-embed #pg-chart .ck-chart,html.pop-embed #pg-chart .ck-chart>div{backgr
 .ah-p{display:none}
 
 /* ===== v32: PHONE, PORTRAIT ONLY (<=700px wide). Tablets (>700px) and desktop are untouched. ===== */
-@media(max-width:700px) and (orientation:portrait){header{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand ttl ttl" "tick tick stat"}header .brand .lw,header .brand .pico{display:none}header .brand{margin:0}header .pgttl{justify-self:start}main#pg-home .topline{display:none}#pg-chart .ck-px{display:grid;grid-template-columns:auto auto;column-gap:7px;row-gap:3px;align-items:baseline;justify-items:start}#pg-chart .ck-pc{display:contents}.ph-x,.ah-d{display:none}.ah-p{display:inline}#pg-chart .ck-chips{display:none}main#pg-viewer .topline{align-items:flex-start;justify-content:flex-start}.tablehead .wtools{display:none}main#pg-watch .tablewrap>.tablehead.wl2,main#pg-market .tablewrap>.tablehead.wl2,main#pg-viewer .tablehead.wl2,.tablehead.wl2{padding-bottom:9px;height:auto;min-height:0;flex-wrap:nowrap;align-items:center}.tablehead .wadd,#pg-watch .tablehead .wadd,#pg-market .tablehead .wadd,#pg-viewer .tablehead .wadd,main#pg-watch .tablewrap>.tablehead .wadd{position:static;top:auto;bottom:auto;left:auto;right:auto!important;transform:none;order:0;flex:0 0 auto;margin:0 0 0 auto;justify-content:flex-end}.tablehead .wadd input{width:112px;min-width:0}}
+@media(max-width:700px) and (orientation:portrait){header{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand ttl ttl" "tick tick stat"}header .brand .lw,header .brand .pico{display:none}header .brand{margin:0}header .pgttl{justify-self:start}main#pg-home .topline{display:none}#pg-chart .ck-px{display:grid;grid-template-columns:auto auto;column-gap:7px;row-gap:3px;align-items:baseline;justify-items:start}#pg-chart .ck-pc{display:contents}.ph-x,.ah-d{display:none}.ah-p{display:inline}#pg-chart .ck-chips{display:none}main#pg-viewer .topline{align-items:flex-start;justify-content:flex-start}.tablehead .wtools{display:none}main#pg-watch .tablewrap>.tablehead.wl2,main#pg-viewer .tablehead.wl2,.tablehead.wl2{padding-bottom:9px;height:auto;min-height:0;flex-wrap:nowrap;align-items:center}.tablehead .wadd,#pg-watch .tablehead .wadd,#pg-viewer .tablehead .wadd,main#pg-watch .tablewrap>.tablehead .wadd{position:static;top:auto;bottom:auto;left:auto;right:auto!important;transform:none;order:0;flex:0 0 auto;margin:0 0 0 auto;justify-content:flex-end}.tablehead .wadd input{width:112px;min-width:0}}
 
 /* ===== v33: Watchlist header line = single line like Indices; phone Watchlist/RS page background = page black; label spans keep label size; pop-up price block left in portrait ===== */
 main#pg-watch .tablewrap th{border-bottom:0}
@@ -1848,7 +1765,6 @@ main#pg-watch .tablewrap th{border-bottom:0}
   html.pop-embed #pg-chart .ck-rt{flex:0 0 100%;margin-left:0;align-items:flex-start}
   html.pop-embed #pg-chart .ck-twin{justify-content:flex-start}
 }
-
 
 /* ===== v34 (style_v14): Watchlists on tablet + phone - rounded bottom corners; 52wH / ATR% / ATRx headers centered ===== */
 @media(max-width:1024px),(hover:none),(pointer:coarse){
@@ -1868,7 +1784,6 @@ main#pg-watch .tablewrap th{border-bottom:0}
   #pg-watch.wl4 .tablewrap th[data-key="h52"] .sort0,#pg-watch.wl4 .tablewrap th[data-key="atr"] .sort0,#pg-watch.wl4 .tablewrap th[data-key="atrx"] .sort0{margin:0 -9px 0 -2px}
 }
 
-
 /* ===== v35: Add ticker field + "+ Add" button (all Watchlist / Market Pulse table headers) copy the header Search pill: 23.1px tall, 11.5px text, 6px corners, thin dark outline, same colours ===== */
 :root main .wadd{height:auto;align-items:center}
 :root main .wadd input{height:23.1px;min-height:23.1px;max-height:23.1px;box-sizing:border-box;padding:0 7px;font-family:inherit;font-size:11.5px;line-height:1;border:1px solid var(--side-line,#222);border-radius:6px;background:var(--bg);color:var(--text)}
@@ -1876,7 +1791,7 @@ main#pg-watch .tablewrap th{border-bottom:0}
 :root main .wadd input:hover{border-color:#2d2d2d}
 :root main .wadd input:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent);outline:none}
 @media(min-width:701px){:root main .wadd input{width:146px}}
-:root main .wadd button#wadd-btn,:root main .wadd button#madd-btn,:root main .wadd button#vwadd-btn{height:23.1px;min-height:23.1px;max-height:23.1px;box-sizing:border-box;padding:0 12px;font-family:inherit;font-size:11.5px;line-height:1;border-radius:6px;box-shadow:inset 0 0 0 1px var(--vw-gold)}
+:root main .wadd button#wadd-btn,:root main .wadd button#vwadd-btn{height:23.1px;min-height:23.1px;max-height:23.1px;box-sizing:border-box;padding:0 12px;font-family:inherit;font-size:11.5px;line-height:1;border-radius:6px;box-shadow:inset 0 0 0 1px var(--vw-gold)}
 
 /* ===== v35: chart pop-up - X close is yellow and bold (drawn thick), no title text ===== */
 #hm-chart-x{display:flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;font-size:0;color:var(--accent,#e0a82e);opacity:1}
@@ -1894,7 +1809,7 @@ main#pg-watch .tablewrap tbody tr:last-child td:first-child::after{content:"";po
 #pg-watch.wl4 .tablewrap th[data-key="atr"] .sort0,#pg-watch.wl4 .tablewrap th[data-key="atrx"] .sort0{margin:0 -9px 0 -2px}
 
 /* + Add: smaller pill, text weight/size like the Add ticker(s) field text */
-:root main .wadd button#wadd-btn,:root main .wadd button#madd-btn,:root main .wadd button#vwadd-btn{height:20px;min-height:20px;max-height:20px;padding:0 11px;font-size:11.5px;font-weight:400;letter-spacing:0}
+:root main .wadd button#wadd-btn,:root main .wadd button#vwadd-btn{height:20px;min-height:20px;max-height:20px;padding:0 11px;font-size:11.5px;font-weight:400;letter-spacing:0}
 
 /* PC: the sideways scroll bar sits right under the table (page area ends after the table) instead of at the bottom of the screen */
 @media(min-width:1025px) and (hover:hover) and (pointer:fine){
@@ -1955,7 +1870,6 @@ html.pop-embed,html.pop-embed body,html.pop-embed .content,html.pop-embed main#p
 .hm-chartwin .hm-search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
 .hm-chartwin .econ-modal-header{padding:3px 0 7px}
 
-
 /* ===== v42: chart pop-up - menu button, wider frame and bigger price block on phones ===== */
 .hm-chartwin .hm-menu{display:none;background:none;border:0;padding:0;width:30px;height:30px;font-size:20px;line-height:1;color:var(--text);cursor:pointer}
 @media(max-width:700px){.hm-chartwin .hm-menu{display:block}
@@ -1981,7 +1895,6 @@ header .hbtns{display:none}
 @media(max-width:700px) and (orientation:portrait){header .hsbox{margin-right:62px}header .pgttl{white-space:nowrap}header .hbtns{display:flex;grid-column:3/5;grid-row:1;justify-self:end;align-self:center;gap:6px}}
 
 /* ===== v46: Chart tab chart 45px shorter (phone portrait) ===== */
-
 
 /* ===== v47: Chart tab - no page scroll thumb showing by the side menu (phones) ===== */
 @media(max-width:700px){
@@ -2070,7 +1983,6 @@ html.pop-embed #pg-chart{--green:#10b981;--red:#ef5350}
 #pg-chart .ck-card.shut .ck-kst::after{content:"▸"}
 #pg-chart .ck-card.shut>:not(h3){display:none}
 
-
 /* v62: white chart ticker, rounded title bar, grey switches, time frame drop-down */
 #pg-chart h3 #ck-ttltk{color:var(--text)}
 #pg-chart .ck-card>h3{border-radius:9px 9px 0 0}
@@ -2101,7 +2013,7 @@ span.sybox{display:inline-flex;align-items:center;margin-right:32px}
 html[data-sync="saving"] .syb i{background:#e2a400}
 html[data-sync="err"] .syb i{background:#d64545}
 html[data-sync="off"] .syb i{background:none;border:1px solid #8a8a8e;box-sizing:border-box}
-main .controls .sybox input#search,main .controls .sybox input#wsearch,main .controls .sybox input#hsearch{width:78px}
+main .controls .sybox input#wsearch,main .controls .sybox input#hsearch{width:78px}
 header .hsbox.sybox{width:110px;margin-right:32px}
 @media(max-width:700px){header .hsbox.sybox{width:auto;max-width:142px;margin-right:30px}}
 .hm-chartwin .hm-search.sybox{flex:0 1 142px;margin-right:38px}
@@ -2156,7 +2068,6 @@ header .hsbox.sybox{margin-right:30px}
 .hm-chartwin .hm-search.sybox,#hm-chart-ov .hm-chartwin .hm-search.sybox{flex:0 1 136px;margin:0 24px 0 auto!important}
 #hm-chart-ov .hm-chartwin #hm-chart-x{margin:0}
 
-
 /* v69: pop-up chart floats above the page: rounded, thin light edge, soft white glow */
 #hm-chart-ov .hm-chartwin{border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 0 40px 10px rgba(120,120,128,.34),0 22px 64px 6px rgba(0,0,0,.95)}
 :root[data-theme="light"] #hm-chart-ov .hm-chartwin{border-color:rgba(0,0,0,.12);box-shadow:0 0 18px 2px rgba(0,0,0,.18),0 14px 40px rgba(0,0,0,.25)}
@@ -2168,9 +2079,7 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
 
 /* v71: phone portrait - fixed-width time frame button; single candle/bar button */
 
-
 /* v72: phone portrait - header order: ticker, time frame, settings, candle/bar; tighter gaps; ATR beside the TradingView button */
-
 
 /* v74: drawing tools */
 #pg-chart #ck-pen{order:9}
@@ -2217,12 +2126,9 @@ html.pop-embed main#pg-chart{height:100dvh!important;max-height:none!important;m
 
 /* phone portrait: chart sits 5px from both screen edges; Chart tab scroll thumb stays visible */
 
-
 /* v81: phone portrait Chart tab - header lines up with the hamburger (12px); slim right gutter for a pop-up style scroll bar */
 
-
 /* phone portrait Chart tab: skinny thumb bar, wider touch area that reaches further into the price axis */
-
 
 #pc-x{display:none;width:30px;height:30px;padding:0;border:0;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;align-items:center;justify-content:center}
 .pop-chart #pc-x{display:flex}
@@ -2260,15 +2166,14 @@ header .status #pc-x,header .hbtns #pc-x{order:99;margin:0 0 0 2px;position:rela
 html:root body table:not(.ck-abtbl) tbody tr:is(:hover,.sel,.active,.hov):not(.gap,.gap-row,.rsh)>td{background-color:var(--panel)!important;background-image:linear-gradient(var(--hover),var(--hover))!important}
 
 /* pin sits in its own strip left of the expand arrow; padding-right keeps the Ticker column the same width */
-main#pg-watch#pg-watch .tablewrap th[data-key="ticker"],main#pg-market#pg-market .tablewrap th[data-key="ticker"],#pg-viewer#pg-viewer #vw-table th[data-sort-by="symbol"]{padding-left:17px}
-main#pg-watch#pg-watch .tablewrap td.ticker,main#pg-market#pg-market .tablewrap td.ticker{padding-left:17px;padding-right:28px}
+main#pg-watch#pg-watch .tablewrap th[data-key="ticker"],#pg-viewer#pg-viewer #vw-table th[data-sort-by="symbol"]{padding-left:17px}
+main#pg-watch#pg-watch .tablewrap td.ticker{padding-left:17px;padding-right:28px}
 #pg-viewer#pg-viewer #vw-table td.ticker{padding-left:17px;padding-right:13px}
-main#pg-watch#pg-watch td.ticker .wpin,main#pg-market#pg-market td.ticker .wpin,#pg-viewer#pg-viewer #vw-table td.ticker .wpin{position:absolute;left:0;top:0;bottom:0;width:17px;height:auto;margin:0;padding:0}
+main#pg-watch#pg-watch td.ticker .wpin,#pg-viewer#pg-viewer #vw-table td.ticker .wpin{position:absolute;left:0;top:0;bottom:0;width:17px;height:auto;margin:0;padding:0}
 td.ticker .wpin::before{content:"";position:absolute;top:0;bottom:0;right:0;left:-10px}
 
 /* "Ticker" heading centred in its cell */
-main#pg-watch#pg-watch#pg-watch .tablewrap th[data-key="ticker"],main#pg-market#pg-market#pg-market .tablewrap th[data-key="ticker"],#pg-viewer#pg-viewer#pg-viewer #vw-table th[data-sort-by="symbol"]{text-align:center;padding-left:0;padding-right:0}
-
+main#pg-watch#pg-watch#pg-watch .tablewrap th[data-key="ticker"],#pg-viewer#pg-viewer#pg-viewer #vw-table th[data-sort-by="symbol"]{text-align:center;padding-left:0;padding-right:0}
 
 /* watchlist +/- button */
 #wl-add,#ks-add{color:var(--green,#10b981)!important}
