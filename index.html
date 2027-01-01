@@ -9,7 +9,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=95;
+<script>var BUILD=96;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -40,7 +40,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
     <input id="gsearch" inputmode="email" autocorrect="off" spellcheck="false" type="text" placeholder="Search ticker..." autocomplete="off" autocapitalize="characters">
     <kbd>&#8984;K</kbd>
   </label>
-  <div id="histNav"><button class="item" type="button" id="hBack" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14"/><path d="M18 6l-6 6 6 6"/></svg><span class="lb">Back</span></button><button class="item" type="button" id="hFwd" disabled><span class="lb">Forward</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14"/><path d="M6 6l6 6-6 6"/></svg></button></div>
+  <div id="histNav"><button class="item" type="button" id="hBack" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="lb">Back</span></button><button class="item" type="button" id="hFwd" disabled><span class="lb">Forward</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
 </div><div class="top"><button class="item on" data-page="home" id="home" title="Home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span class="lb">Home</span></button><button class="item" type="button" id="calBtn" title="Calendar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" shape-rendering="geometricPrecision"><rect x="4.5" y="5.5" width="15" height="14" rx="2.5"/><path d="M15.5 3.5v3.5M8.5 3.5v3.5M4.5 10.5h15"/></svg><span class="lb">Calendar</span></button><button class="item" data-page="chart" id="chartNav" title="Chart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 15l3-4 3 2 5-6"/></svg><span class="lb">Chart</span></button><div class="grp" id="grpW"><button class="item" data-page="watch" id="wlb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h.01M8 6h13M3 12h.01M8 12h13M3 18h.01M8 18h13"/></svg><span class="lb">Watchlists</span><span class="car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="subs" id="wsubs"></div><div class="subs" id="wnav"></div></div></div><nav>
 <div class="grp open" id="grpM"><button class="item" data-page="market" id="mkt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span class="lb">Market Pulse</span><span class="car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="subs" id="subs"></div></div>
 <div class="grp" id="grpB"><button class="item" data-page="breadth" id="brd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span class="lb">Breadth</span><span class="car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="subs"><button class="subitem sb on" data-b="momentum">Momentum</button><button class="subitem sb" data-b="internals">Internals</button><button class="subitem sb" data-b="mas">% &gt; MAs</button></div></div>
@@ -3021,7 +3021,7 @@ s.addEventListener('transitionend',u)})();
 </script>
 <script>
 (function(){function tag(){var e=document.createElement('span');e.className='bld';e.textContent='v'+BUILD;return e}
- var s=document.getElementById('side');var l=document.getElementById('sideLogo');if(s&&l)l.after(tag());
+ var s=document.getElementById('side');var l=document.getElementById('sideLogo');var n=s&&s.querySelector('nav');if(n)n.appendChild(tag());
  var m=document.querySelector('#hm-chart-ov .hm-menu');if(m)m.after(tag())})();
 </script>
 <script>
@@ -3178,7 +3178,7 @@ if(window.visualViewport){visualViewport.addEventListener('resize',move);visualV
   var box=s.getBoundingClientRect();if(dx<0&&a.x<box.left+box.width*2/3)return;s.classList.toggle('collapsed',dx<0)},{passive:true});
  s.addEventListener('touchcancel',function(){g=null},{passive:true});
  var b=s.querySelector('.bld'),st=s.querySelector('nav'),l=document.getElementById('sideLogo');if(!b||!st||!l)return;
- function place(){if(mq.matches)st.appendChild(b);else l.after(b)}
+ function place(){st.appendChild(b)}
  mq.addEventListener('change',place);place()})();
 </script>
 <script>
@@ -3741,7 +3741,7 @@ function draw(){var map={};[].forEach.call(src.children,function(b){map[b.datase
  if(!pins){var want=['DAY focus','NickRTL','Tribeca','Health 1'],named=want.map(function(n){return free.filter(function(k){return map[k].textContent===n})[0]}).filter(Boolean);
   pins=named.concat(free.filter(function(k){return named.indexOf(k)<0})).slice(0,4)}
  var shown=pins.filter(function(k){return map[k]});nav.textContent='';
- [['ov','Overview'],['th','Themes']].forEach(function(p){var w=el('div','sp-row',nav),i=el('button','sp',w);i.innerHTML=PIN;i.style.visibility='hidden';i.tabIndex=-1;i.setAttribute('aria-hidden','true');var b=el('button','subitem',w,p[1]);b.dataset.page=p[0];if(pages[p[0]]&&!pages[p[0]].hidden)b.classList.add('on');b.onclick=function(){openPg(p[0],p[1])}});
+ [['ov','Overview'],['th','Themes']].forEach(function(p){var b=el('button','subitem',nav,p[1]);b.dataset.page=p[0];if(pages[p[0]]&&!pages[p[0]].hidden)b.classList.add('on');b.onclick=function(){openPg(p[0],p[1])}});
  function row(box,k){var b=el('button','subitem'+(map[k].classList.contains('on')&&!pages.watch.hidden?' on':''),box);el('span','',b,map[k].textContent);b.onclick=function(){map[k].click();draw()};return b}
  shown.forEach(function(k){var w=el('div','sp-row',nav),i=el('button','sp',w);i.innerHTML=PIN;i.title='Unpin';i.setAttribute('aria-label','Unpin '+map[k].textContent);
   i.onclick=function(){pins=shown.filter(function(x){return x!==k});put('mp-side-pins',pins);draw()};row(w,k)});
@@ -3754,18 +3754,36 @@ function draw(){var map={};[].forEach.call(src.children,function(b){map[b.datase
 new MutationObserver(draw).observe(src,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});draw()})();
 </script>
 <style>
-html body #side #histNav{display:flex;flex:none;border:1px solid rgba(128,128,128,.28);border-radius:8px}
-html body #side #histNav .item{flex:1 1 0;width:auto;min-width:0;height:34px;margin:0;justify-content:center}
+html body #side #histNav{display:flex;flex:none;box-sizing:border-box;height:30px;margin:0;border:1px solid rgba(128,128,128,.28);border-radius:8px}
+html body #side #histNav .item{flex:1 1 0;width:auto;min-width:0;height:100%;margin:0;justify-content:center}
 html body #side #histNav .item+.item{border-left:1px solid rgba(128,128,128,.28)}
 html body #side #histNav .item:disabled{opacity:.4;pointer-events:none}
-html body #side.collapsed #histNav{display:none}
+html body aside#side .pin{gap:4px;padding-bottom:6px}
+@media (min-width:701px){
+ html body aside#side.collapsed #histNav{margin:0 -6px;align-self:stretch}
+ html body aside#side.collapsed #histNav .item{height:100%;margin:0;padding:0;gap:0}
+ html body aside#side.collapsed #histNav .item::after{content:none}
+ html body aside#side.collapsed #histNav .lb{display:none}
+}
+/* watchlist sub tabs behave like every other sub tab */
+#side #wnav button{width:calc(100% - 6px)}
+#side #wnav .sp-row{margin-right:6px}
+#side #wnav .sp-row .sp{width:12px}
+#side #wnav .sp-row .subitem{width:100%;min-width:0}
+#side #wnav .subitem{height:auto;padding:5px 13px 5px 23px;margin-bottom:2px;border:1px solid transparent;line-height:normal}
+#side #wnav .sp-row .subitem{padding-left:6px}
+#side #wnav .subitem:not(.on):hover{background:transparent;color:var(--muted)}
+:root:not([data-theme="light"]) #side #wnav .subitem:not(.on):hover{color:var(--ec-text2)}
+#side #wnav .subitem.on,#side #wnav .subitem.on:hover{background:transparent;border-color:transparent;padding-left:31px;color:var(--icon-c);text-shadow:0 0 5px color-mix(in srgb,var(--icon-c) 35%,transparent)}
+#side #wnav .sp-row .subitem.on,#side #wnav .sp-row .subitem.on:hover{padding-left:14px}
+:root:not([data-theme="light"]) #side #wnav .subitem:not(.on){color:var(--ec-text2)}
+html body #side nav .bld{display:block;margin:8px 0 0;text-align:center}
 </style>
 <script>/* side menu Back / Forward: history of pages opened inside the app */
 (function(){var row=document.getElementById('histNav'),box=document.getElementById('sbox'),top=document.querySelector('#side .pin-top');
 var B=document.getElementById('hBack'),F=document.getElementById('hFwd'),list=[],at=-1,busy=false,t=null;
-/* same margins as the search field */
-function fit(){var s=box.closest('#side .pin-top ~ *')||box,c=getComputedStyle(s),g=s.offsetTop-top.offsetTop-top.offsetHeight;
- row.style.margin=(g>0?g:8)+'px '+c.marginRight+' 0 '+c.marginLeft}
+/* same height as the search field */
+function fit(){if(box.offsetHeight)row.style.height=box.offsetHeight+'px'}
 function now(){var p=localStorage.getItem('last-page');return{p:p,w:p==='watch'?wact:''}}
 function btns(){B.disabled=at<1;F.disabled=at>=list.length-1}
 function note(){clearTimeout(t);t=setTimeout(function(){if(busy)return;var n=now(),c=list[at];if(c&&c.p===n.p&&c.w===n.w)return;list=list.slice(0,at+1);list.push(n);at++;btns()},50)}
