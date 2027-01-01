@@ -2404,3 +2404,13 @@ button.oc-s{display:flex;align-items:center;gap:12px;width:100%;margin-top:6px;p
 .oc-s svg{width:16px;height:16px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2}
 .oc-s[aria-expanded="true"] svg{transform:rotate(180deg)}
 .oc-x[hidden]{display:none}
+
+/* one-row collapsed card */
+.oc{padding:0 12px}
+button.oc-s{height:36px;margin:0;padding:0;gap:8px;font-size:12px}
+.oc-s b{flex:1;min-width:0;text-align:left;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc-s em{font-style:normal;min-width:52px;text-align:right}.oc-s em.pos{color:var(--green)}.oc-s em.neg{color:var(--red)}
+.oc-s svg{width:14px;height:14px;margin:0;flex:none}
+.oc-x{padding-bottom:10px}
+.oc-x .oc-m{margin:4px 0 10px}
+.oc-grid{gap:6px}
