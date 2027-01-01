@@ -2414,3 +2414,21 @@ button.oc-s{height:36px;margin:0;padding:0;gap:8px;font-size:12px}
 .oc-x{padding-bottom:10px}
 .oc-x .oc-m{margin:4px 0 10px}
 .oc-grid{gap:6px}
+
+/* overview heatmap */
+.ht-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ht-tabs{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--border);border-radius:9px}
+.ht-tabs button{background:none;border:0;border-radius:6px;padding:5px 9px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer}
+.ht-tabs button.on{background:var(--side-active);color:var(--text)}
+.ht-ctl{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.ht-ctl select,.ht-ctl input{height:30px;padding:0 8px;font:inherit;font-size:12px;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:8px}
+.ht-ctl input{width:130px}
+.ht-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.ht{display:flex;flex-direction:column;gap:5px;min-width:0;padding:8px 10px;text-align:left;font:inherit;color:var(--text);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);border-radius:9px;background:color-mix(in srgb,var(--c) var(--h),var(--panel));cursor:pointer}
+.ht-t{display:flex;justify-content:space-between;gap:6px;font-size:12px}
+.ht-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ht-t em{font-style:normal;font-weight:600}
+.ht-t em.pos,.ht-t em.neg{color:var(--text)}
+.ht-n{font-size:10.5px;color:var(--muted)}
+.ht-b{display:flex;gap:4px}.ht-b i{flex:1;height:4px;border-radius:3px;background:color-mix(in srgb,var(--text) 12%,transparent)}.ht-b i.lit{background:var(--c)}
+.ht-pin{width:10px;height:10px;margin-right:4px;fill:none;stroke:var(--amber);stroke-width:1.5;transform:rotate(45deg)}
