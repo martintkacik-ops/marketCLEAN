@@ -17,7 +17,7 @@ html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fi
    var m=t.match(/var BUILD=(\d+);/),n=m?+m[1]:0;busy=false;if(n<=BUILD)return;
    var u=new URL(location.href);if(u.searchParams.get('v')===String(n))return;u.searchParams.set('v',n);location.replace(u.href)}).catch(function(){busy=false})}
  check();document.addEventListener('visibilitychange',check)})();
-</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=100">
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>marketvibe</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23000'/%3E%3Ctext x='4' y='45' font-family='Arial,Helvetica,sans-serif' font-size='48' font-weight='800' textLength='56' lengthAdjust='spacingAndGlyphs' fill='%2300b7ff'%3Em%3Ctspan fill='%23ffd21f'%3Ev%3C/tspan%3E%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style_v12.css?v=101">
 <link rel="stylesheet" href="phone.css?v=21"><link rel="stylesheet" href="tablet.css?v=34"><link rel="stylesheet" href="pc.css?v=13"></head><body>
 <script>window.SORT0_SVG='<svg viewBox="0 0 11 11" aria-hidden="true"><path d="M5.5 1 8.6 4.6H2.4zM5.5 10 2.4 6.4h6.2z" fill="currentColor"/></svg>';window.SORT0='<span class="sort0">'+SORT0_SVG+'</span>';</script>
 
@@ -3676,6 +3676,29 @@ html.ck-tools .ck-rssw button{display:none!important}
  function sync(){var I=window.__ind;if(!I)return;for(var k in B){var v=I.on(k);B[k].classList.toggle('on',v);B[k].setAttribute('aria-pressed',String(v))}}
  setInterval(sync,300);sync()})();
 </script>
+<script>/* Overview and Themes pages */
+(function(){var host=document.querySelector('.content');
+['ov','th'].forEach(function(id){var m=document.createElement('main');m.id='pg-'+id;m.className='cardpg';m.hidden=true;host.appendChild(m);pages[id]=m});
+function head(t,sub){return '<div class="topline"><div><h1>'+t+'</h1><div class="sub">'+sub+'</div></div></div>'}
+function pct(v){return (v>0?'+':'')+v.toFixed(2)+'%'}
+function tone(v){return v<0?'neg':'pos'}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+/* vals: day % of each ticker; mover: [ticker, %] */
+function card(name,vals,mover,key){var n=vals.length,up=0,dn=0,sum=0;vals.forEach(function(v){if(v>0)up++;if(v<0)dn++;sum+=v});var avg=n?sum/n:0,max=Math.max.apply(null,vals.map(Math.abs).concat(.01));
+ var bars=vals.slice(0,10).map(function(v,i){var h=Math.max(2,Math.abs(v)/max*14);return '<rect class="'+tone(v)+'" x="'+i*7+'" y="'+(v<0?16:16-h)+'" width="4" height="'+h+'"/>'}).join('');
+ return '<div class="oc"><div class="oc-h"><b>'+esc(name)+'</b><span class="oc-avg '+tone(avg)+'">'+pct(avg)+' avg</span></div><div class="oc-s">'+up+' up · '+dn+' down'+(n-up-dn?' · '+(n-up-dn)+' unch':'')+'</div><div class="oc-m"><div class="oc-bar"><i style="flex:'+up+';background:var(--green)"></i><i style="flex:'+dn+';background:var(--red)"></i><i style="flex:'+(n-up-dn)+';background:var(--muted)"></i></div><svg viewBox="0 0 70 32" aria-hidden="true">'+bars+'</svg></div><div class="oc-f"><span>Biggest mover:</span><span>'+(mover?'<b>'+esc(mover[0])+'</b> <b class="'+tone(mover[1])+'">'+pct(mover[1])+'</b>':'—')+'</span></div><div class="oc-f oc-b"><span>'+n+' tickers</span>'+(key?'<button type="button" data-k="'+esc(key)+'">Open Table →</button>':'')+'</div></div>'}
+var CHIPS=['Day Focus','Sectors & Themes','Momentum'],MORE=['Health & Biotech','Tech & Software','Large Cap / MAGS 7','Setups (VCP/Tight)','Indices & Breadth','+ New Group'];
+function overview(){var tabs=[].slice.call(document.querySelectorAll('#wsubs .subitem')),pins=[];try{pins=JSON.parse(localStorage.getItem('mp-side-pins'))||[]}catch(e){}
+ var keys=pins.filter(function(k){return wdata[k]});if(!keys.length)keys=tabs.slice(0,4).map(function(b){return b.dataset.t});
+ pages.ov.innerHTML=head('Watchlists Overview','Market pulse across watchlists')+'<div class="oc-chips">'+CHIPS.map(function(c){return '<span class="pinned">Pinned: '+esc(c)+'</span>'}).join('')+MORE.map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</div><div class="oc-grid">'+keys.map(function(k){var rows=(wdata[k]||[]).filter(function(r){return r&&typeof r[2]==='number'}),top=rows.slice().sort(function(a,b){return Math.abs(b[2])-Math.abs(a[2])})[0];return card(WN[k]||k,rows.map(function(r){return r[2]}),top&&[top[0],top[2]],k)}).join('')+'</div>'}
+/* sample theme figures */
+var THEMES=[['Health & Biotech',[.8,-1.2,-.6,2.1,-1.5,.4,-1.1,-.9,-1.4],['LLY',2.1]],['Tech & Software',[1.9,2.4,.6,-.8,3.1,1.2,-.4,1.5],['PANW',3.1]],['Large Cap / MAGS 7',[1.1,.7,-.3,1.8,.9,-1,2.2],['NVDA',2.2]],['Setups (VCP/Tight)',[.5,.9,3.85,-.2,1.4,0,.6],['EXEL',3.85]],['Momentum',[2.6,1.7,-1.3,3.4,.8,1.1],['PLTR',3.4]],['Indices & Breadth',[.4,-.2,.3,.6,-.5],['QQQ',.6]]];
+window.openPg=function(id,title){if(id==='ov')overview();else pages.th.innerHTML=head('Themes','Market pulse across themes · sample data')+'<div class="oc-grid">'+THEMES.map(function(t){return card(t[0],t[1],t[2])}).join('')+'</div>';
+ showPage(id);document.getElementById('grpW').classList.add('open');var h=document.getElementById('pgttl');if(h)h.textContent=title;
+ document.querySelectorAll('#wnav .subitem').forEach(function(b){b.classList.toggle('on',b.dataset.page===id)})};
+pages.ov.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var s=[].filter.call(document.querySelectorAll('#wsubs .subitem'),function(x){return x.dataset.t===b.dataset.k})[0];if(s)s.click()});
+})();
+</script>
 <script>/* side menu: up to 4 pinned lists, then groups. #wsubs stays (hidden) as the source */
 (function(){var src=document.getElementById('wsubs'),nav=document.getElementById('wnav');if(!src||!nav)return;
 var GROUPS=[['MAs',['L101','L102','L103','L104']],['Earnings',['L105','L106']]],grouped=[].concat(GROUPS[0][1],GROUPS[1][1]);
@@ -3690,7 +3713,8 @@ function draw(){var map={};[].forEach.call(src.children,function(b){map[b.datase
  if(!pins){var want=['DAY focus','NickRTL','Tribeca','Health 1'],named=want.map(function(n){return free.filter(function(k){return map[k].textContent===n})[0]}).filter(Boolean);
   pins=named.concat(free.filter(function(k){return named.indexOf(k)<0})).slice(0,4)}
  var shown=pins.filter(function(k){return map[k]});nav.textContent='';
- function row(box,k){var b=el('button','subitem'+(map[k].classList.contains('on')?' on':''),box);el('span','',b,map[k].textContent);b.onclick=function(){map[k].click();draw()};return b}
+ [['ov','Overview'],['th','Themes']].forEach(function(p){var b=el('button','subitem',nav,p[1]);b.dataset.page=p[0];if(pages[p[0]]&&!pages[p[0]].hidden)b.classList.add('on');b.onclick=function(){openPg(p[0],p[1])}});
+ function row(box,k){var b=el('button','subitem'+(map[k].classList.contains('on')&&!pages.watch.hidden?' on':''),box);el('span','',b,map[k].textContent);b.onclick=function(){map[k].click();draw()};return b}
  shown.forEach(function(k){var w=el('div','sp-row',nav),i=el('button','sp',w);i.innerHTML=PIN;i.title='Unpin';i.setAttribute('aria-label','Unpin '+map[k].textContent);
   i.onclick=function(){pins=shown.filter(function(x){return x!==k});put('mp-side-pins',pins);draw()};row(w,k)});
  if(shown.length<4){var add=el('button','wg sp-add',nav,'+ Pin a list');add.onclick=function(){adding=!adding;draw()};

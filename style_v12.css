@@ -2373,3 +2373,26 @@ html body #wl-ov .wl-list button.wl-item{box-sizing:border-box;padding-left:8px;
 #wnav .wg .car{transform:none}
 #wnav .wg-body{margin-left:12px;padding-left:8px;border-left:1px solid var(--side-line)}
 #wnav .wg-body[hidden]{display:none}
+
+/* pin: tilted like the table pin, aligned with other sub items */
+#wnav .sp-row .sp{flex:0 0 12px;width:12px;margin-left:10px}
+#wnav .sp-row .sp svg{width:12px;height:12px;flex:0 0 12px;stroke-width:1.5;transform:rotate(45deg)}
+#wnav .sp-row .subitem{padding-left:6px}
+/* Overview and Themes pages */
+.cardpg h1{font-size:20px;font-weight:600}
+.cardpg .topline .sub{font-size:10.5px;line-height:14px;margin:0}
+.oc-chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.oc-chips span{padding:7px 10px;border:1px solid transparent;border-radius:8px}
+.oc-chips .pinned{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 45%,transparent);background:color-mix(in srgb,var(--amber) 12%,transparent)}
+.oc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.oc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px}
+.oc-h,.oc-f,.oc-m{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.oc-h b{font-size:15px}
+.oc-avg{padding:3px 8px;border-radius:99px;font-size:12px;border:1px solid currentColor}
+.oc-s,.oc-f{font-size:12px;color:var(--muted)}
+.oc-f b{color:var(--text)}.oc-f b.pos{color:var(--green)}.oc-f b.neg{color:var(--red)}
+.oc-m{margin:12px 0}
+.oc-bar{flex:1;display:flex;gap:2px;height:7px;border-radius:9px;overflow:hidden}
+.oc-m svg{width:70px;height:32px}.oc-m rect.pos{fill:var(--green)}.oc-m rect.neg{fill:var(--red)}
+.oc-b{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.oc-b button{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
