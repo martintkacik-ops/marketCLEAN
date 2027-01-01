@@ -9,7 +9,7 @@
 <style>html.pop-embed,html.pop-embed body{background:#161616}html.pop-embed[data-theme=light],html.pop-embed[data-theme=light] body{background:#fff}
 html.pop-bare body{overflow:hidden}html.pop-bare #pg-chart #ck-chart{position:fixed!important;inset:0!important;height:auto!important;margin:0!important;z-index:9999}html.pop-bare #ck-cx,html.pop-bare .sbar,html.pop-bare .ck-vals,html.pop-bare .ck-rc{display:none!important}
 #pg-trade .tp-sheet .tp-chart{height:240px}</style>
-<script>var BUILD=98;
+<script>var BUILD=99;
 /* reload once if the server has a newer index.html than the copy the browser cached */
 (function(){if(window.top!==window||location.protocol.indexOf('http')!==0)return;var busy=false;
  function check(){if(busy||document.hidden)return;busy=true;
@@ -1475,107 +1475,8 @@ loadMap();
     loadData();
 })();
 </script>
-<script>
-/* ===== Gist sync: keeps watchlist names, tickers, pins and columns the same on every device ===== */
-(function(){
-  var CFG='mp-sync-cfg', TS='mp-sync-ts', DIRTY='mp-sync-dirty', FILE='settings.json';
-  var SKIP=/^(mp-sync|mp-theme$|mp-pop-panel$|mm-csv-)/, SYNC=/^(mp-|vw-|ck(ma|sh$|ext$|vn$|style))/;
-  var ls=window.localStorage, rawSet=Storage.prototype.setItem, rawDel=Storage.prototype.removeItem;
-  var ready=false, timer=null, busy=false;
-  function cfg(){try{return JSON.parse(ls.getItem(CFG)||'null')}catch(e){return null}}
-  function ok(k){return SYNC.test(k)&&!SKIP.test(k)}
-  function snap(){var d={};for(var i=0;i<ls.length;i++){var k=ls.key(i);if(ok(k))d[k]=ls.getItem(k)}return d}
-  function mark(){if(!ready||!cfg())return;rawSet.call(ls,DIRTY,'1');clearTimeout(timer);timer=setTimeout(push,1500);ui('saving')}
-  Storage.prototype.setItem=function(k,v){rawSet.call(this,k,v);if(this===ls&&ok(k))mark()};
-  Storage.prototype.removeItem=function(k){rawDel.call(this,k);if(this===ls&&ok(k))mark()};
-  function api(path,opt){var c=cfg();opt=opt||{};opt.headers={'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json','Content-Type':'application/json'};
-    return fetch('https://api.github.com'+path,opt).then(function(r){if(!r.ok)throw new Error('GitHub '+r.status);return r.json()})}
-  window.rtkGist={ready:function(){var c=cfg();return !!(c&&c.id&&c.token)},
-    read:function(){return api('/gists/'+cfg().id,{cache:'no-store'}).then(function(g){var f=g.files&&g.files['recent.json'];try{return f?JSON.parse(f.content):[]}catch(e){return []}})},
-    write:function(l){return api('/gists/'+cfg().id,{method:'PATCH',body:JSON.stringify({files:{'recent.json':{content:JSON.stringify(l)}}})})}};
-  function body(){var t=Date.now();return {t:t,json:JSON.stringify({updated:t,data:snap()})}}
-  function push(){var c=cfg();if(!c||!c.id||busy)return;busy=true;var b=body(),f={};f[FILE]={content:b.json};
-    api('/gists/'+c.id,{method:'PATCH',body:JSON.stringify({files:f})}).then(function(){rawSet.call(ls,TS,String(b.t));rawDel.call(ls,DIRTY);ui('ok')}).catch(function(){ui('err')}).then(function(){busy=false})}
-  function pull(){var c=cfg();if(!c||!c.id){ready=true;ui('off');return Promise.resolve()}ui('saving');
-    return api('/gists/'+c.id).then(function(g){var fl=g.files&&g.files[FILE],rem=null;try{rem=fl&&JSON.parse(fl.content)}catch(e){}
-      var lt=+ls.getItem(TS)||0,dirty=ls.getItem(DIRTY)==='1';
-      if(rem&&rem.updated>lt&&!dirty){
-        var cur=snap();Object.keys(cur).forEach(function(k){if(!(k in rem.data)&&!/^ck/.test(k))rawDel.call(ls,k)});
-        Object.keys(rem.data).forEach(function(k){if(ok(k))rawSet.call(ls,k,rem.data[k])});
-        rawSet.call(ls,TS,String(rem.updated));ui('ok');
-        if(JSON.stringify(cur)!==JSON.stringify(snap())){location.reload();return}
-      } else if(dirty||!rem){ready=true;push();return}
-      ui('ok')}).catch(function(){ui('err')}).then(function(){ready=true})}
-  var COL={ok:'#22a06b',saving:'#e2a400',err:'#d64545',off:'#7a828e'},TIP={ok:'Synced',saving:'Syncing…',err:'Sync error, tap to fix',off:'Sync not set up'};
-  function ui(s){document.documentElement.setAttribute('data-sync',s);Array.prototype.forEach.call(document.querySelectorAll('.syb'),function(b){b.title=TIP[s];b.setAttribute('aria-label',TIP[s])})}
-  /* cloud button beside every ticker search field */
-  function addSync(){['gsearch','hgsearch','hsearch','search','wsearch','hm-search'].forEach(function(id){
-    var el=document.getElementById(id);if(!el||el.getAttribute('data-syb'))return;el.setAttribute('data-syb','1');
-    var box=el.closest('.sbox');if(!box){box=document.createElement('span');el.parentNode.insertBefore(box,el);box.appendChild(el);el.placeholder='Search\u2026'}
-    box.classList.add('sybox');
-    var b=document.createElement('button');b.type='button';b.className='syb';b.title=TIP[document.documentElement.getAttribute('data-sync')||'off'];b.setAttribute('aria-label',b.title);
-    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 13.700-4.600L20 8.700M20 3.700v5h-5M20 13a8 8 0 0 1-13.700 4.600L4 15.300M4 20.300v-5h5"/></svg>';
-    b.onclick=function(e){e.preventDefault();e.stopPropagation();dlg()};box.appendChild(b)})}
-  function dlg(){var c=cfg()||{},o=document.createElement('div');
-    o.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px';
-    o.innerHTML='<div style="background:var(--panel,#1b1f27);color:var(--text,#e6e8ec);border:1px solid var(--border,#333);border-radius:10px;padding:18px;max-width:420px;width:100%;font:14px system-ui,sans-serif">'
-    +'<h3 style="margin:0 0 8px">Sync settings</h3><p style="margin:0 0 10px;color:var(--muted,#9aa3af);font-size:13px">Paste a GitHub token that has the Gists permission. Leave Gist ID empty on your first device and a private one is created. On other devices, paste the same token and Gist ID.</p>'
-    +'<input id="sy-t" type="password" placeholder="GitHub token" style="width:100%;box-sizing:border-box;margin-bottom:8px;padding:8px">'
-    +'<input id="sy-i" placeholder="Gist ID (empty = create new)" style="width:100%;box-sizing:border-box;margin-bottom:8px;padding:8px">'
-    +'<div id="sy-m" style="min-height:18px;font-size:13px;margin-bottom:8px"></div>'
-    +'<div style="display:flex;gap:8px;justify-content:flex-end"><button id="sy-d" type="button">Disconnect</button><button id="sy-c" type="button">Close</button><button id="sy-s" type="button">Save and sync</button></div></div>';
-    document.body.appendChild(o);var T=o.querySelector('#sy-t'),I=o.querySelector('#sy-i'),M=o.querySelector('#sy-m');T.value=c.token||'';I.value=c.id||'';
-    function msg(t){M.textContent=t}
-    o.querySelector('#sy-c').onclick=function(){o.remove()};
-    o.querySelector('#sy-d').onclick=function(){rawDel.call(ls,CFG);rawDel.call(ls,TS);rawDel.call(ls,DIRTY);ui('off');o.remove()};
-    o.querySelector('#sy-s').onclick=function(){var t=T.value.trim(),id=I.value.trim();if(!t){msg('Enter a token');return}
-      rawSet.call(ls,CFG,JSON.stringify({token:t,id:id}));msg('Working…');
-      if(id){rawDel.call(ls,TS);rawDel.call(ls,DIRTY);pull().then(function(){msg('Done');setTimeout(function(){o.remove()},600)});return}
-      var f={};f[FILE]={content:body().json};
-      api('/gists',{method:'POST',body:JSON.stringify({description:'Market dashboard settings',public:false,files:f})}).then(function(g){
-        rawSet.call(ls,CFG,JSON.stringify({token:t,id:g.id}));rawSet.call(ls,TS,String(Date.now()));rawDel.call(ls,DIRTY);I.value=g.id;ready=true;ui('ok');
-        msg('Created. Copy this Gist ID for your other devices.')}).catch(function(){rawDel.call(ls,CFG);ui('err');msg('Failed. Check the token has the Gists permission.')})}}
-  ui('off');var watch=function(){addSync();new MutationObserver(addSync).observe(document.body,{childList:true,subtree:true})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
-  pull();
-  document.addEventListener('visibilitychange',function(){if(!document.hidden&&ready&&cfg()&&ls.getItem(DIRTY)!=='1')pull()});
-})();
-</script>
-<script>
-/* ===== Trade Plan tab ===== */
-(function(){
-var pg=document.getElementById('pg-trade'),box=document.getElementById('tp-ticker'),note=document.getElementById('tp-note'),W=null,cur='',started=false;
-var APPS='https://script.google.com/macros/s/AKfycbzGgmh2LW7M3NVvPAitLr9mNdUJoTv9YEWIGzxw7rOR1MuNFbkSfJb0SgvN4YZekiub/exec';
-pg.querySelectorAll('.tp-chk').forEach(function(b){b.onclick=function(){b.classList.toggle('on')}});
-document.getElementById('tp-print').onclick=function(){window.print()};
-function dark(){return document.documentElement.getAttribute('data-theme')!=='light'}
-function bars(s){var c=new AbortController(),t=setTimeout(function(){c.abort()},8000);
- return fetch(APPS+'?symbol='+encodeURIComponent(s)+'&days=320',{cache:'no-store',signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){if(d.error)throw new Error(d.error);if(!d.bars||!d.bars.length)throw new Error('empty response');return d.bars}).catch(function(e){clearTimeout(t);throw new Error(e.name==='AbortError'?'request timed out':e.message)})}
-function sma(b,p){var o=[],s=0;for(var i=0;i<b.length;i++){s+=b[i].close;if(i>=p)s-=b[i-p].close;o.push(i>=p-1?s/p:null)}return o}
-function atr(b,p){if(b.length<p+1)return null;var tr=[];for(var i=1;i<b.length;i++){var pc=b[i-1].close;tr.push(Math.max(b[i].high-b[i].low,Math.abs(b[i].high-pc),Math.abs(b[i].low-pc)))}
- var a=tr.slice(0,p).reduce(function(x,y){return x+y},0)/p;for(var j=p;j<tr.length;j++)a=(a*(p-1)+tr[j])/p;return a}
-function rvol(b,n){var v=b.filter(function(x){return x.volume!=null});if(v.length<n)return null;var w=v.slice(-n),av=w.reduce(function(x,y){return x+y.volume},0)/w.length;return av?v[v.length-1].volume/av*100:null}
-function ud(b,n){var w=b.filter(function(x){return x.volume!=null}).slice(-n);if(w.length<2)return null;var u=0,d=0;for(var i=1;i<w.length;i++){if(w[i].close>w[i-1].close)u+=w[i].volume;else if(w[i].close<w[i-1].close)d+=w[i].volume}return d?u/d:null}
-function put(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
-function stats(b){if(!b){['tp-atr','tp-atr50','tp-7x','tp-rvol','tp-ud'].forEach(function(i){put(i,'')});return}
- var a=atr(b,14),l=b[b.length-1],m=sma(b,50),m50=m[m.length-1],r=rvol(b,50),u=ud(b,50);
- put('tp-atr',a!=null&&l.close?((a/l.close)*100).toFixed(2)+'% / $'+a.toFixed(2):'');
- var ax=a!=null&&m50!=null&&a!==0&&l.close?(l.close/m50-1)/(a/l.close):null;put('tp-atr50',ax!=null?(ax>=0?'+':'')+ax.toFixed(2)+' ATRx':'');
- put('tp-7x',a!=null&&m50!=null?'$'+(m50+7*a).toFixed(2):'');
- put('tp-rvol',r!=null?Math.round(r)+'%':'');put('tp-ud',u!=null?u.toFixed(2):'')}
-function chart(s){var box=document.getElementById('tp-chart');box.innerHTML='';
- var fr=document.createElement('iframe'),u=new URL(location.href);u.search='?pop='+encodeURIComponent(s)+'&bare=1&t='+(dark()?'d':'l');u.hash='';
- fr.title=s+' chart';fr.src=u.href;fr.style.cssText='display:block;width:100%;height:100%;border:0';box.appendChild(fr)}
-function go(){var s=box.textContent.trim().toUpperCase()||'AAPL';cur=s;chart(s);note.textContent=s+' \u00b7 loading stats\u2026';
- bars(s).then(function(b){if(cur!==s)return;stats(b);note.textContent=s+' \u00b7 as of '+b[b.length-1].date}).catch(function(e){if(cur!==s)return;stats(null);note.textContent='Stats unavailable for '+s+' ('+e.message+')'})}
-function show(){if(!started){started=true;go()}}
-box.addEventListener('input',function(){var u=box.textContent.toUpperCase();if(box.textContent!==u){box.textContent=u;var r=document.createRange(),s=window.getSelection();r.selectNodeContents(box);r.collapse(false);s.removeAllRanges();s.addRange(r)}});
-box.addEventListener('blur',function(){if((box.textContent.trim().toUpperCase()||'AAPL')!==cur)go()});
-box.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();box.blur()}});
-var sp=window.showPage;window.showPage=function(p){sp.apply(this,arguments);if(p==='trade')setTimeout(show,0)};
-new MutationObserver(function(){if(pg.hidden)started=false;else chart(cur||'AAPL')}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-if(!pg.hidden)show();
-})();
-</script>
+<script src="gist-sync.js?v=1"></script>
+<script src="trade-plan.js?v=1"></script>
 <!-- ===== S&P 500 heat map: all 500 stocks, sector > industry > stock, tile size = market cap (added in index_v4) =====
 Needs data/sp500_map.json (weekly job) and "sp500" in data.js (fetch_yf_v5.py). If either is missing the Top 52 view is untouched. -->
 <script src="heatmap.js?v=1"></script>
