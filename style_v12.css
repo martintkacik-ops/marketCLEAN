@@ -2432,3 +2432,9 @@ button.oc-s{height:36px;margin:0;padding:0;gap:8px;font-size:12px}
 .ht-n{font-size:10.5px;color:var(--muted)}
 .ht-b{display:flex;gap:4px}.ht-b i{flex:1;height:4px;border-radius:3px;background:color-mix(in srgb,var(--text) 12%,transparent)}.ht-b i.lit{background:var(--c)}
 .ht-pin{width:10px;height:10px;margin-right:4px;fill:none;stroke:var(--amber);stroke-width:1.5;transform:rotate(45deg)}
+
+/* up / down progress bar; list titles match the top-bar title */
+.ht-b{gap:0;height:5px;border-radius:3px;overflow:hidden}
+.ht-b i{height:100%;border-radius:0;background:var(--muted)}.ht-b i.u{background:var(--green)}.ht-b i.d{background:var(--red)}
+.ht-t b,.oc-s b{font-size:12px;font-weight:600}
+@media(max-width:700px){.ht-t b,.oc-s b{font-size:11.5px}}
