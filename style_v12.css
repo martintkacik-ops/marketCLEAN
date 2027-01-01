@@ -2396,3 +2396,11 @@ html body #wl-ov .wl-list button.wl-item{box-sizing:border-box;padding-left:8px;
 .oc-m svg{width:70px;height:32px}.oc-m rect.pos{fill:var(--green)}.oc-m rect.neg{fill:var(--red)}
 .oc-b{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
 .oc-b button{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+
+/* collapsible cards */
+.oc-grid{align-items:start}
+button.oc-s{display:flex;align-items:center;gap:12px;width:100%;margin-top:6px;padding:4px 0;background:none;border:0;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.oc-s i{font-style:normal;font-size:10px;margin-left:3px}.oc-s i.pos{color:var(--green)}.oc-s i.neg{color:var(--red)}
+.oc-s svg{width:16px;height:16px;margin-left:auto;fill:none;stroke:currentColor;stroke-width:2}
+.oc-s[aria-expanded="true"] svg{transform:rotate(180deg)}
+.oc-x[hidden]{display:none}
