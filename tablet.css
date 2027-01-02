@@ -375,3 +375,10 @@ html #wl-ov .wl-foot .wl-btn{border-width:1px;border-radius:4px}
   html:not(.pop-embed) body main#pg-chart#pg-chart#pg-chart #ck-chart{margin-left:47px!important}
   html:not(.pop-embed) body main#pg-chart#pg-chart#pg-chart .ck-card.ks-on>#ck-chart{margin-right:48px!important}
 }
+
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait), (orientation:landscape) and (pointer:coarse) and (min-width:700px) and (min-height:500px){
+/* + / - : bigger touch area to the left, which takes that space from the list name */
+html body #ks-wlp>#wl-add#wl-add::before{content:"";position:absolute;top:-7px;bottom:-6px;right:-6px;left:-44px}
+html body #pg-chart#pg-chart h3.ck-kst>#ks-add#ks-add{position:relative;z-index:2}
+html body #pg-chart#pg-chart h3.ck-kst>#ks-add#ks-add::before{content:"";position:absolute;top:-8px;bottom:-8px;right:-6px;left:-24px}
+}

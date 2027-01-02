@@ -196,3 +196,8 @@ html #wl-ov .wl-box{box-shadow:0 0 17px 2.4px rgba(255,255,255,.45),0 7px 22px r
   html.pop-chart #ks-del.hv:hover{border:1px solid transparent;background-clip:padding-box!important;background:color-mix(in srgb,var(--text) 22%,var(--panel))}
   html.pop-chart #ks-del.hv svg{width:16px;height:16px;stroke-width:1.6}
 }
+
+@media (min-width:1101px) and (hover:hover) and (pointer:fine){
+/* + / - : bigger touch area to the left, which takes that space from the list name */
+html body #ks-wlp>#wl-add#wl-add::before{content:"";position:absolute;top:-7px;bottom:-6px;right:-6px;left:-44px}
+}
