@@ -155,20 +155,27 @@ function swBars(s,iv,days){var key='';try{key=localStorage.getItem('sw-key')||''
  return fetch('https://schwab-live.claudevibin.workers.dev/history?symbol='+encodeURIComponent(s.replace(/\./g,'-'))+'&interval='+f+'&days='+days,{headers:{'x-key':key},cache:'no-store',signal:AbortSignal.timeout(10000)})
   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){var b=d.bars&&normIV(d.bars);if(!b)throw new Error('no bars');return b})
   .catch(function(e){console.warn('Schwab history failed:',e);return barsOld(s,iv,days).then(function(b){b.backup=e.message;return b})})}
-function barsIV(s,iv,days){return swBars(s,iv,days)}
+/* 1h: Schwab has no 60m, so build it from 30m (with extended hours); older history stays from the old source */
+function bucket(t,len){var d=Math.floor(t/86400)*86400,m=t-d,a=m<34200?14400:m<57600?34200:57600;return d+a+Math.floor((m-a)/len)*len}
+function aggBy(b,len){var o=[],c=null,key=null;b.forEach(function(x){var k=bucket(x.date,len);
+ if(k!==key){key=k;c={date:x.date,open:x.open,high:x.high,low:x.low,close:x.close,volume:x.volume||0};o.push(c)}
+ else{c.high=Math.max(c.high,x.high);c.low=Math.min(c.low,x.low);c.close=x.close;c.volume+=x.volume||0}});return o}
+function barsIV(s,iv,days){var key='';try{key=localStorage.getItem('sw-key')||''}catch(e){}
+ if(iv!=='1h'||!key)return swBars(s,iv,days);
+ return swBars(s,'30m',180).then(function(n){if(n.backup){return barsOld(s,iv,days).then(function(b){b.backup=n.backup;return b})}
+  var h=aggBy(n,3600),first=Math.floor(h[0].date/86400);
+  return barsOld(s,iv,days).catch(function(){return []}).then(function(old){return old.filter(function(x){return Math.floor(x.date/86400)<first}).concat(h)})})}
 function barsOld(s,iv,days){var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);
  return fetch(APPS+'?symbol='+encodeURIComponent(s)+'&interval='+iv+'&days='+days+'&prepost=1',{cache:'no-store',signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){if(d.error)throw new Error(d.error);var b=d.bars&&normIV(d.bars);if(!b)throw new Error('Your data source returned daily bars only - intraday needs support in the Apps Script');return b}).catch(function(e){clearTimeout(t);throw new Error(e.name==='AbortError'?'request timed out':e.message)})}
 window.ckBarsIV=barsIV;window.ckBars=bars;
-function agg4h(b){var o=[],day=null,k=0,cur=null;b.forEach(function(x){var d=Math.floor(x.date/86400);if(d!==day){day=d;k=0;cur=null}
- if(k%4===0){cur={date:x.date,open:x.open,high:x.high,low:x.low,close:x.close,volume:x.volume||0};o.push(cur)}
- else{cur.high=Math.max(cur.high,x.high);cur.low=Math.min(cur.low,x.low);cur.close=x.close;cur.volume+=x.volume||0}k++});return o}
+function agg4h(b){return aggBy(b,14400)}
 function weekly(b){var o=[],key=null,cw=null;b.forEach(function(x){var d=new Date(x.date+'T00:00:00Z'),dw=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-dw);var k=d.toISOString().slice(0,10);
  if(k!==key){key=k;cw={date:k,open:x.open,high:x.high,low:x.low,close:x.close,volume:x.volume||0};o.push(cw)}
  else{cw.high=Math.max(cw.high,x.high);cw.low=Math.min(cw.low,x.low);cw.close=x.close;cw.volume+=x.volume||0}});return o}
 function drawTF(){if(!DAILY)return;var tf=TF,sym=cur,nt=$('ck-note');
  if(tf==='1d'){nt.textContent='';plot(DAILY);
   var has=DAILY.slice(-100).filter(function(x){return +x.volume>0}).length;
-  if((document.documentElement.classList.contains('pop-embed')||PH.matches||TB.matches||matchMedia('(min-width:1101px) and (hover:hover) and (pointer:fine)').matches)&&has<Math.min(DAILY.length,100)/2){var D=DAILY;barsIV(sym,'1h',360).then(function(a){if(cur!==sym||DAILY!==D)return;var v={};
+  if((document.documentElement.classList.contains('pop-embed')||PH.matches||TB.matches||matchMedia('(min-width:1101px) and (hover:hover) and (pointer:fine)').matches)&&has<Math.min(DAILY.length,100)/2){var D=DAILY;barsOld(sym,'1h',360).then(function(a){if(cur!==sym||DAILY!==D)return;var v={};
     a.forEach(function(x){var k=new Date(x.date*1000).toISOString().slice(0,10);v[k]=(v[k]||0)+(+x.volume||0)});
     D.forEach(function(x){if(!(+x.volume>0)&&v[x.date])x.volume=v[x.date]});if(TF==='1d'&&W&&W.__vol&&W.__tf==='1d'&&W.__sym===sym)W.__vol()}).catch(function(){})}
   return}
@@ -359,7 +366,7 @@ function chart(s){if(W){try{W.remove()}catch(e){}W=null}var el=$('ck-chart');el.
  axisZoom(el);buildTF();buildSet(el)}
 /* grey blocks behind pre-market and after-hours candles (times are New York wall clock); same fill as the rectangle tool */
 function shadeExt(chart,series,b){
- var mid=TF==='4h'?7200:0,isExt=function(x){var m=(x.date+mid)%86400;return m<34200||m>=57600};
+ var mid=0,isExt=function(x){var m=(x.date+mid)%86400;return m<34200||m>=57600};
  function draw(target){if(!SHON)return;target.useMediaCoordinateSpace(function(o){var c=o.context,ts=chart.timeScale(),half=ts.options().barSpacing/2,from=null,to=null;
   c.fillStyle=document.documentElement.getAttribute('data-theme')==='light'?'rgba(0,0,0,.055)':'rgba(255,255,255,.055)';
   for(var i=0;i<=b.length;i++){var x=i<b.length&&isExt(b[i])?ts.timeToCoordinate(b[i].date):null;
