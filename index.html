@@ -1659,7 +1659,7 @@ var CAR='<span class="car"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="
 function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var pins=get('mp-side-pins'),shut=get('mp-side-shut')||{},adding=false;
-/* search box above Overview: built once, re-attached on every redraw */
+/* search box below Themes: built once, re-attached on every redraw */
 var find=document.createElement('div');find.id='wfind';
 find.innerHTML='<label class="wfind-box"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" placeholder="Search list" aria-label="Search list" autocomplete="off" spellcheck="false"></label><div class="wfind-res"></div>';
 var fin=find.querySelector('input'),res=find.querySelector('.wfind-res');
@@ -1682,8 +1682,9 @@ function draw(){var map={};[].forEach.call(src.children,function(b){map[b.datase
  if(!pins){var want=['DAY focus','NickRTL','Tribeca','Health 1'],named=want.map(function(n){return free.filter(function(k){return map[k].textContent===n})[0]}).filter(Boolean);
   pins=named.concat(free.filter(function(k){return named.indexOf(k)<0})).slice(0,4)}
  var shown=pins.filter(function(k){return map[k]});nav.textContent='';
- nav.appendChild(find);hits();match();tabsPinned(shown);
+ tabsPinned(shown);
  [['ov','Overview'],['th','Themes']].forEach(function(p){var b=el('button','subitem',nav,p[1]);b.dataset.page=p[0];if(pages[p[0]]&&!pages[p[0]].hidden)b.classList.add('on');b.onclick=function(){openPg(p[0],p[1])}});
+ nav.appendChild(find);hits();match();
  function row(box,k){var b=el('button','subitem'+(map[k].classList.contains('on')&&!pages.watch.hidden?' on':''),box);el('span','',b,map[k].textContent);b.onclick=function(){map[k].click();draw()};return b}
  shown.forEach(function(k){var w=el('div','sp-row',nav),i=el('button','sp',w);i.innerHTML=PIN;i.title='Unpin';i.setAttribute('aria-label','Unpin '+map[k].textContent);
   i.onclick=function(){pins=shown.filter(function(x){return x!==k});put('mp-side-pins',pins);draw()};row(w,k)});
@@ -1750,7 +1751,7 @@ html body aside#side .pin{gap:4px;padding-bottom:6px}
 :root:not([data-theme="light"]) #side #wnav .subitem:not(.on){color:var(--ec-text2)}
 #wfind{margin:0 6px 6px 0}
 #wfind .wfind-box,.wfind-pop .wfind-box{display:flex;align-items:center;gap:8px;box-sizing:border-box;height:30px;padding:0 10px;border:1px solid rgba(128,128,128,.28);border-radius:8px}
-#wfind .wfind-box,.wfind-pop .wfind-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
+#wfind .wfind-box:focus-within,.wfind-pop .wfind-box:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}
 #wfind .ic,.wfind-pop .ic{width:15px;height:15px;flex:none}
 html body aside#side #wfind input,html body .wfind-pop .wfind-box input{flex:1;min-width:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:0;color:var(--text)}
 .wfind-pop{display:block;flex:none;width:100%;box-sizing:border-box;padding:6px}
@@ -1780,5 +1781,20 @@ var sp=window.showPage;window.showPage=function(p){var r=sp.apply(this,arguments
 document.getElementById('wtabs').addEventListener('click',note);
 B.onclick=function(){go(-1,B)};F.onclick=function(){go(1,F)};
 addEventListener('load',function(){fit();note()});addEventListener('resize',fit);fit();note()})();
+</script>
+<style>
+/* star: amber when the ticker is already in a watchlist */
+html body #pg-chart#pg-chart#pg-chart .ck-star.inwl{color:var(--amber)}
+/* wide screens: a long company name shortens with ... instead of running into its neighbours */
+@media (orientation:landscape){
+ html:not(.pop-embed) body #pg-chart#pg-chart .ck-top>:is(.ck-logo,.ck-tk,.ck-rt){flex-shrink:0}
+ html:not(.pop-embed) body #pg-chart#pg-chart .ck-top>.ck-nm{flex:0 1 0;flex-basis:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+</style>
+<script>
+(function(){function mark(){var s=document.getElementById('ck-star'),e=document.getElementById('ck-ttltk');if(!s||!e||typeof wdata==='undefined')return;
+ var tk=e.textContent.trim().toUpperCase(),on=Object.keys(wdata).some(function(k){return k!=='Earnings'&&!(typeof HITL!=='undefined'&&HITL[k])&&wdata[k].some(function(r){return r&&r[0]===tk})});
+ if(s.classList.contains('inwl')!==on)s.classList.toggle('inwl',on)}
+ setInterval(mark,400);mark()})();
 </script>
 </body></html>
